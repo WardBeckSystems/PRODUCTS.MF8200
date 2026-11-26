@@ -1,0 +1,471 @@
+ACCEL Component and Net Attributes                           D8205.pcb
+
+                                D8205
+
+======================================================================
+
+Value           Type            RefDes          Description    
+--------------- --------------- --------------- ---------------
+
+0.1             CAP1206         C34                            
+0.1             CAP100          C19                            
+0.1             CAP100          C15                            
+0.1             CAP100          C14                            
+0.1             CAP1206         C35                            
+0.1             CAP100          C16                            
+0.1             CAP1206         C24                            
+0.1             CAP100          C32                            
+0.1             CAP100          C25                            
+0.1             CAP1206         C22                            
+0.1             CAP100          C5                             
+0.1             CAP100          C6                             
+0.1             CAP100          C7                             
+0.1             CAP100          C30                            
+0.1             CAP1206         C23                            
+0.1             CAP100          C20                            
+0.1             CAP1206         C21                            
+0.47            CAP200          C11                            
+0.47            CAP200          C18                            
+1K78            R400            R24                            
+1K78            R400            R12                            
+1uH             R400            R30                            
+1\35            CAP100P         C31                            
+1\35            CAP100P         C33                            
+1\35            CAP100P         C29                            
+1\35            CAP100P         C13                            
+1\35            CAP100P         C12                            
+1\35            CAP100P         C1                             
+1\35            CAP100P         C2                             
+2R2             R400            R29                            
+4M9152          XTAL1           X1                             
+10K             R1206           R14                            
+10K             R1206           R4                             
+10R             R400            R17                            
+10R             R400            R1                             
+22p             CAP200          C26                            
+22p             CAP200          C27                            
+75R             R400            R15                            
+75R             R400            R11                            
+75R             R400            R13                            
+75R             R400            R18                            
+75R             R400            R20                            
+75R             R400            R21                            
+75R             R400            R22                            
+75R             R400            R6                             
+75R             R400            R9                             
+110R            R400            R2                             
+110R            R400            R23                            
+110R            R400            R10                            
+220\35          C150RAD         C28                            
+300R            R400            R31                            
+300R            R400            R33                            
+300R            R400            R32                            
+300R            R400            R34                            
+8200p           CAP200          C17                            
+8200p           CAP200          C10                            
+ADSP21061       SHARC61         U4                             
+CS8420          CS8420          U3                             
+CS8420          CS8420          U1                             
+D8205PCB        EDAC30\156      P1                             
+RXE050          RXE050          F2                             
+RXE050          RXE050          F1                             
+{Value}         H2X3            H1                             
+{Value}         H1X3            H8                             
+{Value}         JACK1           TRS1                           
+{Value}         R400            R8                             
+{Value}         R400            R5                             
+{Value}         R400            R7                             
+{Value}         R400            R3                             
+{Value}         MULTI           RV2                            
+{Value}         CAP100P         C8                             
+{Value}         CAP100          C9                             
+{Value}         MULTI           RV1                            
+{Value}         CAP100P         C4                             
+{Value}         CAP100          C3                             
+{Value}         LM2825          REG1                           
+{Value}         79XX-1          REG2                           
+{Value}         AESPULSE        T9                             
+{Value}         AESPULSE        T11                            
+{Value}         AESPULSE        T10                            
+{Value}         AESPULSE        T8                             
+{Value}         AESPULSE        T3                             
+{Value}         AESPULSE        T1                             
+{Value}         AESPULSE        T7                             
+{Value}         AESPULSE        T6                             
+{Value}         AESPULSE        T5                             
+{Value}         LEDRA1          L3                             
+{Value}         AESPULSE        T4                             
+{Value}         LEDRA1          L2                             
+{Value}         LEDRA1          L1                             
+{Value}         LEDRA1          L4                             
+{Value}         H1X3            H7                             
+{Value}         RES6SIPB        R16             Five Bussed Res
+{Value}         H1X3            H6                             
+{Value}         H1X3            H5                             
+{Value}         H1X3            H4                             
+{Value}         OSC1            OSC1                           
+{Value}         27C512          U5                             
+{Value}         PIC16C63        U6                             
+{Value}         EL2099          U2                             
+{Value}         H2X3            H3                             
+{Value}         H2X3            H2                             
+
+NetName         NoAutoRoute    
+--------------- ---------------
++5              TRUE           
+-5              TRUE           
+A0                             
+A1                             
+A2                             
+A3                             
+A4                             
+A5                             
+A6                             
+A7                             
+A8                             
+A9                             
+A10                            
+A11                            
+A12                            
+A13                            
+A14                            
+A15                            
+CLK             TRUE           
+CS1             TRUE           
+CS2             TRUE           
+CS3             TRUE           
+D0                             
+D1                             
+D2                             
+D3                             
+D4                             
+D5                             
+D6                             
+D7                             
+GNDA            TRUE           
+GNDD            TRUE           
+ILRCLK          TRUE           
+ISCLK           TRUE           
+NET00000        TRUE           
+NET00001        TRUE           
+NET00002        TRUE           
+NET00003        TRUE           
+NET00004        TRUE           
+NET00005        TRUE           
+NET00006        TRUE           
+NET00007        TRUE           
+NET00008        TRUE           
+NET00009        TRUE           
+NET00010        TRUE           
+NET00011        TRUE           
+NET00012        TRUE           
+NET00013        TRUE           
+NET00014        TRUE           
+NET00015        TRUE           
+NET00016        TRUE           
+NET00017        TRUE           
+NET00018        TRUE           
+NET00019        TRUE           
+NET00020        TRUE           
+NET00021        TRUE           
+NET00022        TRUE           
+NET00023        TRUE           
+NET00024        TRUE           
+NET00025        TRUE           
+NET00026        TRUE           
+NET00027        TRUE           
+NET00028        TRUE           
+NET00029        TRUE           
+NET00030        TRUE           
+NET00031        TRUE           
+NET00032        TRUE           
+NET00033        TRUE           
+NET00034        TRUE           
+NET00035        TRUE           
+NET00036        TRUE           
+NET00037        TRUE           
+NET00038        TRUE           
+NET00039        TRUE           
+NET00040        TRUE           
+NET00041        TRUE           
+NET00042        TRUE           
+NET00043        TRUE           
+NET00044        TRUE           
+NET00045        TRUE           
+NET00046        TRUE           
+NET00047        TRUE           
+NET00048        TRUE           
+NET00049        TRUE           
+NET00050        TRUE           
+NET00051        TRUE           
+NET00052        TRUE           
+NET00053        TRUE           
+NET00054        TRUE           
+NET00055        TRUE           
+NET00056        TRUE           
+NET00057        TRUE           
+NET00058        TRUE           
+NET00059        TRUE           
+NET00060        TRUE           
+NET00061        TRUE           
+NET00062        TRUE           
+NET00063        TRUE           
+NET00064        TRUE           
+NET00065        TRUE           
+NET00066        TRUE           
+NET00067        TRUE           
+NET00068        TRUE           
+NET00069        TRUE           
+NET00070        TRUE           
+NET00071        TRUE           
+NET00111        TRUE           
+NET00112        TRUE           
+NET00129        TRUE           
+NET00130        TRUE           
+NET00151        TRUE           
+NET00152        TRUE           
+NET00154        TRUE           
+RESET           TRUE           
+SCK             TRUE           
+SDI             TRUE           
+SDIN            TRUE           
+SDO             TRUE           
+SDOUT           TRUE           
+VIN+            TRUE           
+VIN-            TRUE           
+ACCEL Component and Net Attributes                           D8205.pcb
+
+                                D8205
+
+======================================================================
+
+
+Value           Type            RefDes          Description    
+--------------- --------------- --------------- ---------------
+
+0.1             CAP1206         C34                            
+0.1             CAP100          C19                            
+0.1             CAP100          C15                            
+0.1             CAP100          C14                            
+0.1             CAP1206         C35                            
+0.1             CAP100          C16                            
+0.1             CAP1206         C24                            
+0.1             CAP100          C32                            
+0.1             CAP100          C25                            
+0.1             CAP1206         C22                            
+0.1             CAP100          C5                             
+0.1             CAP100          C6                             
+0.1             CAP100          C7                             
+0.1             CAP100          C30                            
+0.1             CAP1206         C23                            
+0.1             CAP100          C20                            
+0.1             CAP1206         C21                            
+0.47            CAP200          C11                            
+0.47            CAP200          C18                            
+1K78            R400            R24                            
+1K78            R400            R12                            
+1uH             R400            R30                            
+1\35            CAP100P         C31                            
+1\35            CAP100P         C33                            
+1\35            CAP100P         C29                            
+1\35            CAP100P         C13                            
+1\35            CAP100P         C12                            
+1\35            CAP100P         C1                             
+1\35            CAP100P         C2                             
+2R2             R400            R29                            
+4M9152          XTAL1           X1                             
+10K             R1206           R14                            
+10K             R1206           R4                             
+10R             R400            R17                            
+10R             R400            R1                             
+22p             CAP200          C26                            
+22p             CAP200          C27                            
+75R             R400            R15                            
+75R             R400            R11                            
+75R             R400            R13                            
+75R             R400            R18                            
+75R             R400            R20                            
+75R             R400            R21                            
+75R             R400            R22                            
+75R             R400            R6                             
+75R             R400            R9                             
+110R            R400            R2                             
+110R            R400            R23                            
+110R            R400            R10                            
+220\35          C150RAD         C28                            
+300R            R400            R31                            
+300R            R400            R33                            
+300R            R400            R32                            
+300R            R400            R34                            
+8200p           CAP200          C17                            
+8200p           CAP200          C10                            
+ADSP21061       SHARC61         U4                             
+CS8420          CS8420          U3                             
+CS8420          CS8420          U1                             
+D8205PCB        EDAC30\156      P1                             
+RXE050          RXE050          F2                             
+RXE050          RXE050          F1                             
+{Value}         H2X3            H1                             
+{Value}         H1X3            H8                             
+{Value}         JACK1           TRS1                           
+{Value}         R400            R8                             
+{Value}         R400            R5                             
+{Value}         R400            R7                             
+{Value}         R400            R3                             
+{Value}         MULTI           RV2                            
+{Value}         CAP100P         C8                             
+{Value}         CAP100          C9                             
+{Value}         MULTI           RV1                            
+{Value}         CAP100P         C4                             
+{Value}         CAP100          C3                             
+{Value}         LM2825          REG1                           
+{Value}         79XX-1          REG2                           
+{Value}         AESPULSE        T9                             
+{Value}         AESPULSE        T11                            
+{Value}         AESPULSE        T10                            
+{Value}         AESPULSE        T8                             
+{Value}         AESPULSE        T3                             
+{Value}         AESPULSE        T1                             
+{Value}         AESPULSE        T7                             
+{Value}         AESPULSE        T6                             
+{Value}         AESPULSE        T5                             
+{Value}         LEDRA1          L3                             
+{Value}         AESPULSE        T4                             
+{Value}         LEDRA1          L2                             
+{Value}         LEDRA1          L1                             
+{Value}         LEDRA1          L4                             
+{Value}         H1X3            H7                             
+{Value}         RES6SIPB        R16             Five Bussed Res
+{Value}         H1X3            H6                             
+{Value}         H1X3            H5                             
+{Value}         H1X3            H4                             
+{Value}         OSC1            OSC1                           
+{Value}         27C512          U5                             
+{Value}         PIC16C63        U6                             
+{Value}         EL2099          U2                             
+{Value}         H2X3            H3                             
+{Value}         H2X3            H2                             
+
+NetName         NoAutoRoute    
+--------------- ---------------
++5              TRUE           
+-5              TRUE           
+A0                             
+A1                             
+A2                             
+A3                             
+A4                             
+A5                             
+A6                             
+A7                             
+A8                             
+A9                             
+A10                            
+A11                            
+A12                            
+A13                            
+A14                            
+A15                            
+CLK             TRUE           
+CS1             TRUE           
+CS2             TRUE           
+CS3             TRUE           
+D0                             
+D1                             
+D2                             
+D3                             
+D4                             
+D5                             
+D6                             
+D7                             
+GNDA            TRUE           
+GNDD            TRUE           
+ILRCLK          TRUE           
+ISCLK           TRUE           
+NET00000        TRUE           
+NET00001        TRUE           
+NET00002        TRUE           
+NET00003        TRUE           
+NET00004        TRUE           
+NET00005        TRUE           
+NET00006        TRUE           
+NET00007        TRUE           
+NET00008        TRUE           
+NET00009        TRUE           
+NET00010        TRUE           
+NET00011        TRUE           
+NET00012        TRUE           
+NET00013        TRUE           
+NET00014        TRUE           
+NET00015        TRUE           
+NET00016        TRUE           
+NET00017        TRUE           
+NET00018        TRUE           
+NET00019        TRUE           
+NET00020        TRUE           
+NET00021        TRUE           
+NET00022        TRUE           
+NET00023        TRUE           
+NET00024        TRUE           
+NET00025        TRUE           
+NET00026        TRUE           
+NET00027        TRUE           
+NET00028        TRUE           
+NET00029        TRUE           
+NET00030        TRUE           
+NET00031        TRUE           
+NET00032        TRUE           
+NET00033        TRUE           
+NET00034        TRUE           
+NET00035        TRUE           
+NET00036        TRUE           
+NET00037        TRUE           
+NET00038        TRUE           
+NET00039        TRUE           
+NET00040        TRUE           
+NET00041        TRUE           
+NET00042        TRUE           
+NET00043        TRUE           
+NET00044        TRUE           
+NET00045        TRUE           
+NET00046        TRUE           
+NET00047        TRUE           
+NET00048        TRUE           
+NET00049        TRUE           
+NET00050        TRUE           
+NET00051        TRUE           
+NET00052        TRUE           
+NET00053        TRUE           
+NET00054        TRUE           
+NET00055        TRUE           
+NET00056        TRUE           
+NET00057        TRUE           
+NET00058        TRUE           
+NET00059        TRUE           
+NET00060        TRUE           
+NET00061        TRUE           
+NET00062        TRUE           
+NET00063        TRUE           
+NET00064        TRUE           
+NET00065        TRUE           
+NET00066        TRUE           
+NET00067        TRUE           
+NET00068        TRUE           
+NET00069        TRUE           
+NET00070        TRUE           
+NET00071        TRUE           
+NET00111        TRUE           
+NET00112        TRUE           
+NET00129        TRUE           
+NET00130        TRUE           
+NET00151        TRUE           
+NET00152        TRUE           
+NET00154        TRUE           
+RESET           TRUE           
+SCK             TRUE           
+SDI             TRUE           
+SDIN            TRUE           
+SDO             TRUE           
+SDOUT           TRUE           
+VIN+            TRUE           
+VIN-            TRUE           

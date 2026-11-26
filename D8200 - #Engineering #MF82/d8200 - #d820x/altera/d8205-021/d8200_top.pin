@@ -1,0 +1,154 @@
+ -- Copyright (C) 1991-2005 Altera Corporation
+ -- Your use of Altera Corporation's design tools, logic functions 
+ -- and other software and tools, and its AMPP partner logic       
+ -- functions, and any output files any of the foregoing           
+ -- (including device programming or simulation files), and any    
+ -- associated documentation or information are expressly subject  
+ -- to the terms and conditions of the Altera Program License      
+ -- Subscription Agreement, Altera MegaCore Function License       
+ -- Agreement, or other applicable license agreement, including,   
+ -- without limitation, that your use is for the sole purpose of   
+ -- programming logic devices manufactured by Altera and sold by   
+ -- Altera or its authorized distributors.  Please refer to the    
+ -- applicable agreement for further details.
+ -- 
+ -- This is a Quartus II output file. It is for reporting purposes only, and is
+ -- not intended for use as a Quartus II input file. This file cannot be used
+ -- to make Quartus II pin assignments - for instructions on how to make pin
+ -- assignments, please see Quartus II help.
+ ---------------------------------------------------------------------------------
+
+
+
+ ---------------------------------------------------------------------------------
+ -- NC            : No Connect. This pin has no internal connection to the device.
+ -- VCC           : Dedicated power pin, which MUST be connected to VCC.
+ -- VCCIO         : Dedicated power pin, which MUST be connected to VCC
+ --                 of its bank.
+ -- GND           : Dedicated ground pin. Dedicated GND pins MUST be connected to GND.
+ --					It can also be used to report unused dedicated pins. The connection
+ --					on the board for unused dedicated pins depends on whether this will
+ --					be used in a future design. One example is device migration. When
+ --					using device migration, refer to the device pin-tables. If it is a
+ --					GND pin in the pin table or if it will not be used in a future design
+ --					for another purpose the it MUST be connected to GND. If it is an unused
+ --					dedicated pin, then it can be connected to a valid signal on the board
+ --					(low, high, or toggling) if that signal is required for a different
+ --					revision of the design.
+ -- GND+          : Unused input pin. It can also be used to report unused dual-purpose pins.
+ --					This pin should be connected to GND. It may also be connected  to a
+ --					valid signal  on the board  (low, high, or toggling)  if that signal
+ --					is required for a different revision of the design.
+ -- GND*          : Unused  I/O  pin.   This pin can either be left unconnected or
+ --           	    connected to GND.  Connecting this pin to GND will improve the
+ --           	    device's immunity to noise.
+ -- RESERVED      : Unused I/O pin, which MUST be left unconnected.
+ -- RESERVED_INPUT    : Pin is tri-stated and should be connected to the board.
+ -- NON_MIGRATABLE: This pin cannot be migrated.
+ ---------------------------------------------------------------------------------
+
+Quartus II Version 5.0 Build 148 04/26/2005 SJ Full Version
+CHIP  "d8200_top"  ASSIGNED TO AN: EPM7128STC100-6
+
+Pin Name/Usage               : Location  : Dir.   : I/O Standard      : Voltage : I/O Bank  : User Assignment
+-------------------------------------------------------------------------------------------------------------
+RESERVED                     : 1         :        :                   :         :           :                
+RESERVED                     : 2         :        :                   :         :           :                
+VCCIO                        : 3         : power  :                   : 5.0V    :           :                
+TDI                          : 4         : input  : TTL               :         :           : N              
+RESERVED                     : 5         :        :                   :         :           :                
+RESERVED                     : 6         :        :                   :         :           :                
+SHARC_CLK                    : 7         : output : TTL               :         :           : Y              
+PIC_CLK                      : 8         : output : TTL               :         :           : Y              
+RESERVED                     : 9         :        :                   :         :           :                
+SPARE_OUT                    : 10        : output : TTL               :         :           : N              
+GND                          : 11        : gnd    :                   :         :           :                
+SER_A1                       : 12        : input  : TTL               :         :           : Y              
+SER_A0                       : 13        : input  : TTL               :         :           : Y              
+SER_CS                       : 14        : input  : TTL               :         :           : Y              
+TMS                          : 15        : input  : TTL               :         :           : N              
+RXDATA_SPORT2                : 16        : output : TTL               :         :           : Y              
+RXCLK_SPORT2                 : 17        : output : TTL               :         :           : Y              
+VCCIO                        : 18        : power  :                   : 5.0V    :           :                
+RXFS_SPORT2                  : 19        : output : TTL               :         :           : Y              
+RXFS_SPORT1                  : 20        : output : TTL               :         :           : Y              
+RXCLK_SPORT1                 : 21        : output : TTL               :         :           : Y              
+RXDATA_SPORT1                : 22        : output : TTL               :         :           : Y              
+TXFS_SPORT1                  : 23        : input  : TTL               :         :           : Y              
+TXCLK_SPORT1                 : 24        : output : TTL               :         :           : Y              
+TXDATA_SPORT1                : 25        : input  : TTL               :         :           : Y              
+GND                          : 26        : gnd    :                   :         :           :                
+s[0]                         : 27        : input  : TTL               :         :           : Y              
+s[1]                         : 28        : input  : TTL               :         :           : Y              
+s[2]                         : 29        : input  : TTL               :         :           : Y              
+s[3]                         : 30        : input  : TTL               :         :           : Y              
+FLAG3                        : 31        : input  : TTL               :         :           : Y              
+FLAG2                        : 32        : input  : TTL               :         :           : Y              
+FLAG1                        : 33        : input  : TTL               :         :           : Y              
+VCCIO                        : 34        : power  :                   : 5.0V    :           :                
+SER_CLK                      : 35        : input  : TTL               :         :           : Y              
+SER_DIN                      : 36        : input  : TTL               :         :           : Y              
+s[13]                        : 37        : input  : TTL               :         :           : Y              
+GND                          : 38        : gnd    :                   :         :           :                
+VCCINT                       : 39        : power  :                   : 5.0V    :           :                
+s[12]                        : 40        : input  : TTL               :         :           : Y              
+RESERVED                     : 41        :        :                   :         :           :                
+s[4]                         : 42        : input  : TTL               :         :           : Y              
+GND                          : 43        : gnd    :                   :         :           :                
+s[5]                         : 44        : input  : TTL               :         :           : Y              
+s[6]                         : 45        : input  : TTL               :         :           : Y              
+s[7]                         : 46        : input  : TTL               :         :           : Y              
+s[8]                         : 47        : input  : TTL               :         :           : Y              
+s[9]                         : 48        : input  : TTL               :         :           : Y              
+s[10]                        : 49        : input  : TTL               :         :           : Y              
+s[11]                        : 50        : input  : TTL               :         :           : Y              
+VCCIO                        : 51        : power  :                   : 5.0V    :           :                
+VIDEOFS                      : 52        : input  : TTL               :         :           : Y              
+LOCKED                       : 53        : input  : TTL               :         :           : Y              
+NOSIG                        : 54        : input  : TTL               :         :           : Y              
+OUTPUT3                      : 55        : output : TTL               :         :           : Y              
+TXDATA_SPORT2                : 56        : input  : TTL               :         :           : Y              
+TXCLK_SPORT2                 : 57        : output : TTL               :         :           : Y              
+TXFS_SPORT2                  : 58        : input  : TTL               :         :           : Y              
+GND                          : 59        : gnd    :                   :         :           :                
+RESERVED                     : 60        :        :                   :         :           :                
+RESERVED                     : 61        :        :                   :         :           :                
+TCK                          : 62        : input  : TTL               :         :           : N              
+RESERVED                     : 63        :        :                   :         :           :                
+RESERVED                     : 64        :        :                   :         :           :                
+RMCK1                        : 65        : input  : TTL               :         :           : Y              
+VCCIO                        : 66        : power  :                   : 5.0V    :           :                
+ILRCLK2                      : 67        : output : TTL               :         :           : Y              
+ISCLK2                       : 68        : output : TTL               :         :           : Y              
+SDIN2                        : 69        : output : TTL               :         :           : Y              
+ILRCLK1                      : 70        : output : TTL               :         :           : Y              
+ISCLK1                       : 71        : output : TTL               :         :           : Y              
+SDIN1                        : 72        : output : TTL               :         :           : Y              
+TDO                          : 73        : output : TTL               :         :           : N              
+GND                          : 74        : gnd    :                   :         :           :                
+RMCK2                        : 75        : input  : TTL               :         :           : Y              
+RESERVED                     : 76        :        :                   :         :           :                
+OLRCLK1                      : 77        : output : TTL               :         :           : Y              
+SDOUT1                       : 78        : input  : TTL               :         :           : Y              
+OMCK1                        : 79        : output : TTL               :         :           : Y              
+OSCLK2                       : 80        : output : TTL               :         :           : Y              
+OLRCLK2                      : 81        : output : TTL               :         :           : Y              
+VCCIO                        : 82        : power  :                   : 5.0V    :           :                
+OSCLK1                       : 83        : output : TTL               :         :           : Y              
+SDOUT2                       : 84        : input  : TTL               :         :           : Y              
+OMCK2                        : 85        : output : TTL               :         :           : Y              
+GND                          : 86        : gnd    :                   :         :           :                
+GND+                         : 87        :        :                   :         :           :                
+GND+                         : 88        :        :                   :         :           :                
+GND+                         : 89        :        :                   :         :           :                
+input_clk                    : 90        : input  : TTL               :         :           : Y              
+VCCINT                       : 91        : power  :                   : 5.0V    :           :                
+AUD_OUT2                     : 92        : input  : TTL               :         :           : Y              
+RESERVED                     : 93        :        :                   :         :           :                
+AUD_OUT1                     : 94        : input  : TTL               :         :           : Y              
+GND                          : 95        : gnd    :                   :         :           :                
+OUTPUT2                      : 96        : output : TTL               :         :           : Y              
+OUTPUT1                      : 97        : output : TTL               :         :           : Y              
+RESERVED                     : 98        :        :                   :         :           :                
+JACK_OUT                     : 99        : output : TTL               :         :           : Y              
+SER_DOUT                     : 100       : output : TTL               :         :           : Y              

@@ -1,0 +1,153 @@
+P-CAD Bill of Materials                                 D8203-ISS4.pcb
+
+                              D8203-iss4
+
+======================================================================
+
+Count  Value           RefDes          PatternName    
+------ --------------- --------------- ---------------
+
+     1 .068            C20             1206           
+    25 0.1             C6              1206           
+                       C7                             
+                       C8                             
+                       C10                            
+                       C12                            
+                       C13                            
+                       C16                            
+                       C19                            
+                       C22                            
+                       C23                            
+                       C29                            
+                       C34                            
+                       C35                            
+                       C41                            
+                       C42                            
+                       C43                            
+                       C46                            
+                       C48                            
+                       C49                            
+                       C50                            
+                       C52                            
+                       C54                            
+                       C55                            
+                       C56                            
+                       C57                            
+     2 1.0             C36             1206           
+                       C60                            
+     2 1N4003          D3              D400           
+                       D4                             
+     3 1\35            C3              CAP100P        
+                       C4                             
+                       C5                             
+     3 2R2,1/2W        R35             R400           
+                       R38                            
+                       R64                            
+    11 4K7             R17             1206           
+                       R18                            
+                       R19                            
+                       R23                            
+                       R25                            
+                       R26                            
+                       R37                            
+                       R42                            
+                       R43                            
+                       R52                            
+                       R53                            
+    10 10K0            R39             1206           
+                       R40                            
+                       R41                            
+                       R47                            
+                       R54                            
+                       R56                            
+                       R60                            
+                       R61                            
+                       R62                            
+                       R63                            
+     3 10R             R2              1206           
+                       R36                            
+                       R48                            
+     5 10\35           C26             CAP100P        
+                       C37                            
+                       C51                            
+                       C53                            
+                       C59                            
+     2 20K             RV1             TRIM1          
+                       RV2                            
+     1 27MEG           X1              XTAL2          
+    11 27p             C9              1206           
+                       C11                            
+                       C30                            
+                       C31                            
+                       C32                            
+                       C33                            
+                       C38                            
+                       C39                            
+                       C44                            
+                       C47                            
+                       C58                            
+     4 33\10           C1              CAP100P        
+                       C2                             
+                       C14                            
+                       C15                            
+     2 68R             R49             1206           
+                       R55                            
+     5 75R             R1              1206           
+                       R7                             
+                       R8                             
+                       R15                            
+                       R16                            
+     1 79L05           REG1            TO92           
+     1 110R            R3              1206           
+     4 150R            R45             1206           
+                       R46                            
+                       R57                            
+                       R58                            
+     4 220\35          C24             C150R          
+                       C25                            
+                       C27                            
+                       C28                            
+     5 330R            R11             1206           
+                       R12                            
+                       R32                            
+                       R33                            
+                       R34                            
+     2 470\10          C18             C150R          
+                       C21                            
+     2 750R            R6              1206           
+                       R14                            
+     1 4401sot-23      Q1              SOT-23         
+     4 6800p           C17             1206           
+                       C40                            
+                       C45                            
+                       C61                            
+     1 75176SO8        U7              SO8            
+     4 AESPULSE        T2              AESPULSE       
+                       T3                             
+                       T4                             
+                       T5                             
+     2 AL05-1.0-K      L2              R400           
+                       L3                             
+     1 CS5394          U1              S028           
+     1 CS8427          U3              SOL28          
+     1 EDAC30\156      P1              EDAC30\156     
+     1 EL2280C         U2              SO8            
+     1 GREEN           EXTREF          LEDRA          
+     3 H1X3            H2              H1X3           
+                       H3                             
+                       H4                             
+     1 H2X3            H1              H2X3           
+     1 LM1117-3.3      REG3            SOT223         
+     1 LM2596          REG2            TO263S         
+     1 MC34164         U13             SO8            
+     2 NE5532SO8       U5              SO8            
+                       U6                             
+     1 PE-53823        L1              LP-37          
+     1 PE-65612        T1              AESPULSE       
+     1 PIC16C54        U10             DIP18          
+     1 PLL1700E        U4              SSOP20         
+     1 RED             CAL             LEDRA          
+     2 RXE050          F1              CAP200         
+                       F2                             
+     1 SK33            D5              SK33           
+     1 YELLOW          INTREF          LEDRA          

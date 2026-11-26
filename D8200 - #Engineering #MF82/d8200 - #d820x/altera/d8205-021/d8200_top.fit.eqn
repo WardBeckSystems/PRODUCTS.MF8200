@@ -1,0 +1,1368 @@
+-- Copyright (C) 1991-2005 Altera Corporation
+-- Your use of Altera Corporation's design tools, logic functions 
+-- and other software and tools, and its AMPP partner logic 
+-- functions, and any output files any of the foregoing 
+-- (including device programming or simulation files), and any 
+-- associated documentation or information are expressly subject 
+-- to the terms and conditions of the Altera Program License 
+-- Subscription Agreement, Altera MegaCore Function License 
+-- Agreement, or other applicable license agreement, including, 
+-- without limitation, that your use is for the sole purpose of 
+-- programming logic devices manufactured by Altera and sold by 
+-- Altera or its authorized distributors.  Please refer to the 
+-- applicable agreement for further details.
+--A1L1 is 221~8 at LC22
+A1L1_p1_out = TXFS_SPORT1 & TXFS_SPORT2 & FLAG1 & FLAG2 & FLAG3;
+A1L1_or_out = A1L1_p1_out;
+A1L1 = A1L1_or_out;
+
+
+--E1_5 is d8200_clock_custom441:inst|5 at LC49
+E1_5_reg_input = VCC;
+E1_5 = TFFE(E1_5_reg_input, GLOBAL(input_clk), , , );
+
+
+--E1_14 is d8200_clock_custom441:inst|14 at LC83
+E1_14_reg_input = VCC;
+E1_14 = TFFE(E1_14_reg_input, GLOBAL(input_clk), !E1_13, , );
+
+
+--F21L1 is lpm_mux:191|muxlut:$00009|result_node~11 at LC6
+F21L1_p1_out = AUD_OUT2 & s[13];
+F21L1_p2_out = !s[13] & AUD_OUT1;
+F21L1_or_out = F21L1_p1_out # F21L1_p2_out;
+F21L1 = F21L1_or_out;
+
+
+--A1L01 is input_clk~6 at LC27
+A1L01_or_out = !input_clk;
+A1L01 = A1L01_or_out;
+
+
+--E1_4 is d8200_clock_custom441:inst|4 at LC25
+E1_4_reg_input = VCC;
+E1_4 = TFFE(E1_4_reg_input, !E1_5, , , );
+
+
+--E1_13 is d8200_clock_custom441:inst|13 at LC57
+E1_13_or_out = E1_14;
+E1_13_reg_input = E1_13_or_out;
+E1_13 = DFFE(E1_13_reg_input, GLOBAL(input_clk), , , );
+
+
+--H3_dffs[3] is d8200_interface:220|lpm_ff:63|dffs[3] at LC50
+H3_dffs[3]_or_out = J1_dffs[3];
+H3_dffs[3]_reg_input = H3_dffs[3]_or_out;
+H3_dffs[3] = DFFE(H3_dffs[3]_reg_input, C1L3, , , );
+
+
+--C1L3 is d8200_interface:220|64~16 at SEXP49
+C1L3 = EXP(!SER_A0 & !SER_CS & !SER_A1);
+
+
+--H3_dffs[2] is d8200_interface:220|lpm_ff:63|dffs[2] at LC67
+H3_dffs[2]_or_out = J1_dffs[2];
+H3_dffs[2]_reg_input = H3_dffs[2]_or_out;
+H3_dffs[2] = DFFE(H3_dffs[2]_reg_input, C1L4, , , );
+
+
+--H3_dffs[1] is d8200_interface:220|lpm_ff:63|dffs[1] at LC63
+H3_dffs[1]_or_out = J1_dffs[1];
+H3_dffs[1]_reg_input = H3_dffs[1]_or_out;
+H3_dffs[1] = DFFE(H3_dffs[1]_reg_input, C1L3, , , );
+
+
+--H3_dffs[0] is d8200_interface:220|lpm_ff:63|dffs[0] at LC58
+H3_dffs[0]_or_out = J1_dffs[0];
+H3_dffs[0]_reg_input = H3_dffs[0]_or_out;
+H3_dffs[0] = DFFE(H3_dffs[0]_reg_input, C1L3, , , );
+
+
+--H5_dffs[3] is d8200_interface:220|lpm_ff:139|dffs[3] at LC59
+H5_dffs[3]_or_out = J1_dffs[3];
+H5_dffs[3]_reg_input = H5_dffs[3]_or_out;
+H5_dffs[3] = DFFE(H5_dffs[3]_reg_input, C1L9, , , );
+
+
+--C1L9 is d8200_interface:220|138~8 at SEXP50
+C1L9 = EXP(!SER_A0 & !SER_CS & SER_A1);
+
+
+--H5_dffs[1] is d8200_interface:220|lpm_ff:139|dffs[1] at LC64
+H5_dffs[1]_or_out = J1_dffs[1];
+H5_dffs[1]_reg_input = H5_dffs[1]_or_out;
+H5_dffs[1] = DFFE(H5_dffs[1]_reg_input, C1L9, , , );
+
+
+--H5_dffs[0] is d8200_interface:220|lpm_ff:139|dffs[0] at LC52
+H5_dffs[0]_or_out = J1_dffs[0];
+H5_dffs[0]_reg_input = H5_dffs[0]_or_out;
+H5_dffs[0] = DFFE(H5_dffs[0]_reg_input, C1L9, , , );
+
+
+--L2_dffs[7] is d8200_counter:227|lpm_counter:5|dffs[7] at LC53
+L2_dffs[7]_p1_out = L2_dffs[6] & L2_dffs[5] & L2_dffs[4] & L2_dffs[3] & L2_dffs[2] & !L2_dffs[0] & L2_dffs[1];
+L2_dffs[7]_or_out = L2_dffs[7];
+L2_dffs[7]_reg_input = L2_dffs[7]_p1_out $ L2_dffs[7]_or_out;
+L2_dffs[7]_p2_out = D2L4 & D2L5 & D2L6 & F1L4 & !D2_83 & F12L1 & F12L2 & H5_dffs[0];
+L2_dffs[7] = DFFE(L2_dffs[7]_reg_input, F1L3, !L2_dffs[7]_p2_out, , );
+
+
+--D2L4 is d8200_counter:227|82~65 at SEXP51
+D2L4 = EXP(!input_clk & !H3_dffs[1] & F11L1 & F1L1);
+
+
+--D2L5 is d8200_counter:227|82~66 at SEXP52
+D2L5 = EXP(!H5_dffs[3] & !H3_dffs[1] & F11L1 & F1L1);
+
+
+--D2L6 is d8200_counter:227|82~67 at SEXP53
+D2L6 = EXP(!H3_dffs[1] & H3_dffs[0] & F1L1);
+
+
+--F1L4 is lpm_mux:16|muxlut:$00009|result_node~115 at LC98
+F1L4_p1_out = RMCK2 & !H3_dffs[0];
+F1L4_p2_out = H3_dffs[0] & !E1_13;
+F1L4_or_out = F1L4_p1_out # F1L4_p2_out # !H3_dffs[1];
+F1L4 = F1L4_or_out;
+
+
+--H7_dffs[7] is d8200_counter:227|lpm_ff:52|dffs[7] at LC85
+H7_dffs[7]_or_out = !L2_dffs[7];
+H7_dffs[7]_reg_input = H7_dffs[7]_or_out;
+H7_dffs[7] = DFFE(H7_dffs[7]_reg_input, F1L3, , , );
+
+
+--D1_83 is d8200_counter:226|83 at LC111
+D1_83_or_out = VCC;
+D1_83_reg_input = D1_83_or_out;
+D1_83_p3_out = F2L2 & F2L3 & F2L4 & F2L5 & F2L6;
+D1_83_p2_out = F22L1 & F22L2;
+D1_83 = DFFE(D1_83_reg_input, D1_83_p3_out, !D1_83_p2_out, , );
+
+
+--F2L2 is lpm_mux:17|muxlut:$00009|result_node~106 at SEXP98
+F2L2 = EXP(input_clk & H5_dffs[3] & !H3_dffs[3] & !H3_dffs[2]);
+
+
+--F2L3 is lpm_mux:17|muxlut:$00009|result_node~107 at SEXP105
+F2L3 = EXP(!H5_dffs[3] & !H3_dffs[3] & !H3_dffs[2] & !E1_13);
+
+
+--F2L4 is lpm_mux:17|muxlut:$00009|result_node~108 at SEXP104
+F2L4 = EXP(!H3_dffs[3] & H3_dffs[2] & RMCK1);
+
+
+--F2L5 is lpm_mux:17|muxlut:$00009|result_node~109 at SEXP103
+F2L5 = EXP(H3_dffs[3] & !H3_dffs[2] & RMCK2);
+
+
+--F2L6 is lpm_mux:17|muxlut:$00009|result_node~110 at SEXP102
+F2L6 = EXP(H3_dffs[3] & H3_dffs[2] & !E1_13);
+
+
+--F22L1 is lpm_mux:234|muxlut:$00009|result_node~20 at SEXP101
+F22L1 = EXP(H7_dffs[7] & H5_dffs[1] & !H5_dffs[0]);
+
+
+--F22L2 is lpm_mux:234|muxlut:$00009|result_node~21 at SEXP100
+F22L2 = EXP(H5_dffs[1] & VIDEOFS & H5_dffs[0]);
+
+
+--L1_dffs[0] is d8200_counter:226|lpm_counter:5|dffs[0] at LC81
+L1_dffs[0]_reg_input = VCC;
+L1_dffs[0]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[0] = TFFE(L1_dffs[0]_reg_input, F2L7, !L1_dffs[0]_p2_out, , );
+
+
+--D1L4 is d8200_counter:226|82~65 at SEXP89
+D1L4 = EXP(!input_clk & !H3_dffs[3] & F11L2 & F2L1);
+
+
+--D1L5 is d8200_counter:226|82~66 at SEXP88
+D1L5 = EXP(!H5_dffs[3] & !H3_dffs[3] & F11L2 & F2L1);
+
+
+--D1L6 is d8200_counter:226|82~67 at SEXP86
+D1L6 = EXP(!H3_dffs[3] & H3_dffs[2] & F2L1);
+
+
+--F2L8 is lpm_mux:17|muxlut:$00009|result_node~118 at LC112
+F2L8_p1_out = RMCK2 & !H3_dffs[2];
+F2L8_p2_out = H3_dffs[2] & !E1_13;
+F2L8_or_out = F2L8_p1_out # F2L8_p2_out # !H3_dffs[3];
+F2L8 = F2L8_or_out;
+
+
+--H6_dffs[1] is d8200_counter:226|lpm_ff:52|dffs[1] at LC45
+H6_dffs[1]_or_out = L1_dffs[0];
+H6_dffs[1]_reg_input = H6_dffs[1]_or_out;
+H6_dffs[1] = DFFE(H6_dffs[1]_reg_input, F2L7, , , );
+
+
+--H6L3 is d8200_counter:226|lpm_ff:52|dffs[1]~9 at LC89
+H6L3_or_out = H6_dffs[1];
+H6L3 = H6L3_or_out;
+
+
+--L1_dffs[1] is d8200_counter:226|lpm_counter:5|dffs[1] at LC94
+L1_dffs[1]_or_out = !L1_dffs[0];
+L1_dffs[1]_reg_input = L1_dffs[1] $ L1_dffs[1]_or_out;
+L1_dffs[1]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[1] = DFFE(L1_dffs[1]_reg_input, F2L7, !L1_dffs[1]_p2_out, , );
+
+
+--L1_dffs[2] is d8200_counter:226|lpm_counter:5|dffs[2] at LC91
+L1_dffs[2]_p1_out = L1_dffs[1] & !L1_dffs[0];
+L1_dffs[2]_or_out = L1_dffs[2];
+L1_dffs[2]_reg_input = L1_dffs[2]_p1_out $ L1_dffs[2]_or_out;
+L1_dffs[2]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[2] = DFFE(L1_dffs[2]_reg_input, F2L7, !L1_dffs[2]_p2_out, , );
+
+
+--L1_dffs[3] is d8200_counter:226|lpm_counter:5|dffs[3] at LC92
+L1_dffs[3]_p1_out = L1_dffs[2] & L1_dffs[1] & !L1_dffs[0];
+L1_dffs[3]_or_out = L1_dffs[3];
+L1_dffs[3]_reg_input = L1_dffs[3]_p1_out $ L1_dffs[3]_or_out;
+L1_dffs[3]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[3] = DFFE(L1_dffs[3]_reg_input, F2L7, !L1_dffs[3]_p2_out, , );
+
+
+--L1_dffs[4] is d8200_counter:226|lpm_counter:5|dffs[4] at LC93
+L1_dffs[4]_p1_out = L1_dffs[3] & L1_dffs[2] & L1_dffs[1] & !L1_dffs[0];
+L1_dffs[4]_or_out = L1_dffs[4];
+L1_dffs[4]_reg_input = L1_dffs[4]_p1_out $ L1_dffs[4]_or_out;
+L1_dffs[4]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[4] = DFFE(L1_dffs[4]_reg_input, F2L7, !L1_dffs[4]_p2_out, , );
+
+
+--L1_dffs[5] is d8200_counter:226|lpm_counter:5|dffs[5] at LC88
+L1_dffs[5]_p1_out = L1_dffs[4] & L1_dffs[3] & L1_dffs[2] & L1_dffs[1] & !L1_dffs[0];
+L1_dffs[5]_or_out = L1_dffs[5];
+L1_dffs[5]_reg_input = L1_dffs[5]_p1_out $ L1_dffs[5]_or_out;
+L1_dffs[5]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[5] = DFFE(L1_dffs[5]_reg_input, F2L7, !L1_dffs[5]_p2_out, , );
+
+
+--L1_dffs[6] is d8200_counter:226|lpm_counter:5|dffs[6] at LC84
+L1_dffs[6]_p1_out = L1_dffs[5] & L1_dffs[4] & L1_dffs[3] & L1_dffs[2] & L1_dffs[1] & !L1_dffs[0];
+L1_dffs[6]_or_out = L1_dffs[6];
+L1_dffs[6]_reg_input = L1_dffs[6]_p1_out $ L1_dffs[6]_or_out;
+L1_dffs[6]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[6] = DFFE(L1_dffs[6]_reg_input, F2L7, !L1_dffs[6]_p2_out, , );
+
+
+--D1_18 is d8200_counter:226|18 at LC100
+D1_18_or_out = L1_dffs[6];
+D1_18_reg_input = D1_18_or_out;
+D1_18 = DFFE(D1_18_reg_input, F2L7, , , );
+
+
+--D1L3 is d8200_counter:226|23~8 at LC105
+D1L3_p1_out = !D1_18 & TXDATA_SPORT2;
+D1L3_or_out = D1L3_p1_out;
+D1L3 = D1L3_or_out;
+
+
+--D1L2 is d8200_counter:226|19~0 at LC46
+D1L2_p1_out = !D1_18 & !SDOUT2;
+D1L2_or_out = D1L2_p1_out;
+D1L2 = !(D1L2_or_out);
+
+
+--H6_dffs[3] is d8200_counter:226|lpm_ff:52|dffs[3] at LC121
+H6_dffs[3]_p1_out = !L1_dffs[6] & !L1_dffs[0];
+H6_dffs[3]_or_out = H6_dffs[3]_p1_out;
+H6_dffs[3]_reg_input = H6_dffs[3]_or_out;
+H6_dffs[3] = DFFE(H6_dffs[3]_reg_input, F2L7, , , );
+
+
+--H6_dffs[2] is d8200_counter:226|lpm_ff:52|dffs[2] at LC104
+H6_dffs[2]_p1_out = !L1_dffs[6] & !L1_dffs[0];
+H6_dffs[2]_or_out = H6_dffs[2]_p1_out;
+H6_dffs[2]_reg_input = H6_dffs[2]_or_out;
+H6_dffs[2] = DFFE(H6_dffs[2]_reg_input, F2L7, , , );
+
+
+--L1_dffs[7] is d8200_counter:226|lpm_counter:5|dffs[7] at LC96
+L1_dffs[7]_p1_out = L1_dffs[6] & L1_dffs[5] & L1_dffs[4] & L1_dffs[3] & L1_dffs[2] & L1_dffs[1] & !L1_dffs[0];
+L1_dffs[7]_or_out = L1_dffs[7];
+L1_dffs[7]_reg_input = L1_dffs[7]_p1_out $ L1_dffs[7]_or_out;
+L1_dffs[7]_p2_out = D1L4 & D1L5 & D1L6 & F2L8 & !D1_83 & F22L3 & F22L4 & H5_dffs[1];
+L1_dffs[7] = DFFE(L1_dffs[7]_reg_input, F2L7, !L1_dffs[7]_p2_out, , );
+
+
+--H6_dffs[7] is d8200_counter:226|lpm_ff:52|dffs[7] at LC95
+H6_dffs[7]_or_out = !L1_dffs[7];
+H6_dffs[7]_reg_input = H6_dffs[7]_or_out;
+H6_dffs[7] = DFFE(H6_dffs[7]_reg_input, F2L7, , , );
+
+
+--H6_dffs[8] is d8200_counter:226|lpm_ff:52|dffs[8] at LC43
+H6_dffs[8]_p1_out = !L1_dffs[7] & !L1_dffs[6] & !L1_dffs[5] & !L1_dffs[4] & !L1_dffs[3] & !L1_dffs[2] & !L1_dffs[1];
+H6_dffs[8]_or_out = H6_dffs[8]_p1_out;
+H6_dffs[8]_reg_input = H6_dffs[8]_or_out;
+H6_dffs[8] = DFFE(H6_dffs[8]_reg_input, F2L7, , , );
+
+
+--D2_83 is d8200_counter:227|83 at LC119
+D2_83_or_out = VCC;
+D2_83_reg_input = D2_83_or_out;
+D2_83_p3_out = F1L5 & F1L6 & F1L7 & F1L8 & F1L9;
+D2_83_p2_out = F12L3 & F22L5;
+D2_83 = DFFE(D2_83_reg_input, D2_83_p3_out, !D2_83_p2_out, , );
+
+
+--F1L5 is lpm_mux:16|muxlut:$00009|result_node~122 at SEXP127
+F1L5 = EXP(input_clk & H5_dffs[3] & !H3_dffs[1] & !H3_dffs[0]);
+
+
+--F1L6 is lpm_mux:16|muxlut:$00009|result_node~123 at SEXP126
+F1L6 = EXP(!H5_dffs[3] & !H3_dffs[1] & !H3_dffs[0] & !E1_13);
+
+
+--F1L7 is lpm_mux:16|muxlut:$00009|result_node~124 at SEXP125
+F1L7 = EXP(!H3_dffs[1] & H3_dffs[0] & RMCK1);
+
+
+--F1L8 is lpm_mux:16|muxlut:$00009|result_node~125 at SEXP124
+F1L8 = EXP(H3_dffs[1] & !H3_dffs[0] & RMCK2);
+
+
+--F1L9 is lpm_mux:16|muxlut:$00009|result_node~126 at SEXP123
+F1L9 = EXP(H3_dffs[1] & H3_dffs[0] & !E1_13);
+
+
+--F12L3 is lpm_mux:228|muxlut:$00009|result_node~26 at SEXP122
+F12L3 = EXP(H6_dffs[7] & H5_dffs[0] & !H5_dffs[1]);
+
+
+--L2_dffs[0] is d8200_counter:227|lpm_counter:5|dffs[0] at LC113
+L2_dffs[0]_reg_input = VCC;
+L2_dffs[0]_p2_out = D2L7 & D2L8 & D2L9 & F1L4 & !D2_83 & F12L4 & F12L5 & H5_dffs[0];
+L2_dffs[0] = TFFE(L2_dffs[0]_reg_input, F1L3, !L2_dffs[0]_p2_out, , );
+
+
+--H7_dffs[0] is d8200_counter:227|lpm_ff:52|dffs[0] at LC35
+H7_dffs[0]_or_out = L2_dffs[0];
+H7_dffs[0]_reg_input = H7_dffs[0]_or_out;
+H7_dffs[0] = DFFE(H7_dffs[0]_reg_input, F1L3, , , );
+
+
+--C1_141 is d8200_interface:220|141 at LC77
+C1_141_p1_out = SER_A0 & !SER_CS & SER_A1;
+C1_141_or_out = C1_141_p1_out;
+C1_141_reg_input = !(C1_141_or_out);
+C1_141 = DFFE(C1_141_reg_input, !H7_dffs[0], , , );
+
+
+--H7L3 is d8200_counter:227|lpm_ff:52|dffs[0]~9 at LC40
+H7L3_or_out = H7_dffs[0];
+H7L3 = H7L3_or_out;
+
+
+--H1_dffs[7] is d8200_interface:220|lpm_ff:4|dffs[7] at LC8
+H1_dffs[7]_or_out = J1_dffs[7];
+H1_dffs[7]_reg_input = H1_dffs[7]_or_out;
+H1_dffs[7] = DFFE(H1_dffs[7]_reg_input, C1_141, , , );
+
+
+--H1_dffs[6] is d8200_interface:220|lpm_ff:4|dffs[6] at LC70
+H1_dffs[6]_or_out = J1_dffs[6];
+H1_dffs[6]_reg_input = H1_dffs[6]_or_out;
+H1_dffs[6] = DFFE(H1_dffs[6]_reg_input, C1_141, , , );
+
+
+--H1_dffs[5] is d8200_interface:220|lpm_ff:4|dffs[5] at LC69
+H1_dffs[5]_or_out = J1_dffs[5];
+H1_dffs[5]_reg_input = H1_dffs[5]_or_out;
+H1_dffs[5] = DFFE(H1_dffs[5]_reg_input, C1_141, , , );
+
+
+--H1_dffs[4] is d8200_interface:220|lpm_ff:4|dffs[4] at LC7
+H1_dffs[4]_or_out = J1_dffs[4];
+H1_dffs[4]_reg_input = H1_dffs[4]_or_out;
+H1_dffs[4] = DFFE(H1_dffs[4]_reg_input, C1_141, , , );
+
+
+--H1_dffs[3] is d8200_interface:220|lpm_ff:4|dffs[3] at LC4
+H1_dffs[3]_or_out = J1_dffs[3];
+H1_dffs[3]_reg_input = H1_dffs[3]_or_out;
+H1_dffs[3] = DFFE(H1_dffs[3]_reg_input, C1_141, , , );
+
+
+--H1_dffs[2] is d8200_interface:220|lpm_ff:4|dffs[2] at LC68
+H1_dffs[2]_or_out = J1_dffs[2];
+H1_dffs[2]_reg_input = H1_dffs[2]_or_out;
+H1_dffs[2] = DFFE(H1_dffs[2]_reg_input, C1_141, , , );
+
+
+--H1_dffs[1] is d8200_interface:220|lpm_ff:4|dffs[1] at LC2
+H1_dffs[1]_or_out = J1_dffs[1];
+H1_dffs[1]_reg_input = H1_dffs[1]_or_out;
+H1_dffs[1] = DFFE(H1_dffs[1]_reg_input, C1_141, , , );
+
+
+--H1_dffs[0] is d8200_interface:220|lpm_ff:4|dffs[0] at LC10
+H1_dffs[0]_or_out = J1_dffs[0];
+H1_dffs[0]_reg_input = H1_dffs[0]_or_out;
+H1_dffs[0] = DFFE(H1_dffs[0]_reg_input, C1_141, , , );
+
+
+--L2_dffs[1] is d8200_counter:227|lpm_counter:5|dffs[1] at LC115
+L2_dffs[1]_or_out = L2_dffs[1];
+L2_dffs[1]_reg_input = !L2_dffs[0] $ L2_dffs[1]_or_out;
+L2_dffs[1]_p2_out = D2L7 & D2L8 & D2L9 & F1L4 & !D2_83 & F12L4 & F12L5 & H5_dffs[0];
+L2_dffs[1] = DFFE(L2_dffs[1]_reg_input, F1L3, !L2_dffs[1]_p2_out, , );
+
+
+--L2_dffs[2] is d8200_counter:227|lpm_counter:5|dffs[2] at LC116
+L2_dffs[2]_p1_out = !L2_dffs[0] & L2_dffs[1];
+L2_dffs[2]_or_out = L2_dffs[2];
+L2_dffs[2]_reg_input = L2_dffs[2]_p1_out $ L2_dffs[2]_or_out;
+L2_dffs[2]_p2_out = D2L7 & D2L8 & D2L9 & F1L4 & !D2_83 & F12L4 & F12L5 & H5_dffs[0];
+L2_dffs[2] = DFFE(L2_dffs[2]_reg_input, F1L3, !L2_dffs[2]_p2_out, , );
+
+
+--L2_dffs[3] is d8200_counter:227|lpm_counter:5|dffs[3] at LC114
+L2_dffs[3]_p1_out = L2_dffs[2] & !L2_dffs[0] & L2_dffs[1];
+L2_dffs[3]_or_out = L2_dffs[3];
+L2_dffs[3]_reg_input = L2_dffs[3]_p1_out $ L2_dffs[3]_or_out;
+L2_dffs[3]_p2_out = D2L7 & D2L8 & D2L9 & F1L4 & !D2_83 & F12L4 & F12L5 & H5_dffs[0];
+L2_dffs[3] = DFFE(L2_dffs[3]_reg_input, F1L3, !L2_dffs[3]_p2_out, , );
+
+
+--L2_dffs[4] is d8200_counter:227|lpm_counter:5|dffs[4] at LC124
+L2_dffs[4]_p1_out = L2_dffs[3] & L2_dffs[2] & !L2_dffs[0] & L2_dffs[1];
+L2_dffs[4]_or_out = L2_dffs[4];
+L2_dffs[4]_reg_input = L2_dffs[4]_p1_out $ L2_dffs[4]_or_out;
+L2_dffs[4]_p2_out = D2L7 & D2L8 & D2L9 & F1L4 & !D2_83 & F12L4 & F12L5 & H5_dffs[0];
+L2_dffs[4] = DFFE(L2_dffs[4]_reg_input, F1L3, !L2_dffs[4]_p2_out, , );
+
+
+--L2_dffs[5] is d8200_counter:227|lpm_counter:5|dffs[5] at LC122
+L2_dffs[5]_p1_out = L2_dffs[4] & L2_dffs[3] & L2_dffs[2] & !L2_dffs[0] & L2_dffs[1];
+L2_dffs[5]_or_out = L2_dffs[5];
+L2_dffs[5]_reg_input = L2_dffs[5]_p1_out $ L2_dffs[5]_or_out;
+L2_dffs[5]_p2_out = D2L7 & D2L8 & D2L9 & F1L4 & !D2_83 & F12L4 & F12L5 & H5_dffs[0];
+L2_dffs[5] = DFFE(L2_dffs[5]_reg_input, F1L3, !L2_dffs[5]_p2_out, , );
+
+
+--L2_dffs[6] is d8200_counter:227|lpm_counter:5|dffs[6] at LC118
+L2_dffs[6]_p1_out = L2_dffs[5] & L2_dffs[4] & L2_dffs[3] & L2_dffs[2] & !L2_dffs[0] & L2_dffs[1];
+L2_dffs[6]_or_out = L2_dffs[6];
+L2_dffs[6]_reg_input = L2_dffs[6]_p1_out $ L2_dffs[6]_or_out;
+L2_dffs[6]_p2_out = D2L7 & D2L8 & D2L9 & F1L4 & !D2_83 & F12L4 & F12L5 & H5_dffs[0];
+L2_dffs[6] = DFFE(L2_dffs[6]_reg_input, F1L3, !L2_dffs[6]_p2_out, , );
+
+
+--D2_18 is d8200_counter:227|18 at LC106
+D2_18_or_out = L2_dffs[6];
+D2_18_reg_input = D2_18_or_out;
+D2_18 = DFFE(D2_18_reg_input, F1L3, , , );
+
+
+--D2L3 is d8200_counter:227|23~8 at LC110
+D2L3_p1_out = !D2_18 & TXDATA_SPORT1;
+D2L3_or_out = D2L3_p1_out;
+D2L3 = D2L3_or_out;
+
+
+--H7_dffs[8] is d8200_counter:227|lpm_ff:52|dffs[8] at LC41
+H7_dffs[8]_p1_out = !L2_dffs[7] & !L2_dffs[6] & !L2_dffs[5] & !L2_dffs[4] & !L2_dffs[3] & !L2_dffs[2] & !L2_dffs[1];
+H7_dffs[8]_or_out = H7_dffs[8]_p1_out;
+H7_dffs[8]_reg_input = H7_dffs[8]_or_out;
+H7_dffs[8] = DFFE(H7_dffs[8]_reg_input, F1L3, , , );
+
+
+--H7_dffs[6] is d8200_counter:227|lpm_ff:52|dffs[6] at LC33
+H7_dffs[6]_p1_out = L2_dffs[7] & L2_dffs[6] & L2_dffs[5] & L2_dffs[4];
+H7_dffs[6]_or_out = H7_dffs[6]_p1_out;
+H7_dffs[6]_reg_input = H7_dffs[6]_or_out;
+H7_dffs[6] = DFFE(H7_dffs[6]_reg_input, F1L3, , , );
+
+
+--H7_dffs[3] is d8200_counter:227|lpm_ff:52|dffs[3] at LC125
+H7_dffs[3]_p1_out = !L2_dffs[0] & !L2_dffs[6];
+H7_dffs[3]_or_out = H7_dffs[3]_p1_out;
+H7_dffs[3]_reg_input = H7_dffs[3]_or_out;
+H7_dffs[3] = DFFE(H7_dffs[3]_reg_input, F1L3, , , );
+
+
+--H7_dffs[2] is d8200_counter:227|lpm_ff:52|dffs[2] at LC109
+H7_dffs[2]_p1_out = !L2_dffs[0] & !L2_dffs[6];
+H7_dffs[2]_or_out = H7_dffs[2]_p1_out;
+H7_dffs[2]_reg_input = H7_dffs[2]_or_out;
+H7_dffs[2] = DFFE(H7_dffs[2]_reg_input, F1L3, , , );
+
+
+--J2_dffs[0] is d8200_interface:220|lpm_shiftreg:25|dffs[0] at LC108
+J2_dffs[0]_p1_out = D2_18 & TXDATA_SPORT1 & H7_dffs[6];
+J2_dffs[0]_p2_out = !H7_dffs[6] & H1_dffs[0];
+J2_dffs[0]_or_out = J2_dffs[0]_p1_out # J2_dffs[0]_p2_out;
+J2_dffs[0]_reg_input = J2_dffs[0]_or_out;
+J2_dffs[0] = DFFE(J2_dffs[0]_reg_input, !H7_dffs[0], , , );
+
+
+--H2_dffs[0] is d8200_interface:220|lpm_ff:26|dffs[0] at LC24
+H2_dffs[0]_or_out = J2_dffs[0];
+H2_dffs[0]_reg_input = H2_dffs[0]_or_out;
+H2_dffs[0] = DFFE(H2_dffs[0]_reg_input, !H7_dffs[6], , , );
+
+
+--J2_dffs[1] is d8200_interface:220|lpm_shiftreg:25|dffs[1] at LC31
+J2_dffs[1]_p1_out = H7_dffs[6] & J2_dffs[0];
+J2_dffs[1]_p2_out = !H7_dffs[6] & H1_dffs[1];
+J2_dffs[1]_or_out = J2_dffs[1]_p1_out # J2_dffs[1]_p2_out;
+J2_dffs[1]_reg_input = J2_dffs[1]_or_out;
+J2_dffs[1] = DFFE(J2_dffs[1]_reg_input, !H7_dffs[0], , , );
+
+
+--H2_dffs[1] is d8200_interface:220|lpm_ff:26|dffs[1] at LC103
+H2_dffs[1]_or_out = J2_dffs[1];
+H2_dffs[1]_reg_input = H2_dffs[1]_or_out;
+H2_dffs[1] = DFFE(H2_dffs[1]_reg_input, !H7_dffs[6], , , );
+
+
+--J2_dffs[2] is d8200_interface:220|lpm_shiftreg:25|dffs[2] at LC101
+J2_dffs[2]_p1_out = H7_dffs[6] & J2_dffs[1];
+J2_dffs[2]_p2_out = !H7_dffs[6] & H1_dffs[2];
+J2_dffs[2]_or_out = J2_dffs[2]_p1_out # J2_dffs[2]_p2_out;
+J2_dffs[2]_reg_input = J2_dffs[2]_or_out;
+J2_dffs[2] = DFFE(J2_dffs[2]_reg_input, !H7_dffs[0], , , );
+
+
+--J1_dffs[0] is d8200_interface:220|lpm_shiftreg:6|dffs[0] at LC15
+J1_dffs[0]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[0];
+J1_dffs[0]_p1_out = SER_DIN & !SER_CS;
+J1_dffs[0]_p2_out = SER_CS & s[0] & !SER_A1 & !SER_A0;
+J1_dffs[0]_p4_out = SER_CS & !SER_A1 & SER_A0 & s[8];
+J1_dffs[0]_or_out = J1_dffs[0]_p0_out # J1_dffs[0]_p1_out # J1_dffs[0]_p2_out # J1_dffs[0]_p4_out;
+J1_dffs[0]_reg_input = J1_dffs[0]_or_out;
+J1_dffs[0] = DFFE(J1_dffs[0]_reg_input, SER_CLK, , , );
+
+
+--H2_dffs[2] is d8200_interface:220|lpm_ff:26|dffs[2] at LC65
+H2_dffs[2]_or_out = J2_dffs[2];
+H2_dffs[2]_reg_input = H2_dffs[2]_or_out;
+H2_dffs[2] = DFFE(H2_dffs[2]_reg_input, !H7_dffs[6], , , );
+
+
+--H4_dffs[0] is d8200_interface:220|lpm_ff:67|dffs[0] at LC60
+H4_dffs[0]_or_out = J1_dffs[0];
+H4_dffs[0]_reg_input = H4_dffs[0]_or_out;
+H4_dffs[0] = DFFE(H4_dffs[0]_reg_input, C1L6, , , );
+
+
+--C1L6 is d8200_interface:220|68~14 at SEXP58
+C1L6 = EXP(SER_A0 & !SER_CS & !SER_A1);
+
+
+--J2_dffs[3] is d8200_interface:220|lpm_shiftreg:25|dffs[3] at LC72
+J2_dffs[3]_p1_out = H7_dffs[6] & J2_dffs[2];
+J2_dffs[3]_p2_out = !H7_dffs[6] & H1_dffs[3];
+J2_dffs[3]_or_out = J2_dffs[3]_p1_out # J2_dffs[3]_p2_out;
+J2_dffs[3]_reg_input = J2_dffs[3]_or_out;
+J2_dffs[3] = DFFE(J2_dffs[3]_reg_input, !H7_dffs[0], , , );
+
+
+--J1_dffs[1] is d8200_interface:220|lpm_shiftreg:6|dffs[1] at LC12
+J1_dffs[1]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[1];
+J1_dffs[1]_p1_out = J1_dffs[0] & !SER_CS;
+J1_dffs[1]_p2_out = SER_CS & s[1] & !SER_A1 & !SER_A0;
+J1_dffs[1]_p4_out = SER_CS & !SER_A1 & SER_A0 & s[9];
+J1_dffs[1]_or_out = J1_dffs[1]_p0_out # J1_dffs[1]_p1_out # J1_dffs[1]_p2_out # J1_dffs[1]_p4_out;
+J1_dffs[1]_reg_input = J1_dffs[1]_or_out;
+J1_dffs[1] = DFFE(J1_dffs[1]_reg_input, SER_CLK, , , );
+
+
+--H2_dffs[3] is d8200_interface:220|lpm_ff:26|dffs[3] at LC17
+H2_dffs[3]_or_out = J2_dffs[3];
+H2_dffs[3]_reg_input = H2_dffs[3]_or_out;
+H2_dffs[3] = DFFE(H2_dffs[3]_reg_input, !H7_dffs[6], , , );
+
+
+--H4_dffs[1] is d8200_interface:220|lpm_ff:67|dffs[1] at LC61
+H4_dffs[1]_or_out = J1_dffs[1];
+H4_dffs[1]_reg_input = H4_dffs[1]_or_out;
+H4_dffs[1] = DFFE(H4_dffs[1]_reg_input, C1L6, , , );
+
+
+--J2_dffs[4] is d8200_interface:220|lpm_shiftreg:25|dffs[4] at LC30
+J2_dffs[4]_p1_out = H7_dffs[6] & J2_dffs[3];
+J2_dffs[4]_p2_out = !H7_dffs[6] & H1_dffs[4];
+J2_dffs[4]_or_out = J2_dffs[4]_p1_out # J2_dffs[4]_p2_out;
+J2_dffs[4]_reg_input = J2_dffs[4]_or_out;
+J2_dffs[4] = DFFE(J2_dffs[4]_reg_input, !H7_dffs[0], , , );
+
+
+--J1_dffs[2] is d8200_interface:220|lpm_shiftreg:6|dffs[2] at LC16
+J1_dffs[2]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[2];
+J1_dffs[2]_p1_out = J1_dffs[1] & !SER_CS;
+J1_dffs[2]_p2_out = SER_CS & s[2] & !SER_A1 & !SER_A0;
+J1_dffs[2]_p4_out = SER_CS & !SER_A1 & SER_A0 & s[10];
+J1_dffs[2]_or_out = J1_dffs[2]_p0_out # J1_dffs[2]_p1_out # J1_dffs[2]_p2_out # J1_dffs[2]_p4_out;
+J1_dffs[2]_reg_input = J1_dffs[2]_or_out;
+J1_dffs[2] = DFFE(J1_dffs[2]_reg_input, SER_CLK, , , );
+
+
+--F5L1 is lpm_mux:133|muxlut:$00009|result_node~56 at LC107
+F5L1_p1_out = !H4_dffs[1] & !H4_dffs[0] & H7_dffs[7];
+F5L1_p2_out = !H4_dffs[1] & H4_dffs[0] & H6_dffs[7];
+F5L1_p3_out = H4_dffs[1] & !H4_dffs[0] & VIDEOFS;
+F5L1_or_out = F5L1_p1_out # F5L1_p2_out # F5L1_p3_out;
+F5L1 = F5L1_or_out;
+
+
+--H2_dffs[4] is d8200_interface:220|lpm_ff:26|dffs[4] at LC20
+H2_dffs[4]_or_out = J2_dffs[4];
+H2_dffs[4]_reg_input = H2_dffs[4]_or_out;
+H2_dffs[4] = DFFE(H2_dffs[4]_reg_input, !H7_dffs[6], , , );
+
+
+--H4_dffs[2] is d8200_interface:220|lpm_ff:67|dffs[2] at LC73
+H4_dffs[2]_or_out = J1_dffs[2];
+H4_dffs[2]_reg_input = H4_dffs[2]_or_out;
+H4_dffs[2] = DFFE(H4_dffs[2]_reg_input, C1L7, , , );
+
+
+--J2_dffs[5] is d8200_interface:220|lpm_shiftreg:25|dffs[5] at LC28
+J2_dffs[5]_p1_out = H7_dffs[6] & J2_dffs[4];
+J2_dffs[5]_p2_out = !H7_dffs[6] & H1_dffs[5];
+J2_dffs[5]_or_out = J2_dffs[5]_p1_out # J2_dffs[5]_p2_out;
+J2_dffs[5]_reg_input = J2_dffs[5]_or_out;
+J2_dffs[5] = DFFE(J2_dffs[5]_reg_input, !H7_dffs[0], , , );
+
+
+--J1_dffs[3] is d8200_interface:220|lpm_shiftreg:6|dffs[3] at LC66
+J1_dffs[3]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[3];
+J1_dffs[3]_p1_out = J1_dffs[2] & !SER_CS;
+J1_dffs[3]_p2_out = SER_CS & s[3] & !SER_A1 & !SER_A0;
+J1_dffs[3]_p4_out = SER_CS & !SER_A1 & SER_A0 & s[11];
+J1_dffs[3]_or_out = J1_dffs[3]_p0_out # J1_dffs[3]_p1_out # J1_dffs[3]_p2_out # J1_dffs[3]_p4_out;
+J1_dffs[3]_reg_input = J1_dffs[3]_or_out;
+J1_dffs[3] = DFFE(J1_dffs[3]_reg_input, SER_CLK, , , );
+
+
+--H2_dffs[5] is d8200_interface:220|lpm_ff:26|dffs[5] at LC19
+H2_dffs[5]_or_out = J2_dffs[5];
+H2_dffs[5]_reg_input = H2_dffs[5]_or_out;
+H2_dffs[5] = DFFE(H2_dffs[5]_reg_input, !H7_dffs[6], , , );
+
+
+--H4_dffs[3] is d8200_interface:220|lpm_ff:67|dffs[3] at LC51
+H4_dffs[3]_or_out = J1_dffs[3];
+H4_dffs[3]_reg_input = H4_dffs[3]_or_out;
+H4_dffs[3] = DFFE(H4_dffs[3]_reg_input, C1L6, , , );
+
+
+--J2_dffs[6] is d8200_interface:220|lpm_shiftreg:25|dffs[6] at LC29
+J2_dffs[6]_p1_out = H7_dffs[6] & J2_dffs[5];
+J2_dffs[6]_p2_out = !H7_dffs[6] & H1_dffs[6];
+J2_dffs[6]_or_out = J2_dffs[6]_p1_out # J2_dffs[6]_p2_out;
+J2_dffs[6]_reg_input = J2_dffs[6]_or_out;
+J2_dffs[6] = DFFE(J2_dffs[6]_reg_input, !H7_dffs[0], , , );
+
+
+--J1_dffs[4] is d8200_interface:220|lpm_shiftreg:6|dffs[4] at LC1
+J1_dffs[4]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[4];
+J1_dffs[4]_p1_out = J1_dffs[3] & !SER_CS;
+J1_dffs[4]_p2_out = SER_CS & s[4] & !SER_A1 & !SER_A0;
+J1_dffs[4]_p4_out = SER_CS & !SER_A1 & SER_A0 & s[12];
+J1_dffs[4]_or_out = J1_dffs[4]_p0_out # J1_dffs[4]_p1_out # J1_dffs[4]_p2_out # J1_dffs[4]_p4_out;
+J1_dffs[4]_reg_input = J1_dffs[4]_or_out;
+J1_dffs[4] = DFFE(J1_dffs[4]_reg_input, SER_CLK, , , );
+
+
+--F6L1 is lpm_mux:134|muxlut:$00009|result_node~56 at LC102
+F6L1_p1_out = !H4_dffs[3] & !H4_dffs[2] & H7_dffs[7];
+F6L1_p2_out = !H4_dffs[3] & H4_dffs[2] & H6_dffs[7];
+F6L1_p3_out = H4_dffs[3] & !H4_dffs[2] & VIDEOFS;
+F6L1_or_out = F6L1_p1_out # F6L1_p2_out # F6L1_p3_out;
+F6L1 = F6L1_or_out;
+
+
+--H2_dffs[6] is d8200_interface:220|lpm_ff:26|dffs[6] at LC26
+H2_dffs[6]_or_out = J2_dffs[6];
+H2_dffs[6]_reg_input = H2_dffs[6]_or_out;
+H2_dffs[6] = DFFE(H2_dffs[6]_reg_input, !H7_dffs[6], , , );
+
+
+--H3_dffs[4] is d8200_interface:220|lpm_ff:63|dffs[4] at LC54
+H3_dffs[4]_or_out = J1_dffs[4];
+H3_dffs[4]_reg_input = H3_dffs[4]_or_out;
+H3_dffs[4] = DFFE(H3_dffs[4]_reg_input, C1L3, , , );
+
+
+--H4_dffs[4] is d8200_interface:220|lpm_ff:67|dffs[4] at LC55
+H4_dffs[4]_or_out = J1_dffs[4];
+H4_dffs[4]_reg_input = H4_dffs[4]_or_out;
+H4_dffs[4] = DFFE(H4_dffs[4]_reg_input, C1L6, , , );
+
+
+--H5_dffs[4] is d8200_interface:220|lpm_ff:139|dffs[4] at LC62
+H5_dffs[4]_or_out = J1_dffs[4];
+H5_dffs[4]_reg_input = H5_dffs[4]_or_out;
+H5_dffs[4] = DFFE(H5_dffs[4]_reg_input, C1L9, , , );
+
+
+--J2_dffs[7] is d8200_interface:220|lpm_shiftreg:25|dffs[7] at LC23
+J2_dffs[7]_p1_out = J2_dffs[6] & H7_dffs[6];
+J2_dffs[7]_p2_out = !H7_dffs[6] & H1_dffs[7];
+J2_dffs[7]_or_out = J2_dffs[7]_p1_out # J2_dffs[7]_p2_out;
+J2_dffs[7]_reg_input = J2_dffs[7]_or_out;
+J2_dffs[7] = DFFE(J2_dffs[7]_reg_input, !H7_dffs[0], , , );
+
+
+--J1_dffs[5] is d8200_interface:220|lpm_shiftreg:6|dffs[5] at LC3
+J1_dffs[5]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[5];
+J1_dffs[5]_p1_out = J1_dffs[4] & !SER_CS;
+J1_dffs[5]_p2_out = SER_CS & s[5] & !SER_A1 & !SER_A0;
+J1_dffs[5]_p4_out = SER_CS & !SER_A1 & SER_A0 & s[13];
+J1_dffs[5]_or_out = J1_dffs[5]_p0_out # J1_dffs[5]_p1_out # J1_dffs[5]_p2_out # J1_dffs[5]_p4_out;
+J1_dffs[5]_reg_input = J1_dffs[5]_or_out;
+J1_dffs[5] = DFFE(J1_dffs[5]_reg_input, SER_CLK, , , );
+
+
+--F01L1 is lpm_mux:163|muxlut:$00009|result_node~11 at LC9
+F01L1_p1_out = AUD_OUT2 & H5_dffs[4];
+F01L1_p2_out = !H5_dffs[4] & AUD_OUT1;
+F01L1_or_out = F01L1_p1_out # F01L1_p2_out;
+F01L1 = F01L1_or_out;
+
+
+--C1_30 is d8200_interface:220|30 at LC21
+C1_30_or_out = J2_dffs[7];
+C1_30_reg_input = C1_30_or_out;
+C1_30 = DFFE(C1_30_reg_input, H7_dffs[0], , , );
+
+
+--H2_dffs[7] is d8200_interface:220|lpm_ff:26|dffs[7] at LC18
+H2_dffs[7]_or_out = J2_dffs[7];
+H2_dffs[7]_reg_input = H2_dffs[7]_or_out;
+H2_dffs[7] = DFFE(H2_dffs[7]_reg_input, !H7_dffs[6], , , );
+
+
+--H3_dffs[5] is d8200_interface:220|lpm_ff:63|dffs[5] at LC80
+H3_dffs[5]_or_out = J1_dffs[5];
+H3_dffs[5]_reg_input = H3_dffs[5]_or_out;
+H3_dffs[5] = DFFE(H3_dffs[5]_reg_input, C1L4, , , );
+
+
+--H4_dffs[5] is d8200_interface:220|lpm_ff:67|dffs[5] at LC79
+H4_dffs[5]_or_out = J1_dffs[5];
+H4_dffs[5]_reg_input = H4_dffs[5]_or_out;
+H4_dffs[5] = DFFE(H4_dffs[5]_reg_input, C1L7, , , );
+
+
+--H5_dffs[5] is d8200_interface:220|lpm_ff:139|dffs[5] at LC75
+H5_dffs[5]_or_out = J1_dffs[5];
+H5_dffs[5]_reg_input = H5_dffs[5]_or_out;
+H5_dffs[5] = DFFE(H5_dffs[5]_reg_input, C1L01, , , );
+
+
+--J1_dffs[6] is d8200_interface:220|lpm_shiftreg:6|dffs[6] at LC78
+J1_dffs[6]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[6];
+J1_dffs[6]_p1_out = J1_dffs[5] & !SER_CS;
+J1_dffs[6]_p2_out = SER_CS & s[6] & !SER_A1 & !SER_A0;
+J1_dffs[6]_p4_out = SER_CS & !SER_A1 & SER_A0 & NOSIG;
+J1_dffs[6]_or_out = J1_dffs[6]_p0_out # J1_dffs[6]_p1_out # J1_dffs[6]_p2_out # J1_dffs[6]_p4_out;
+J1_dffs[6]_reg_input = J1_dffs[6]_or_out;
+J1_dffs[6] = DFFE(J1_dffs[6]_reg_input, SER_CLK, , , );
+
+
+--F9L1 is lpm_mux:161|muxlut:$00009|result_node~15 at LC11
+F9L1_p1_out = H5_dffs[5] & AUD_OUT2;
+F9L1_p2_out = !H5_dffs[5] & AUD_OUT1;
+F9L1_or_out = F9L1_p1_out # F9L1_p2_out;
+F9L1 = F9L1_or_out;
+
+
+--D2L2 is d8200_counter:227|19~9 at LC38
+D2L2_p1_out = D2_18 & C1_30;
+D2L2_p2_out = !D2_18 & SDOUT1;
+D2L2_or_out = D2L2_p1_out # D2L2_p2_out;
+D2L2 = D2L2_or_out;
+
+
+--F3L1 is lpm_mux:113|muxlut:$00009|result_node~81 at LC120
+F3L1_p0_out = H3_dffs[5] & H3_dffs[4] & !E1_13;
+F3L1_p1_out = input_clk & H5_dffs[3] & !H3_dffs[5] & !H3_dffs[4];
+F3L1_p2_out = !H5_dffs[3] & !H3_dffs[5] & !H3_dffs[4] & !E1_13;
+F3L1_p3_out = !H3_dffs[5] & H3_dffs[4] & RMCK1;
+F3L1_p4_out = H3_dffs[5] & !H3_dffs[4] & RMCK2;
+F3L1_or_out = F3L1_p0_out # F3L1_p1_out # F3L1_p2_out # F3L1_p3_out # F3L1_p4_out;
+F3L1 = F3L1_or_out;
+
+
+--F7L1 is lpm_mux:135|muxlut:$00009|result_node~56 at LC117
+F7L1_p1_out = !H4_dffs[5] & !H4_dffs[4] & H7_dffs[7];
+F7L1_p2_out = !H4_dffs[5] & H4_dffs[4] & H6_dffs[7];
+F7L1_p3_out = H4_dffs[5] & !H4_dffs[4] & VIDEOFS;
+F7L1_or_out = F7L1_p1_out # F7L1_p2_out # F7L1_p3_out;
+F7L1 = F7L1_or_out;
+
+
+--H3_dffs[6] is d8200_interface:220|lpm_ff:63|dffs[6] at LC74
+H3_dffs[6]_or_out = J1_dffs[6];
+H3_dffs[6]_reg_input = H3_dffs[6]_or_out;
+H3_dffs[6] = DFFE(H3_dffs[6]_reg_input, C1L4, , , );
+
+
+--H4_dffs[6] is d8200_interface:220|lpm_ff:67|dffs[6] at LC71
+H4_dffs[6]_or_out = J1_dffs[6];
+H4_dffs[6]_reg_input = H4_dffs[6]_or_out;
+H4_dffs[6] = DFFE(H4_dffs[6]_reg_input, C1L7, , , );
+
+
+--F9L2 is lpm_mux:161|muxlut:$00009|result_node~18 at LC86
+F9L2_p1_out = H5_dffs[5] & AUD_OUT2;
+F9L2_p2_out = !H5_dffs[5] & AUD_OUT1;
+F9L2_or_out = F9L2_p1_out # F9L2_p2_out;
+F9L2 = F9L2_or_out;
+
+
+--J1_dffs[7] is d8200_interface:220|lpm_shiftreg:6|dffs[7] at LC76
+J1_dffs[7]_p0_out = SER_CS & SER_A1 & SER_A0 & H2_dffs[7];
+J1_dffs[7]_p1_out = J1_dffs[6] & !SER_CS;
+J1_dffs[7]_p2_out = SER_CS & s[7] & !SER_A1 & !SER_A0;
+J1_dffs[7]_p4_out = SER_CS & !SER_A1 & SER_A0 & LOCKED;
+J1_dffs[7]_or_out = J1_dffs[7]_p0_out # J1_dffs[7]_p1_out # J1_dffs[7]_p2_out # J1_dffs[7]_p4_out;
+J1_dffs[7]_reg_input = J1_dffs[7]_or_out;
+J1_dffs[7] = DFFE(J1_dffs[7]_reg_input, SER_CLK, , , );
+
+
+--C1_15 is d8200_interface:220|15 at LC5
+C1_15_or_out = J1_dffs[7];
+C1_15_reg_input = C1_15_or_out;
+C1_15 = DFFE(C1_15_reg_input, !SER_CLK, , , );
+
+
+--H3_dffs[7] is d8200_interface:220|lpm_ff:63|dffs[7] at LC14
+H3_dffs[7]_or_out = J1_dffs[7];
+H3_dffs[7]_reg_input = H3_dffs[7]_or_out;
+H3_dffs[7] = DFFE(H3_dffs[7]_reg_input, C1L5, , , );
+
+
+--H4_dffs[7] is d8200_interface:220|lpm_ff:67|dffs[7] at LC13
+H4_dffs[7]_or_out = J1_dffs[7];
+H4_dffs[7]_reg_input = H4_dffs[7]_or_out;
+H4_dffs[7] = DFFE(H4_dffs[7]_reg_input, C1L8, , , );
+
+
+--F8L1 is lpm_mux:136|muxlut:$00009|result_node~56 at LC123
+F8L1_p1_out = !H4_dffs[7] & !H4_dffs[6] & H7_dffs[7];
+F8L1_p2_out = !H4_dffs[7] & H4_dffs[6] & H6_dffs[7];
+F8L1_p3_out = H4_dffs[7] & !H4_dffs[6] & VIDEOFS;
+F8L1_or_out = F8L1_p1_out # F8L1_p2_out # F8L1_p3_out;
+F8L1 = F8L1_or_out;
+
+
+--F4L1 is lpm_mux:114|muxlut:$00009|result_node~81 at LC128
+F4L1_p0_out = H3_dffs[7] & H3_dffs[6] & !E1_13;
+F4L1_p1_out = input_clk & H5_dffs[3] & !H3_dffs[7] & !H3_dffs[6];
+F4L1_p2_out = !H5_dffs[3] & !H3_dffs[7] & !H3_dffs[6] & !E1_13;
+F4L1_p3_out = !H3_dffs[7] & H3_dffs[6] & RMCK1;
+F4L1_p4_out = H3_dffs[7] & !H3_dffs[6] & RMCK2;
+F4L1_or_out = F4L1_p0_out # F4L1_p1_out # F4L1_p2_out # F4L1_p3_out # F4L1_p4_out;
+F4L1 = F4L1_or_out;
+
+
+--F11L1 is lpm_mux:186|muxlut:$00009|result_node~10sexp at SEXP57
+F11L1 = EXP(!E1_13 & !H5_dffs[3]);
+
+
+--F1L1 is lpm_mux:16|muxlut:$00009|_~10sexp at SEXP56
+F1L1 = EXP(RMCK1 & H3_dffs[0]);
+
+
+--F2L1 is lpm_mux:17|muxlut:$00009|_~10sexp at SEXP85
+F2L1 = EXP(RMCK1 & H3_dffs[2]);
+
+
+--F12L1 is lpm_mux:228|muxlut:$00009|result_node~24sexp2 at SEXP54
+F12L1 = EXP(!H6_dffs[7] & !H5_dffs[1]);
+
+
+--F12L2 is lpm_mux:228|muxlut:$00009|result_node~24sexp3 at SEXP55
+F12L2 = EXP(!VIDEOFS & H5_dffs[1]);
+
+
+--F22L3 is lpm_mux:234|muxlut:$00009|result_node~24sexp2 at SEXP83
+F22L3 = EXP(!H7_dffs[7] & !H5_dffs[0]);
+
+
+--F22L4 is lpm_mux:234|muxlut:$00009|result_node~24sexp3 at SEXP84
+F22L4 = EXP(!VIDEOFS & H5_dffs[0]);
+
+
+--F2L7 is lpm_mux:17|muxlut:$00009|result_node~111bal at LC99
+F2L7_p0_out = !H3_dffs[3] & H3_dffs[2] & !RMCK1;
+F2L7_p1_out = !input_clk & H5_dffs[3] & !H3_dffs[3] & !H3_dffs[2];
+F2L7_p2_out = !H5_dffs[3] & !H3_dffs[3] & !H3_dffs[2] & E1_13;
+F2L7_p3_out = H3_dffs[3] & H3_dffs[2] & E1_13;
+F2L7_p4_out = H3_dffs[3] & !H3_dffs[2] & !RMCK2;
+F2L7_or_out = F2L7_p0_out # F2L7_p1_out # F2L7_p2_out # F2L7_p3_out # F2L7_p4_out;
+F2L7 = !(F2L7_or_out);
+
+
+--F1L3 is lpm_mux:16|muxlut:$00009|result_node~108bal at LC97
+F1L3_p0_out = !H3_dffs[1] & H3_dffs[0] & !RMCK1;
+F1L3_p1_out = !input_clk & H5_dffs[3] & !H3_dffs[1] & !H3_dffs[0];
+F1L3_p2_out = !H5_dffs[3] & !H3_dffs[1] & !H3_dffs[0] & E1_13;
+F1L3_p3_out = H3_dffs[1] & H3_dffs[0] & E1_13;
+F1L3_p4_out = H3_dffs[1] & !H3_dffs[0] & !RMCK2;
+F1L3_or_out = F1L3_p0_out # F1L3_p1_out # F1L3_p2_out # F1L3_p3_out # F1L3_p4_out;
+F1L3 = !(F1L3_or_out);
+
+
+--VIDEOFS is VIDEOFS at PIN_52
+--operation mode is input
+
+VIDEOFS = INPUT();
+
+
+--input_clk is input_clk at PIN_90
+--operation mode is input
+
+input_clk = INPUT();
+
+
+--SDOUT1 is SDOUT1 at PIN_78
+--operation mode is input
+
+SDOUT1 = INPUT();
+
+
+--TXDATA_SPORT1 is TXDATA_SPORT1 at PIN_25
+--operation mode is input
+
+TXDATA_SPORT1 = INPUT();
+
+
+--SER_DIN is SER_DIN at PIN_36
+--operation mode is input
+
+SER_DIN = INPUT();
+
+
+--SER_CLK is SER_CLK at PIN_35
+--operation mode is input
+
+SER_CLK = INPUT();
+
+
+--SER_CS is SER_CS at PIN_14
+--operation mode is input
+
+SER_CS = INPUT();
+
+
+--SER_A0 is SER_A0 at PIN_13
+--operation mode is input
+
+SER_A0 = INPUT();
+
+
+--SER_A1 is SER_A1 at PIN_12
+--operation mode is input
+
+SER_A1 = INPUT();
+
+
+--s[13] is s[13] at PIN_37
+--operation mode is input
+
+s[13] = INPUT();
+
+
+--s[12] is s[12] at PIN_40
+--operation mode is input
+
+s[12] = INPUT();
+
+
+--s[11] is s[11] at PIN_50
+--operation mode is input
+
+s[11] = INPUT();
+
+
+--s[10] is s[10] at PIN_49
+--operation mode is input
+
+s[10] = INPUT();
+
+
+--s[9] is s[9] at PIN_48
+--operation mode is input
+
+s[9] = INPUT();
+
+
+--s[8] is s[8] at PIN_47
+--operation mode is input
+
+s[8] = INPUT();
+
+
+--s[7] is s[7] at PIN_46
+--operation mode is input
+
+s[7] = INPUT();
+
+
+--s[6] is s[6] at PIN_45
+--operation mode is input
+
+s[6] = INPUT();
+
+
+--s[5] is s[5] at PIN_44
+--operation mode is input
+
+s[5] = INPUT();
+
+
+--s[4] is s[4] at PIN_42
+--operation mode is input
+
+s[4] = INPUT();
+
+
+--s[3] is s[3] at PIN_30
+--operation mode is input
+
+s[3] = INPUT();
+
+
+--s[2] is s[2] at PIN_29
+--operation mode is input
+
+s[2] = INPUT();
+
+
+--s[1] is s[1] at PIN_28
+--operation mode is input
+
+s[1] = INPUT();
+
+
+--s[0] is s[0] at PIN_27
+--operation mode is input
+
+s[0] = INPUT();
+
+
+--LOCKED is LOCKED at PIN_53
+--operation mode is input
+
+LOCKED = INPUT();
+
+
+--NOSIG is NOSIG at PIN_54
+--operation mode is input
+
+NOSIG = INPUT();
+
+
+--RMCK2 is RMCK2 at PIN_75
+--operation mode is input
+
+RMCK2 = INPUT();
+
+
+--RMCK1 is RMCK1 at PIN_65
+--operation mode is input
+
+RMCK1 = INPUT();
+
+
+--SDOUT2 is SDOUT2 at PIN_84
+--operation mode is input
+
+SDOUT2 = INPUT();
+
+
+--TXDATA_SPORT2 is TXDATA_SPORT2 at PIN_56
+--operation mode is input
+
+TXDATA_SPORT2 = INPUT();
+
+
+--AUD_OUT1 is AUD_OUT1 at PIN_94
+--operation mode is input
+
+AUD_OUT1 = INPUT();
+
+
+--AUD_OUT2 is AUD_OUT2 at PIN_92
+--operation mode is input
+
+AUD_OUT2 = INPUT();
+
+
+--TXFS_SPORT1 is TXFS_SPORT1 at PIN_23
+--operation mode is input
+
+TXFS_SPORT1 = INPUT();
+
+
+--TXFS_SPORT2 is TXFS_SPORT2 at PIN_58
+--operation mode is input
+
+TXFS_SPORT2 = INPUT();
+
+
+--FLAG1 is FLAG1 at PIN_33
+--operation mode is input
+
+FLAG1 = INPUT();
+
+
+--FLAG2 is FLAG2 at PIN_32
+--operation mode is input
+
+FLAG2 = INPUT();
+
+
+--FLAG3 is FLAG3 at PIN_31
+--operation mode is input
+
+FLAG3 = INPUT();
+
+
+--SPARE_OUT is SPARE_OUT at PIN_10
+--operation mode is output
+
+SPARE_OUT = OUTPUT(A1L1);
+
+
+--SHARC_CLK is SHARC_CLK at PIN_7
+--operation mode is output
+
+SHARC_CLK = OUTPUT(A1L01);
+
+
+--JACK_OUT is JACK_OUT at PIN_99
+--operation mode is output
+
+JACK_OUT = OUTPUT(F21L1);
+
+
+--PIC_CLK is PIC_CLK at PIN_8
+--operation mode is output
+
+PIC_CLK = OUTPUT(E1_4);
+
+
+--RXCLK_SPORT2 is RXCLK_SPORT2 at PIN_17
+--operation mode is output
+
+RXCLK_SPORT2 = OUTPUT(H6_dffs[1]);
+
+
+--TXCLK_SPORT2 is TXCLK_SPORT2 at PIN_57
+--operation mode is output
+
+TXCLK_SPORT2 = OUTPUT(H6L3);
+
+
+--SDIN2 is SDIN2 at PIN_69
+--operation mode is output
+
+SDIN2 = OUTPUT(D1L3);
+
+
+--RXDATA_SPORT2 is RXDATA_SPORT2 at PIN_16
+--operation mode is output
+
+RXDATA_SPORT2 = OUTPUT(D1L2);
+
+
+--ISCLK2 is ISCLK2 at PIN_68
+--operation mode is output
+
+ISCLK2 = OUTPUT(H6_dffs[2]);
+
+
+--OSCLK2 is OSCLK2 at PIN_80
+--operation mode is output
+
+OSCLK2 = OUTPUT(H6_dffs[3]);
+
+
+--RXFS_SPORT2 is RXFS_SPORT2 at PIN_19
+--operation mode is output
+
+RXFS_SPORT2 = OUTPUT(H6_dffs[8]);
+
+
+--TXCLK_SPORT1 is TXCLK_SPORT1 at PIN_24
+--operation mode is output
+
+TXCLK_SPORT1 = OUTPUT(H7_dffs[0]);
+
+
+--RXCLK_SPORT1 is RXCLK_SPORT1 at PIN_21
+--operation mode is output
+
+RXCLK_SPORT1 = OUTPUT(H7L3);
+
+
+--SDIN1 is SDIN1 at PIN_72
+--operation mode is output
+
+SDIN1 = OUTPUT(D2L3);
+
+
+--RXFS_SPORT1 is RXFS_SPORT1 at PIN_20
+--operation mode is output
+
+RXFS_SPORT1 = OUTPUT(H7_dffs[8]);
+
+
+--OSCLK1 is OSCLK1 at PIN_83
+--operation mode is output
+
+OSCLK1 = OUTPUT(H7_dffs[3]);
+
+
+--ISCLK1 is ISCLK1 at PIN_71
+--operation mode is output
+
+ISCLK1 = OUTPUT(H7_dffs[2]);
+
+
+--ILRCLK1 is ILRCLK1 at PIN_70
+--operation mode is output
+
+ILRCLK1 = OUTPUT(F5L1);
+
+
+--ILRCLK2 is ILRCLK2 at PIN_67
+--operation mode is output
+
+ILRCLK2 = OUTPUT(F6L1);
+
+
+--OUTPUT1 is OUTPUT1 at PIN_97
+--operation mode is output
+
+OUTPUT1 = OUTPUT(F01L1);
+
+
+--OUTPUT2 is OUTPUT2 at PIN_96
+--operation mode is output
+
+OUTPUT2 = OUTPUT(F9L1);
+
+
+--OMCK1 is OMCK1 at PIN_79
+--operation mode is output
+
+OMCK1 = OUTPUT(F3L1);
+
+
+--RXDATA_SPORT1 is RXDATA_SPORT1 at PIN_22
+--operation mode is output
+
+RXDATA_SPORT1 = OUTPUT(D2L2);
+
+
+--OLRCLK1 is OLRCLK1 at PIN_77
+--operation mode is output
+
+OLRCLK1 = OUTPUT(F7L1);
+
+
+--OUTPUT3 is OUTPUT3 at PIN_55
+--operation mode is output
+
+OUTPUT3 = OUTPUT(F9L2);
+
+
+--SER_DOUT is SER_DOUT at PIN_100
+--operation mode is output
+
+SER_DOUT_tri_out = TRI(C1_15, !A1L75);
+SER_DOUT = OUTPUT(SER_DOUT_tri_out);
+
+
+--OLRCLK2 is OLRCLK2 at PIN_81
+--operation mode is output
+
+OLRCLK2 = OUTPUT(F8L1);
+
+
+--OMCK2 is OMCK2 at PIN_85
+--operation mode is output
+
+OMCK2 = OUTPUT(F4L1);
+
+
+--A1L75 is SER_CS~28 at LC56
+A1L75_or_out = SER_CS;
+A1L75 = A1L75_or_out;
+
+
+
+
+
+
+--C1L4 is d8200_interface:220|64~24 at SEXP65
+C1L4 = EXP(!SER_A0 & !SER_CS & !SER_A1);
+
+
+--F11L2 is lpm_mux:186|muxlut:$00009|result_node~11 at SEXP81
+F11L2 = EXP(!E1_13 & !H5_dffs[3]);
+
+
+--F22L5 is lpm_mux:234|muxlut:$00009|result_node~26 at SEXP113
+F22L5 = EXP(H5_dffs[1] & VIDEOFS & H5_dffs[0]);
+
+
+--D2L7 is d8200_counter:227|82~89 at SEXP114
+D2L7 = EXP(!input_clk & !H3_dffs[1] & F11L3 & F1L2);
+
+
+--F11L3 is lpm_mux:186|muxlut:$00009|result_node~12 at SEXP115
+F11L3 = EXP(!E1_13 & !H5_dffs[3]);
+
+
+--F1L2 is lpm_mux:16|muxlut:$00009|_~11 at SEXP116
+F1L2 = EXP(RMCK1 & H3_dffs[0]);
+
+
+--D2L8 is d8200_counter:227|82~90 at SEXP117
+D2L8 = EXP(!H5_dffs[3] & !H3_dffs[1] & F11L3 & F1L2);
+
+
+--D2L9 is d8200_counter:227|82~91 at SEXP118
+D2L9 = EXP(!H3_dffs[1] & H3_dffs[0] & F1L2);
+
+
+--F12L4 is lpm_mux:228|muxlut:$00009|result_node~28 at SEXP119
+F12L4 = EXP(!H6_dffs[7] & !H5_dffs[1]);
+
+
+--F12L5 is lpm_mux:228|muxlut:$00009|result_node~29 at SEXP121
+F12L5 = EXP(!VIDEOFS & H5_dffs[1]);
+
+
+--C1L7 is d8200_interface:220|68~22 at SEXP67
+C1L7 = EXP(SER_A0 & !SER_CS & !SER_A1);
+
+
+--C1L01 is d8200_interface:220|138~13 at SEXP68
+C1L01 = EXP(!SER_A0 & !SER_CS & SER_A1);
+
+
+--C1L5 is d8200_interface:220|64~25 at SEXP2
+C1L5 = EXP(!SER_A0 & !SER_CS & !SER_A1);
+
+
+--C1L8 is d8200_interface:220|68~23 at SEXP4
+C1L8 = EXP(SER_A0 & !SER_CS & !SER_A1);
+
+

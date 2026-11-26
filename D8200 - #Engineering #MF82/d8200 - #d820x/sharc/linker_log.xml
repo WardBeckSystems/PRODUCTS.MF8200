@@ -1,0 +1,11 @@
+<?xml version="1.0" standalone="no"?>
+<?xml-stylesheet type="text/xsl" href="file:///C:/Program Files/Analog Devices/VisualDSP 3.5 32-Bit/System/linker_log.xsl"?>
+<DOCUMENT gen_time='Tue Sep 06 15:16:06 2005
+'>
+<MSG id='00C193D0' mid='el2011' type='Error'>
+<TEXT><![CDATA[Invalid memory range and/or width for memory 'seg_dmdf'
+WIDTH(40) is illegal for internal memory segment.
+Internal memory width must be a multiple of 16.
+Use WIDTH(48) for 40-bit data in internal memory.]]></TEXT>
+</MSG>
+</DOCUMENT>

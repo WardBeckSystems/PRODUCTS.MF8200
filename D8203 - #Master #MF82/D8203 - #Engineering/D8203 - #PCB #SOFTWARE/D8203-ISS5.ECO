@@ -1,0 +1,58 @@
+; P-CAD 2002 Schematic Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.sch]--Fri Jul 08 12:17:42 2005
+CompReplace "C26" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C26" "Value" "10\10" "" "string" ""
+CompReplace "C59" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C59" "Value" "10\10" "" "string" ""
+CompReplace "C37" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C37" "Value" "10\10" "" "string" ""
+CompReplace "C53" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C53" "Value" "10\10" "" "string" ""
+CompReplace "C51" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C51" "Value" "10\10" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.pcb]--Fri Jul 08 12:22:52 2005
+CompReplace "C26" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C26" "Value" "10\35" "" "string" ""
+CompAttrModify "C26" "Value" "10\35" "" "string" ""
+CompReplace "C59" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C59" "Value" "10\35" "" "string" ""
+CompAttrModify "C59" "Value" "10\35" "" "string" ""
+CompReplace "C37" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C37" "Value" "10\35" "" "string" ""
+CompAttrModify "C37" "Value" "10\35" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.pcb]--Fri Jul 08 12:28:00 2005
+CompAttrModify "C37" "Value" "10\10" "" "string" ""
+CompAttrModify "C59" "Value" "10\10" "" "string" ""
+CompAttrModify "C26" "Value" "10\10" "" "string" ""
+CompReplace "C53" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C53" "Value" "10\35" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.pcb]--Fri Jul 08 12:29:43 2005
+CompAttrModify "C53" "Value" "10\35" "" "string" ""
+CompAttrModify "C53" "Value" "10\10" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.pcb]--Fri Jul 08 12:37:17 2005
+CompReplace "C51" "CAP100P" "CAP-ACASEPOL"
+CompAttrModify "C51" "Value" "10\35" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.pcb]--Fri Jul 08 12:38:37 2005
+CompAttrModify "C51" "Value" "10\35" "" "string" ""
+CompAttrModify "C51" "Value" "10\10" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.pcb]--Fri Jul 08 13:36:12 2005
+CompAttrModify "C3" "Value" "10/10" "" "string" ""
+CompAttrModify "C4" "Value" "10/10" "" "string" ""
+; P-CAD 2002 Schematic Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.sch]--Fri Jul 08 13:36:34 2005
+CompAttrModify "R55" "Value" "68R1" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.pcb]--Fri Jul 08 13:37:16 2005
+CompAttrModify "C5" "Value" "10/10" "" "string" ""
+; P-CAD 2002 Schematic Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.sch]--Fri Jul 08 13:37:57 2005
+CompAttrModify "R49" "Value" "68R1" "" "string" ""
+; P-CAD 2002 Schematic Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.sch]--Fri Jul 08 13:40:10 2005
+CompAttrAdd "C62" "Value" "sot" "" "string" ""
+CompAttrAdd "C63" "Value" "sot" "" "string" ""
+CompAttrAdd "C64" "Value" "sot" "" "string" ""
+CompAttrAdd "C65" "Value" "sot" "" "string" ""
+; P-CAD 2002 Schematic Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.sch]--Fri Jul 08 13:40:39 2005
+CompAttrModify "T5" "Value" "PE-65612"
+; P-CAD 2002 Schematic Version 17.00.50 [H:\D82XX\D8203\D8203-ISS5.sch]--Fri Jul 08 13:41:09 2005
+CompAttrModify "T4" "Value" "PE-65612"
+CompAttrModify "T3" "Value" "PE-65612"
+CompAttrModify "T2" "Value" "PE-65612"
+; P-CAD 2002 PCB Version 17.01.22 [H:\D82XX\D8203\D8203-ISS5.pcb]--Wed Oct 10 08:13:17 2007
+CompAttrModify "Q1" "Value" "2N4401" "" "string" ""

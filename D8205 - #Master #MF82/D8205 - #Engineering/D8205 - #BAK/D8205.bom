@@ -1,0 +1,48 @@
+ACCEL Bill of Materials                                      D8205.pcb
+
+                                D8205
+
+======================================================================
+
+Count  Value           ComponentName   PatternName     Description    
+------ --------------- --------------- --------------- ---------------
+
+    13 0.1             CAP100          CAP100                         
+     6 0.1             CAP1206         1206                           
+     2 0.47            CAP200          CAP200                         
+     2 1K78            R400            R400                           
+     1 1uH             R400            R400                           
+     9 1\35            CAP100P         CAP100P                        
+     1 2K              R400            R400                           
+     1 2R2             R400            R400                           
+     1 4M9152          XTAL1           XTAL1                          
+     2 5K MULTI        MULTI           MULTI                          
+     2 10K             R1206           1206                           
+     2 10R             R400            R400                           
+     1 20K-COM         RES6SIPB        SIP6            Five Bussed Res
+     2 22p             CAP200          CAP200                         
+     1 24.576MHZ       OSC1            DIP8                           
+     1 27C512          27C512          DIP28                          
+     2 75R             R400            R400                           
+     7 75R\75-110R\110 R400            R400                           
+     3 110R            R400            R400                           
+     1 220\35          C150RAD         C150R                          
+     4 300R            R400            R400                           
+     3 620R            R400            R400                           
+     1 7905            79XX-1          REG1                           
+     2 8200p           CAP200          CAP200                         
+     1 ADSP21061       SHARC61         MQFP240         ADSP-21061KS-160, $81               
+     5 BERG1X3         H1X3            H1X3                           
+     3 BERG2X3         H2X3            H2X3                           
+     2 CS8420          CS8420          SOL28                          
+     1 D8205PCB        EDAC30\156      EDAC30\156       $30              
+     1 EL2099          EL2099          EL2099                         
+     1 GREEN           LEDRA1          LEDRA                          
+     1 LM2825          LM2825          DIP24                          
+     3 PE65612         AESPULSE        AESPULSE                       
+     7 PE65612-0R\75   AESPULSE        AESPULSE                       
+     1 PIC16C73        PIC16C63        DIP28S                         
+     1 RED             LEDRA1          LEDRA                          
+     2 RXE050          RXE050          CAP200                         
+     1 TRS JACK        JACK1           TRS                            
+     2 YELLOW          LEDRA1          LEDRA                          

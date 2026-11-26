@@ -1,0 +1,288 @@
+MPASM 01.40 Released            D8202.ASM   12-11-1997  17:19:12         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001         ERRORLEVEL -302
+                    00002 ;      ABB-1 AUDIO BIT BUDDY
+                    00003 
+                    00004         LIST    P=16C5X,R=DEC
+                    00005         #INCLUDE "P16C5X.INC"
+                    00001         LIST
+                    00002 ; P16C5X.INC  Standard Header File, Version 3.30    Microchip Technology, Inc.
+                    00224         LIST
+                    00006 
+                    00007 ;       MOVLW 100
+                    00008 ;************ CPU CONTROL MACROS **********
+                    00009 
+                    00010 BANK0   MACRO
+                    00011         BCF STATUS,5
+                    00012         ENDM
+                    00013 
+                    00014 BANK1   MACRO
+                    00015         BSF STATUS,5
+                    00016         ENDM
+                    00017 
+  0000004F          00018 BINIT   EQU 0X4F
+                    00019 ;************ PROGRAM CONSTANTS*************
+                    00020 
+                    00021 
+  00000002          00022 Z       EQU 2           ;ZER0 FLAG IN STATUS REG
+                    00023 
+                    00024 ;*************  BANK0  RAM *****************
+0007                00025         ORG 07H         ;BANK0 MEMORY 
+                    00026 
+                    00027 
+                    00028 ;
+                    00029 
+0007                00030 MUX     RES 1   ;HOLDS MUX STSATUS
+0008                00031 STATERR RES 1   ;
+0009                00032 ERR     RES 1
+                    00033 
+000A                00034 FREQ    RES 1
+000B                00035 STAT    RES 1
+                    00036 ;       TEMP RAM REGISTERS
+000C                00037 TEMP    RES 1
+000D                00038 TEMP2   RES 1
+                    00039 
+                    00040 
+                    00041 
+000E                00042 DELAY1  RES 1           ;TEMP REG FOR DELAY ROUTINES
+000F                00043 DELAY2  RES 1           ;TEMP REG FOR DELAY ROUTINES
+                    00044 
+                    00045 
+                    00046 
+                    00047 ;********************  BANK 1 FILE REISTERS*****************
+                    00048 
+                    00049 
+                    00050 ;    160 THROUGH 256 ARE GENERAL PURPOSE REGISTERS
+MPASM 01.40 Released            D8202.ASM   12-11-1997  17:19:12         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00051 
+                    00052 
+                    00053 
+                    00054 
+                    00055 ;***************  RESET  ****************************
+01FF                00056         ORG 0X1FF
+01FF 0A00           00057         GOTO RESET
+0000                00058         ORG 0
+0000 0918           00059 RESET   CALL INIT
+0001 0A24           00060         GOTO MAIN
+                    00061 
+                    00062 ;*************  INTERRUPTS  *************************
+                    00063 
+                    00064 ;       ORG 4H
+                    00065 ;       RETFIE
+                    00066 ;******  TABLE LOOKUP ****************************
+                    00067 ;ERROR
+Message[305]: Using default destination of 1 (file).
+0002 01E2           00068 TABLE1  ADDWF PCL
+0003 0801           00069         RETLW B'00000001'
+0004 0801           00070         RETLW B'00000001'
+0005 0802           00071         RETLW B'00000010'
+0006 0802           00072         RETLW B'00000010'       ;
+0007 0802           00073         RETLW B'00000010'
+0008 0802           00074         RETLW B'00000010'
+0009 0802           00075         RETLW B'00000010'
+000A 0804           00076         RETLW B'00000100'
+000B 0000           00077         NOP
+000C 0000           00078         NOP
+                    00079 ;FREQ
+Message[305]: Using default destination of 1 (file).
+000D 01E2           00080 TABLE2  ADDWF PCL
+000E 0820           00081         RETLW B'00100000'
+000F 0840           00082         RETLW B'01000000'
+0010 0880           00083         RETLW B'10000000'
+0011 0810           00084         RETLW B'00010000'       ;
+0012 0840           00085         RETLW B'01000000'
+0013 0880           00086         RETLW B'10000000'
+0014 0820           00087         RETLW B'00100000'
+0015 0810           00088         RETLW B'00010000'
+0016 0000           00089         NOP
+0017 0000           00090         NOP
+                    00091 ;************** INIT  ******************************
+                    00092 
+0018                00093 INIT
+0018 0C3C           00094         MOVLW B'0111100'
+0019 0006           00095         TRIS PORTB
+001A 0C00           00096         MOVLW B'00000000'
+001B 0005           00097         TRIS PORTA
+001C 0065           00098         CLRF PORTA      ;SEL
+001D 0066           00099         CLRF PORTB
+001E 05E6           00100         BSF PORTB,7     
+001F 0800           00101         RETLW 0
+MPASM 01.40 Released            D8202.ASM   12-11-1997  17:19:12         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00102 
+                    00103 
+0020                00104 DELVIS  
+                    00105 
+0020 0CFF           00106         MOVLW 0XFF
+0021 002F           00107         MOVWF DELAY2
+0022 094B           00108         CALL DELAY
+0023 0800           00109         RETLW 0
+                    00110 
+                    00111 ;**************  MAIN  ******************************
+                    00112 
+                    00113 ;READ ERROR FLAGS CHECK FOR LOCK
+                    00114 
+0024                00115 MAIN    
+0024 0920           00116         CALL DELVIS
+                    00117 ;       CALL INIT2
+0025 0069           00118         CLRF ERR
+0026 04C6           00119         BCF PORTB,6     ;SEL LINE LOW
+                    00120 
+0027 0920           00121         CALL DELVIS
+                    00122 
+0028 0666           00123         BTFSC PORTB,3
+0029 0509           00124         BSF ERR,0
+002A 0686           00125         BTFSC PORTB,4
+002B 0529           00126         BSF ERR,1
+002C 06A6           00127         BTFSC PORTB,5
+002D 0549           00128         BSF ERR,2
+002E 05C6           00129         BSF PORTB,6     ;SEL LINE HIGH
+                    00130         
+002F 0209           00131         MOVF ERR,W
+0030 0902           00132         CALL TABLE1     ;
+0031 0029           00133         MOVWF ERR
+0032 0609           00134         BTFSC ERR,0
+0033 0A3D           00135         GOTO ERR1
+0034 0629           00136         BTFSC ERR,1
+0035 0A44           00137         GOTO ERR2
+                    00138 
+                    00139 ;MUST BE NO LOCK
+0036 04E6           00140         BCF PORTB,7     ;FRONT JACK MONITOR OFF
+0037 0545           00141         BSF PORTA,2     ;NO LOCK                
+0038 0505           00142         BSF PORTA,0     ;NO LOCK ALARM
+0039 0425           00143         BCF PORTA,1     ;CONF ERR ALERM
+                    00144 ;       BCF PORTA,3     ;
+003A 0406           00145         BCF PORTB,0     ;CONF LED       
+003B 0426           00146         BCF PORTB,1     ;LOCK LED
+003C 0A24           00147         GOTO MAIN
+003D                00148 ERR1    
+003D 05E6           00149         BSF PORTB,7     ;MUST BE LOCK NO ERR
+003E 0445           00150         BCF PORTA,2     ;NO LOCK                
+003F 0405           00151         BCF PORTA,0     ;NO LOCK ALARM
+0040 0425           00152         BCF PORTA,1     ;CONF ERR ALERM
+                    00153 ;       BCF PORTA,3     ;
+0041 0406           00154         BCF PORTB,0     ;CONF LED       
+MPASM 01.40 Released            D8202.ASM   12-11-1997  17:19:12         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0042 0526           00155         BSF PORTB,1     ;LOCK LED
+0043 0A24           00156         GOTO MAIN
+                    00157 
+0044 05E6           00158 ERR2    BSF PORTB,7             ;MUST BE LOCK  ERR
+0045 0445           00159         BCF PORTA,2     ;NO LOCK                
+0046 0405           00160         BCF PORTA,0     ;NO LOCK ALARM
+0047 0525           00161         BSF PORTA,1     ;CONF ERR ALERM
+                    00162 ;       BCF PORTA,3     ;
+0048 0506           00163         BSF PORTB,0     ;CONF LED       
+0049 0526           00164         BSF PORTB,1     ;LOCK LED
+                    00165 
+004A 0A24           00166         GOTO MAIN
+                    00167 ;****************  DELAY ROUTINE *****************************
+                    00168 
+                    00169 ; INIT DELAY 2 BEFORE ENTERING
+                    00170 ; DELAY=:: DELAY1(255*1/1.53MHZ*2 * DELAY2)
+                    00171 ; DELAY2 = 15 FOR RELAY PULSE(5mS)
+                    00172 ; DELAY2 = 255 4 TIMES FOR VISIBLE DELAY 
+004B                00173 DELAY
+004B 0CFF           00174         MOVLW 0XFF
+004C 002E           00175 DEL1    MOVWF DELAY1
+004D 0004           00176 DEC1    CLRWDT
+004E 02EE           00177         DECFSZ DELAY1,F
+004F 0A4D           00178         GOTO DEC1
+0050 02EF           00179         DECFSZ DELAY2,F
+0051 0A4C           00180         GOTO DEL1
+0052 0800           00181         RETURN
+                    00182 
+                    00183 
+                    00184 
+                    00185         END
+MPASM 01.40 Released            D8202.ASM   12-11-1997  17:19:12         PAGE  5
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+BANK0                             
+BANK1                             
+BINIT                             0000004F
+C                                 00000000
+DC                                00000001
+DEC1                              0000004D
+DEL1                              0000004C
+DELAY                             0000004B
+DELAY1                            0000000E
+DELAY2                            0000000F
+DELVIS                            00000020
+ERR                               00000009
+ERR1                              0000003D
+ERR2                              00000044
+F                                 00000001
+FREQ                              0000000A
+FSR                               00000004
+INDF                              00000000
+INIT                              00000018
+MAIN                              00000024
+MUX                               00000007
+NOT_PD                            00000003
+NOT_TO                            00000004
+PA0                               00000005
+PA1                               00000006
+PA2                               00000007
+PCL                               00000002
+PORTA                             00000005
+PORTB                             00000006
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+RESET                             00000000
+STAT                              0000000B
+STATERR                           00000008
+STATUS                            00000003
+T0CS                              00000005
+T0SE                              00000004
+TABLE1                            00000002
+TABLE2                            0000000D
+TEMP                              0000000C
+TEMP2                             0000000D
+TMR0                              00000001
+W                                 00000000
+Z                                 00000002
+__16C5X                           00000001
+MPASM 01.40 Released            D8202.ASM   12-11-1997  17:19:12         PAGE  6
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+
+0000 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXX------------- ---------------- ----------------
+01C0 : ---------------- ---------------- ---------------- ---------------X
+
+All other memory blocks unused.
+
+Program Memory Words Used:    84
+Program Memory Words Free:  1964
+
+
+Errors   :     0
+Warnings :     0 reported,     0 suppressed
+Messages :     2 reported,     0 suppressed
+
+

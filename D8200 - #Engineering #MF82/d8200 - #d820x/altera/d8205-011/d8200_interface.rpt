@@ -1,0 +1,1123 @@
+Project Information  h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+
+MAX+plus II Compiler Report File
+Version 9.6 3/22/2000
+Compiled: 06/19/2002 13:38:10
+
+Copyright (C) 1988-2000 Altera Corporation
+Any megafunction design, and related net list (encrypted or decrypted),
+support information, device programming or simulation file, and any other
+associated documentation or information provided by Altera or a partner
+under Altera's Megafunction Partnership Program may be used only to
+program PLD devices (but not masked PLD devices) from Altera.  Any other
+use of such megafunction design, net list, support information, device
+programming or simulation file, or any other related documentation or
+information is prohibited for any other purpose, including, but not
+limited to modification, reverse engineering, de-compiling, or use with
+any other silicon devices, unless such use is explicitly licensed under
+a separate agreement with Altera or a megafunction partner.  Title to
+the intellectual property, including patents, copyrights, trademarks,
+trade secrets, or maskworks, embodied in any such megafunction design,
+net list, support information, device programming or simulation file, or
+any other related documentation or information provided by Altera or a
+megafunction partner, remains with Altera, the megafunction partner, or
+their respective licensors.  No other licenses, including any licenses
+needed under any third party's intellectual property, are provided herein.
+
+
+
+***** Project compilation was successful
+
+
+
+
+** DEVICE SUMMARY **
+
+Chip/                     Input   Output   Bidir         Shareable
+POF       Device          Pins    Pins     Pins     LCs  Expanders  % Utilized
+
+d8200_interface
+      EPM3128ATC100-7      24       26       0      60      9           46 %
+
+User Pins:                 24       26       0  
+
+
+
+Project Information  h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+
+** PROJECT COMPILATION MESSAGES **
+
+Design Doctor Warning: Ripple Clock detected starting with flipflop or synchronous memory ':30'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs0' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs0'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs1' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs1'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs2' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs2'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs3' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs3'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs4' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs4'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs5' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs5'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs6' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs6'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:26|dffs7' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:25|dffs7'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs0' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs0'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs1' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs1'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs2' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs2'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs3' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs3'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs4' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs4'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs5' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs5'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs6' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs6'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:63|dffs7' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs7'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs0' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs0'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs1' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs1'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs2' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs2'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs3' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs3'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs4' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs4'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs5' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs5'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs6' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs6'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:67|dffs7' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs7'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs0' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs0'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs1' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs1'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs2' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs2'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs3' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs3'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs4' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs4'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs5' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs5'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs6' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs6'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:139|dffs7' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs7'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs0' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs0'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs1' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs1'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs2' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs2'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs3' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs3'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs4' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs4'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs5' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs5'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs6' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs6'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs7' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_FF:26|dffs7'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs0' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs0'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs1' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs1'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs2' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs2'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs3' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs3'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs4' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs4'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs5' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs5'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs6' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs6'
+Design Doctor Warning: Flipflop or synchronous memory '|LPM_FF:4|dffs7' receives data that is synchronized by another Clock at flipflop or synchronous memory '|LPM_SHIFTREG:6|dffs7'
+Info: Design Doctor issued 49 warning message(s) with EPLD Rules
+
+
+** PROJECT TIMING MESSAGES **
+
+Warning: Timing characteristics of device EPM3128ATC100-7 are preliminary
+
+
+Project Information  h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+
+** AUTO GLOBAL SIGNALS **
+
+
+
+INFO: Signal 'CLK' chosen for auto global Clock
+
+
+Project Information  h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+
+** FILE HIERARCHY **
+
+
+
+|lpm_shiftreg:25|
+|lpm_shiftreg:6|
+|lpm_ff:139|
+|lpm_ff:67|
+|lpm_ff:63|
+|lpm_ff:26|
+|lpm_ff:4|
+|lpm_mux:72|
+|lpm_mux:72|altshift:external_latency_ffs|
+|lpm_mux:72|muxlut:94|
+|lpm_mux:72|muxlut:112|
+|lpm_mux:72|muxlut:130|
+|lpm_mux:72|muxlut:148|
+|lpm_mux:72|muxlut:166|
+|lpm_mux:72|muxlut:184|
+|lpm_mux:72|muxlut:202|
+|lpm_mux:72|muxlut:220|
+|lpm_latch:130|
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+***** Logic for device 'd8200_interface' compiled without errors.
+
+
+
+
+Device: EPM3128ATC100-7
+
+Device Options:
+    Turbo Bit                                    = ON
+    Security Bit                                 = OFF
+    Enable JTAG Support                        = ON
+    User Code                                  = ffffffff
+    MultiVolt I/O                              = OFF
+
+                                                                   
+                                                                   
+                                                                   
+                P     c c   c c c             c c               c  
+                I P s n n   n n n V           n n c   c c c   c n  
+                C I t t t   t t t C           t t n V n n n   n t  
+                _ C r r r   r r r C           r r t C t t t   t r  
+                C _ o d d G d d d I G G G C G q q r C r r r G r q  
+                L A b 1 1 N 1 1 1 N N N N L N 1 1 q I q q q N q 2  
+                K 1 e 1 2 D 3 4 5 T D D D K D 5 6 0 O 1 4 7 D 8 3  
+              ----------------------------------------------------_ 
+             / 100  98  96  94  92  90  88  86  84  82  80  78  76   |_ 
+            /     99  97  95  93  91  89  87  85  83  81  79  77    | 
+    PIC_A0 |  1                                                    75 | PIC_DOUT 
+    PIC_CS |  2                                                    74 | GND 
+     VCCIO |  3                                                    73 | #TDO 
+      #TDI |  4                                                    72 | cntrq5 
+ SHARC_DIN |  5                                                    71 | cntrq12 
+    cntrd9 |  6                                                    70 | cntrq13 
+    cntrd3 |  7                                                    69 | cntrq14 
+  RESERVED |  8                                                    68 | cntrq6 
+   PIC_DIN |  9                                                    67 | cntrq22 
+    cntrd1 | 10                                                    66 | VCCIO 
+       GND | 11                                                    65 | GND 
+  RESERVED | 12                                                    64 | cntrq21 
+   cntrd10 | 13                  EPM3128ATC100-7                   63 | cntrq20 
+    cntrd4 | 14                                                    62 | #TCK 
+      #TMS | 15                                                    61 | cntrq9 
+  RESERVED | 16                                                    60 | cntrq2 
+  RESERVED | 17                                                    59 | GND 
+     VCCIO | 18                                                    58 | cntrq10 
+  RESERVED | 19                                                    57 | cntrq3 
+    cntrd7 | 20                                                    56 | cntrq17 
+  RESERVED | 21                                                    55 | cntrq19 
+    cntrd0 | 22                                                    54 | cntrq18 
+  RESERVED | 23                                                    53 | GND 
+    cntrd8 | 24                                                    52 | cntrq11 
+    cntrd2 | 25                                                    51 | VCCIO 
+           |      27  29  31  33  35  37  39  41  43  45  47  49  _| 
+            \   26  28  30  32  34  36  38  40  42  44  46  48  50   | 
+             \----------------------------------------------------- 
+                G c R R R R R G V R R c G V R R S G R R R R R R R  
+                N n E E E E E N C E E n N C E E H N E E E E E E E  
+                D t S S S S S D C S S t D C S S A D S S S S S S S  
+                  r E E E E E   I E E r   I E E R   E E E E E E E  
+                  d R R R R R   O R R d   N R R C   R R R R R R R  
+                  5 V V V V V     V V 6   T V V _   V V V V V V V  
+                    E E E E E     E E       E E D   E E E E E E E  
+                    D D D D D     D D       D D O   D D D D D D D  
+                                                U                  
+                                                T                  
+
+
+N.C. = No Connect. This pin has no internal connection to the device.
+VCCINT = Dedicated power pin, which MUST be connected to VCC (3.3 volts).
+VCCIO = Dedicated power pin, which MUST be connected to VCC (3.3 volts).
+GND = Dedicated ground pin or unused dedicated input, which MUST be connected to GND.
+RESERVED = Unused I/O pin, which MUST be left unconnected.
+
+^ = Dedicated configuration pin.
++ = Reserved configuration pin, which is tri-stated during user mode.
+* = Reserved configuration pin, which drives out in user mode.
+PDn = Power Down pin. 
+@ = Special-purpose pin. 
+# = JTAG Boundary-Scan Testing/In-System Programming or Configuration Pin. The JTAG inputs TMS and TDI should be tied to VCC and TCK should be tied to GND when not in use.
+& = JTAG pin used for I/O. When used as user I/O, JTAG pins must be kept stable before and during configuration.  JTAG pin stability prevents accidental loading of JTAG instructions.
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** RESOURCE USAGE **
+
+                                                Shareable     External
+Logic Array Block     Logic Cells   I/O Pins    Expanders   Interconnect
+
+A:     LC1 - LC16     0/16(  0%)  10/10(100%)   0/16(  0%)   0/36(  0%) 
+B:    LC17 - LC32     0/16(  0%)   8/10( 80%)   0/16(  0%)   0/36(  0%) 
+C:    LC33 - LC48     0/16(  0%)   5/10( 50%)   0/16(  0%)   0/36(  0%) 
+D:    LC49 - LC64     1/16(  6%)   2/ 9( 22%)   0/16(  0%)   1/36(  2%) 
+E:    LC65 - LC80    12/16( 75%)   1/10( 10%)   0/16(  0%)  12/36( 33%) 
+F:    LC81 - LC96    16/16(100%)   9/ 9(100%)   5/16( 31%)  21/36( 58%) 
+G:   LC97 - LC112    15/16( 93%)   9/ 9(100%)   7/16( 43%)  21/36( 58%) 
+H:  LC113 - LC128    16/16(100%)   9/ 9(100%)   5/16( 31%)  16/36( 44%) 
+
+
+Total dedicated input pins used:                 1/4      ( 25%)
+Total I/O pins used:                            53/76     ( 69%)
+Total logic cells used:                         60/128    ( 46%)
+Total shareable expanders used:                  9/128    (  7%)
+Total Turbo logic cells used:                   60/128    ( 46%)
+Total shareable expanders not available (n/a):   8/128    (  6%)
+Average fan-in:                                  3.90
+Total fan-in:                                   234
+
+Total input pins required:                      24
+Total output pins required:                     26
+Total bidirectional pins required:               0
+Total reserved pins required                     4
+Total logic cells required:                     60
+Total flipflops required:                       59
+Total product terms required:                  150
+Total logic cells lending parallel expanders:    0
+Total shareable expanders in database:           3
+
+Synthesized logic cells:                         0/ 128   (  0%)
+
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** INPUTS **
+
+                                         Shareable
+                                         Expanders     Fan-In    Fan-Out
+ Pin     LC  LAB  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+  87      -   -       INPUT  G            0      0   0    0    0    0    0  CLK
+  22   (38)  (C)      INPUT               0      0   0    0    0    0    1  cntrd0
+  10   (22)  (B)      INPUT               0      0   0    0    0    0    1  cntrd1
+  25   (33)  (C)      INPUT               0      0   0    0    0    0    1  cntrd2
+   7   (27)  (B)      INPUT               0      0   0    0    0    0    1  cntrd3
+  14   (17)  (B)      INPUT               0      0   0    0    0    0    1  cntrd4
+  27   (64)  (D)      INPUT               0      0   0    0    0    0    1  cntrd5
+  37   (49)  (D)      INPUT               0      0   0    0    0    0    1  cntrd6
+  20   (41)  (C)      INPUT               0      0   0    0    0    0    1  cntrd7
+  24   (35)  (C)      INPUT               0      0   0    0    0    0    1  cntrd8
+   6   (29)  (B)      INPUT               0      0   0    0    0    0    1  cntrd9
+  13   (19)  (B)      INPUT               0      0   0    0    0    0    1  cntrd10
+  97    (9)  (A)      INPUT               0      0   0    0    0    0    1  cntrd11
+  96   (11)  (A)      INPUT               0      0   0    0    0    0    1  cntrd12
+  94   (13)  (A)      INPUT               0      0   0    0    0    0    1  cntrd13
+  93   (14)  (A)      INPUT               0      0   0    0    0    0    1  cntrd14
+  92   (16)  (A)      INPUT               0      0   0    0    0    0    1  cntrd15
+   1    (3)  (A)      INPUT               0      0   0    0    0   24    9  PIC_A0
+  99    (6)  (A)      INPUT               0      0   0    0    0   24    9  PIC_A1
+ 100    (5)  (A)      INPUT               0      0   0    0    0    1    8  PIC_CLK
+   2    (1)  (A)      INPUT               0      0   0    0    0   24   10  PIC_CS
+   9   (24)  (B)      INPUT               0      0   0    0    0    0    1  PIC_DIN
+   5   (30)  (B)      INPUT               0      0   0    0    0    0    1  SHARC_DIN
+  98    (8)  (A)      INPUT               0      0   0    0    0    0   16  strobe
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+G = Global Source. Fan-out destinations counted here do not include destinations
+that are driven using global routing resources. Refer to the Auto Global Signals,
+Clock Signals, Clear Signals, Synchronous Load Signals, and Synchronous Clear Signals
+Sections of this Report File for information on which signals' fan-outs are used as
+Clock, Clear, Preset, Output Enable, and synchronous Load signals.
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** OUTPUTS **
+
+                                         Shareable
+                                         Expanders     Fan-In    Fan-Out
+ Pin     LC  LAB  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+  83    125    H         FF      t        1      1   0    3    1    0    0  cntrq0
+  81    123    H         FF      t        1      1   0    3    1    0    0  cntrq1
+  60     93    F         FF      t        1      1   0    3    1    0    0  cntrq2
+  57     89    F         FF      t        1      1   0    3    1    0    0  cntrq3
+  80    121    H         FF      t        1      1   0    3    1    0    0  cntrq4
+  72    110    G         FF      t        1      1   0    3    1    0    0  cntrq5
+  68    104    G         FF      t        1      1   0    3    1    0    0  cntrq6
+  79    120    H         FF      t        1      1   0    3    1    0    0  cntrq7
+  77    117    H         FF      t        1      1   0    3    1    0    0  cntrq8
+  61     94    F         FF      t        1      1   0    3    1    0    0  cntrq9
+  58     91    F         FF      t        1      1   0    3    1    0    0  cntrq10
+  52     81    F         FF      t        1      1   0    3    1    0    0  cntrq11
+  71    109    G         FF      t        1      1   0    3    1    0    0  cntrq12
+  70    107    G         FF      t        1      1   0    3    1    0    0  cntrq13
+  69    105    G         FF      t        1      1   0    3    1    0    0  cntrq14
+  85    128    H         FF      t        1      1   0    3    1    0    0  cntrq15
+  84    126    H         FF      t        1      1   0    3    1    0    0  cntrq16
+  56     88    F         FF      t        1      1   0    3    1    0    0  cntrq17
+  54     85    F         FF      t        1      1   0    3    1    0    0  cntrq18
+  55     86    F         FF      t        1      1   0    3    1    0    0  cntrq19
+  63     97    G         FF      t        1      1   0    3    1    0    0  cntrq20
+  64     99    G         FF      t        1      1   0    3    1    0    0  cntrq21
+  67    102    G         FF      t        1      1   0    3    1    0    0  cntrq22
+  76    115    H         FF      t        1      1   0    3    1    0    0  cntrq23
+  75    113    H     TRI/FF      t        0      0   0    1    1    0    0  PIC_DOUT
+  42     69    E         FF   +  t        0      0   0    0    1    0    0  SHARC_DOUT
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** BURIED LOGIC **
+
+                                         Shareable
+                                         Expanders     Fan-In    Fan-Out
+ Pin     LC  LAB  Primitive    Code   Total Shared n/a INP  FBK  OUT  FBK  Name
+   -    122    H       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs0
+   -    124    H       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs1
+   -    127    H       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs2
+   -     95    F       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs3
+   -    103    G       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs4
+ (73)   112    G       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs5
+   -    106    G       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs6
+   -    119    H       DFFE      t        0      0   0    0    2    0    1  |LPM_FF:4|dffs7
+ (47)    75    E       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs0
+ (44)    70    E       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs1
+ (62)    96    F       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs2
+   -     92    F       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs3
+ (45)    72    E       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs4
+   -     66    E       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs5
+   -     68    E       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs6
+ (46)    73    E       DFFE      t        0      0   0    1    1    0    1  |LPM_FF:26|dffs7
+ (36)    51    D      LCELL      t        0      0   0    1    0    0    0  |LPM_LATCH:130|latches0
+   -     98    G       DFFE      t        1      0   1    7    1    3    2  |LPM_SHIFTREG:6|dffs0
+   -    116    H       DFFE      t        1      0   1    6    2    3    2  |LPM_SHIFTREG:6|dffs1
+   -    114    H       DFFE      t        1      0   1    6    2    3    2  |LPM_SHIFTREG:6|dffs2
+   -     90    F       DFFE      t        1      0   1    6    2    3    2  |LPM_SHIFTREG:6|dffs3
+   -     84    F       DFFE      t        1      0   1    6    2    3    2  |LPM_SHIFTREG:6|dffs4
+   -    100    G       DFFE      t        1      0   1    6    2    3    2  |LPM_SHIFTREG:6|dffs5
+   -    108    G       DFFE      t        1      0   1    6    2    3    2  |LPM_SHIFTREG:6|dffs6
+   -    101    G       DFFE      t        1      0   1    6    2    4    1  |LPM_SHIFTREG:6|dffs7
+   -     87    F       DFFE   +  t        0      0   0    2    1    0    2  |LPM_SHIFTREG:25|dffs0
+ (49)    78    E       DFFE   +  t        0      0   0    1    2    0    2  |LPM_SHIFTREG:25|dffs1
+ (40)    65    E       DFFE   +  t        0      0   0    1    2    0    2  |LPM_SHIFTREG:25|dffs2
+   -     82    F       DFFE   +  t        0      0   0    1    2    0    2  |LPM_SHIFTREG:25|dffs3
+   -     83    F       DFFE   +  t        0      0   0    1    2    0    2  |LPM_SHIFTREG:25|dffs4
+ (41)    67    E       DFFE   +  t        0      0   0    1    2    0    2  |LPM_SHIFTREG:25|dffs5
+   -     76    E       DFFE   +  t        0      0   0    1    2    0    2  |LPM_SHIFTREG:25|dffs6
+   -     79    E       DFFE   +  t        0      0   0    1    2    1    1  |LPM_SHIFTREG:25|dffs7
+   -    118    H       DFFE   +  t        0      0   0    3    0    0    8  wr_buf (:141)
+
+
+Code:
+
+s = Synthesized pin or logic cell
+t = Turbo logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'D':
+
+           Logic cells placed in LAB 'D'
+        +- LC51 |LPM_LATCH:130|latches0
+        | 
+        |   Other LABs fed by signals
+        |   that feed LAB 'D'
+LC      | | A B C D E F G H |     Logic cells that feed LAB 'D':
+
+Pin
+87   -> - | - - - - - - - - | <-- CLK
+2    -> * | - - - * - * * * | <-- PIC_CS
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'E':
+
+                                 Logic cells placed in LAB 'E'
+        +----------------------- LC75 |LPM_FF:26|dffs0
+        | +--------------------- LC70 |LPM_FF:26|dffs1
+        | | +------------------- LC72 |LPM_FF:26|dffs4
+        | | | +----------------- LC66 |LPM_FF:26|dffs5
+        | | | | +--------------- LC68 |LPM_FF:26|dffs6
+        | | | | | +------------- LC73 |LPM_FF:26|dffs7
+        | | | | | | +----------- LC78 |LPM_SHIFTREG:25|dffs1
+        | | | | | | | +--------- LC65 |LPM_SHIFTREG:25|dffs2
+        | | | | | | | | +------- LC67 |LPM_SHIFTREG:25|dffs5
+        | | | | | | | | | +----- LC76 |LPM_SHIFTREG:25|dffs6
+        | | | | | | | | | | +--- LC79 |LPM_SHIFTREG:25|dffs7
+        | | | | | | | | | | | +- LC69 SHARC_DOUT
+        | | | | | | | | | | | | 
+        | | | | | | | | | | | |   Other LABs fed by signals
+        | | | | | | | | | | | |   that feed LAB 'E'
+LC      | | | | | | | | | | | | | A B C D E F G H |     Logic cells that feed LAB 'E':
+LC78 -> - * - - - - - * - - - - | - - - - * - - - | <-- |LPM_SHIFTREG:25|dffs1
+LC67 -> - - - * - - - - - * - - | - - - - * - - - | <-- |LPM_SHIFTREG:25|dffs5
+LC76 -> - - - - * - - - - - * - | - - - - * - - - | <-- |LPM_SHIFTREG:25|dffs6
+LC79 -> - - - - - * - - - - - * | - - - - * - - - | <-- |LPM_SHIFTREG:25|dffs7
+
+Pin
+87   -> - - - - - - - - - - - - | - - - - - - - - | <-- CLK
+98   -> * * * * * * * * * * * - | - - - - * * - - | <-- strobe
+LC124-> - - - - - - * - - - - - | - - - - * - - - | <-- |LPM_FF:4|dffs1
+LC127-> - - - - - - - * - - - - | - - - - * - - - | <-- |LPM_FF:4|dffs2
+LC112-> - - - - - - - - * - - - | - - - - * - - - | <-- |LPM_FF:4|dffs5
+LC106-> - - - - - - - - - * - - | - - - - * - - - | <-- |LPM_FF:4|dffs6
+LC119-> - - - - - - - - - - * - | - - - - * - - - | <-- |LPM_FF:4|dffs7
+LC87 -> * - - - - - * - - - - - | - - - - * - - - | <-- |LPM_SHIFTREG:25|dffs0
+LC83 -> - - * - - - - - * - - - | - - - - * - - - | <-- |LPM_SHIFTREG:25|dffs4
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'F':
+
+                                         Logic cells placed in LAB 'F'
+        +------------------------------- LC93 cntrq2
+        | +----------------------------- LC89 cntrq3
+        | | +--------------------------- LC94 cntrq9
+        | | | +------------------------- LC91 cntrq10
+        | | | | +----------------------- LC81 cntrq11
+        | | | | | +--------------------- LC88 cntrq17
+        | | | | | | +------------------- LC85 cntrq18
+        | | | | | | | +----------------- LC86 cntrq19
+        | | | | | | | | +--------------- LC95 |LPM_FF:4|dffs3
+        | | | | | | | | | +------------- LC96 |LPM_FF:26|dffs2
+        | | | | | | | | | | +----------- LC92 |LPM_FF:26|dffs3
+        | | | | | | | | | | | +--------- LC90 |LPM_SHIFTREG:6|dffs3
+        | | | | | | | | | | | | +------- LC84 |LPM_SHIFTREG:6|dffs4
+        | | | | | | | | | | | | | +----- LC87 |LPM_SHIFTREG:25|dffs0
+        | | | | | | | | | | | | | | +--- LC82 |LPM_SHIFTREG:25|dffs3
+        | | | | | | | | | | | | | | | +- LC83 |LPM_SHIFTREG:25|dffs4
+        | | | | | | | | | | | | | | | | 
+        | | | | | | | | | | | | | | | |   Other LABs fed by signals
+        | | | | | | | | | | | | | | | |   that feed LAB 'F'
+LC      | | | | | | | | | | | | | | | | | A B C D E F G H |     Logic cells that feed LAB 'F':
+LC95 -> - - - - - - - - - - - - - - * - | - - - - - * - - | <-- |LPM_FF:4|dffs3
+LC92 -> - - - - - - - - - - - * - - - - | - - - - - * - - | <-- |LPM_FF:26|dffs3
+LC90 -> - * - - * - - * * - - - * - - - | - - - - - * - - | <-- |LPM_SHIFTREG:6|dffs3
+LC82 -> - - - - - - - - - - * - - - - * | - - - - - * - - | <-- |LPM_SHIFTREG:25|dffs3
+
+Pin
+87   -> - - - - - - - - - - - - - - - - | - - - - - - - - | <-- CLK
+7    -> - - - - - - - - - - - * - - - - | - - - - - * - - | <-- cntrd3
+14   -> - - - - - - - - - - - - * - - - | - - - - - * - - | <-- cntrd4
+97   -> - - - - - - - - - - - * - - - - | - - - - - * - - | <-- cntrd11
+96   -> - - - - - - - - - - - - * - - - | - - - - - * - - | <-- cntrd12
+1    -> * * * * * * * * - - - * * - - - | - - - - - * * * | <-- PIC_A0
+99   -> * * * * * * * * - - - * * - - - | - - - - - * * * | <-- PIC_A1
+100  -> - - - - - - - - - - - * * - - - | - - - - - * * * | <-- PIC_CLK
+2    -> * * * * * * * * - - - * * - - - | - - - * - * * * | <-- PIC_CS
+5    -> - - - - - - - - - - - - - * - - | - - - - - * - - | <-- SHARC_DIN
+98   -> - - - - - - - - - * * - - * * * | - - - - * * - - | <-- strobe
+LC122-> - - - - - - - - - - - - - * - - | - - - - - * - - | <-- |LPM_FF:4|dffs0
+LC103-> - - - - - - - - - - - - - - - * | - - - - - * - - | <-- |LPM_FF:4|dffs4
+LC72 -> - - - - - - - - - - - - * - - - | - - - - - * - - | <-- |LPM_FF:26|dffs4
+LC116-> - - * - - * - - - - - - - - - - | - - - - - * - * | <-- |LPM_SHIFTREG:6|dffs1
+LC114-> * - - * - - * - - - - * - - - - | - - - - - * - * | <-- |LPM_SHIFTREG:6|dffs2
+LC65 -> - - - - - - - - - * - - - - * - | - - - - - * - - | <-- |LPM_SHIFTREG:25|dffs2
+LC118-> - - - - - - - - * - - - - - - - | - - - - - * * * | <-- wr_buf
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'G':
+
+                                       Logic cells placed in LAB 'G'
+        +----------------------------- LC110 cntrq5
+        | +--------------------------- LC104 cntrq6
+        | | +------------------------- LC109 cntrq12
+        | | | +----------------------- LC107 cntrq13
+        | | | | +--------------------- LC105 cntrq14
+        | | | | | +------------------- LC97 cntrq20
+        | | | | | | +----------------- LC99 cntrq21
+        | | | | | | | +--------------- LC102 cntrq22
+        | | | | | | | | +------------- LC103 |LPM_FF:4|dffs4
+        | | | | | | | | | +----------- LC112 |LPM_FF:4|dffs5
+        | | | | | | | | | | +--------- LC106 |LPM_FF:4|dffs6
+        | | | | | | | | | | | +------- LC98 |LPM_SHIFTREG:6|dffs0
+        | | | | | | | | | | | | +----- LC100 |LPM_SHIFTREG:6|dffs5
+        | | | | | | | | | | | | | +--- LC108 |LPM_SHIFTREG:6|dffs6
+        | | | | | | | | | | | | | | +- LC101 |LPM_SHIFTREG:6|dffs7
+        | | | | | | | | | | | | | | | 
+        | | | | | | | | | | | | | | |   Other LABs fed by signals
+        | | | | | | | | | | | | | | |   that feed LAB 'G'
+LC      | | | | | | | | | | | | | | | | A B C D E F G H |     Logic cells that feed LAB 'G':
+LC100-> * - - * - - * - - * - - - * - | - - - - - - * - | <-- |LPM_SHIFTREG:6|dffs5
+LC108-> - * - - * - - * - - * - - - * | - - - - - - * - | <-- |LPM_SHIFTREG:6|dffs6
+
+Pin
+87   -> - - - - - - - - - - - - - - - | - - - - - - - - | <-- CLK
+22   -> - - - - - - - - - - - * - - - | - - - - - - * - | <-- cntrd0
+27   -> - - - - - - - - - - - - * - - | - - - - - - * - | <-- cntrd5
+37   -> - - - - - - - - - - - - - * - | - - - - - - * - | <-- cntrd6
+20   -> - - - - - - - - - - - - - - * | - - - - - - * - | <-- cntrd7
+24   -> - - - - - - - - - - - * - - - | - - - - - - * - | <-- cntrd8
+94   -> - - - - - - - - - - - - * - - | - - - - - - * - | <-- cntrd13
+93   -> - - - - - - - - - - - - - * - | - - - - - - * - | <-- cntrd14
+92   -> - - - - - - - - - - - - - - * | - - - - - - * - | <-- cntrd15
+1    -> * * * * * * * * - - - * * * * | - - - - - * * * | <-- PIC_A0
+99   -> * * * * * * * * - - - * * * * | - - - - - * * * | <-- PIC_A1
+100  -> - - - - - - - - - - - * * * * | - - - - - * * * | <-- PIC_CLK
+2    -> * * * * * * * * - - - * * * * | - - - * - * * * | <-- PIC_CS
+9    -> - - - - - - - - - - - * - - - | - - - - - - * - | <-- PIC_DIN
+LC75 -> - - - - - - - - - - - * - - - | - - - - - - * - | <-- |LPM_FF:26|dffs0
+LC66 -> - - - - - - - - - - - - * - - | - - - - - - * - | <-- |LPM_FF:26|dffs5
+LC68 -> - - - - - - - - - - - - - * - | - - - - - - * - | <-- |LPM_FF:26|dffs6
+LC73 -> - - - - - - - - - - - - - - * | - - - - - - * - | <-- |LPM_FF:26|dffs7
+LC84 -> - - * - - * - - * - - - * - - | - - - - - - * * | <-- |LPM_SHIFTREG:6|dffs4
+LC118-> - - - - - - - - * * * - - - - | - - - - - * * * | <-- wr_buf
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** LOGIC CELL INTERCONNECTIONS **
+
+Logic Array Block 'H':
+
+                                         Logic cells placed in LAB 'H'
+        +------------------------------- LC125 cntrq0
+        | +----------------------------- LC123 cntrq1
+        | | +--------------------------- LC121 cntrq4
+        | | | +------------------------- LC120 cntrq7
+        | | | | +----------------------- LC117 cntrq8
+        | | | | | +--------------------- LC128 cntrq15
+        | | | | | | +------------------- LC126 cntrq16
+        | | | | | | | +----------------- LC115 cntrq23
+        | | | | | | | | +--------------- LC122 |LPM_FF:4|dffs0
+        | | | | | | | | | +------------- LC124 |LPM_FF:4|dffs1
+        | | | | | | | | | | +----------- LC127 |LPM_FF:4|dffs2
+        | | | | | | | | | | | +--------- LC119 |LPM_FF:4|dffs7
+        | | | | | | | | | | | | +------- LC116 |LPM_SHIFTREG:6|dffs1
+        | | | | | | | | | | | | | +----- LC114 |LPM_SHIFTREG:6|dffs2
+        | | | | | | | | | | | | | | +--- LC113 PIC_DOUT
+        | | | | | | | | | | | | | | | +- LC118 wr_buf
+        | | | | | | | | | | | | | | | | 
+        | | | | | | | | | | | | | | | |   Other LABs fed by signals
+        | | | | | | | | | | | | | | | |   that feed LAB 'H'
+LC      | | | | | | | | | | | | | | | | | A B C D E F G H |     Logic cells that feed LAB 'H':
+LC116-> - * - - - - - - - * - - - * - - | - - - - - * - * | <-- |LPM_SHIFTREG:6|dffs1
+LC114-> - - - - - - - - - - * - - - - - | - - - - - * - * | <-- |LPM_SHIFTREG:6|dffs2
+LC118-> - - - - - - - - * * * * - - - - | - - - - - * * * | <-- wr_buf
+
+Pin
+87   -> - - - - - - - - - - - - - - - - | - - - - - - - - | <-- CLK
+10   -> - - - - - - - - - - - - * - - - | - - - - - - - * | <-- cntrd1
+25   -> - - - - - - - - - - - - - * - - | - - - - - - - * | <-- cntrd2
+6    -> - - - - - - - - - - - - * - - - | - - - - - - - * | <-- cntrd9
+13   -> - - - - - - - - - - - - - * - - | - - - - - - - * | <-- cntrd10
+1    -> * * * * * * * * - - - - * * - * | - - - - - * * * | <-- PIC_A0
+99   -> * * * * * * * * - - - - * * - * | - - - - - * * * | <-- PIC_A1
+100  -> - - - - - - - - - - - - * * * - | - - - - - * * * | <-- PIC_CLK
+2    -> * * * * * * * * - - - - * * - * | - - - * - * * * | <-- PIC_CS
+LC70 -> - - - - - - - - - - - - * - - - | - - - - - - - * | <-- |LPM_FF:26|dffs1
+LC96 -> - - - - - - - - - - - - - * - - | - - - - - - - * | <-- |LPM_FF:26|dffs2
+LC98 -> * - - - * - * - * - - - * - - - | - - - - - - - * | <-- |LPM_SHIFTREG:6|dffs0
+LC84 -> - - * - - - - - - - - - - - - - | - - - - - - * * | <-- |LPM_SHIFTREG:6|dffs4
+LC101-> - - - * - * - * - - - * - - * - | - - - - - - - * | <-- |LPM_SHIFTREG:6|dffs7
+
+
+* = The logic cell or pin is an input to the logic cell (or LAB) through the PIA.
+- = The logic cell or pin is not an input to the logic cell (or LAB).
+
+
+Device-Specific Information:h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+d8200_interface
+
+** EQUATIONS **
+
+CLK      : INPUT;
+cntrd0   : INPUT;
+cntrd1   : INPUT;
+cntrd2   : INPUT;
+cntrd3   : INPUT;
+cntrd4   : INPUT;
+cntrd5   : INPUT;
+cntrd6   : INPUT;
+cntrd7   : INPUT;
+cntrd8   : INPUT;
+cntrd9   : INPUT;
+cntrd10  : INPUT;
+cntrd11  : INPUT;
+cntrd12  : INPUT;
+cntrd13  : INPUT;
+cntrd14  : INPUT;
+cntrd15  : INPUT;
+PIC_A0   : INPUT;
+PIC_A1   : INPUT;
+PIC_CLK  : INPUT;
+PIC_CS   : INPUT;
+PIC_DIN  : INPUT;
+SHARC_DIN : INPUT;
+strobe   : INPUT;
+
+-- Node name is 'cntrq0' = '|LPM_FF:63|dffs0' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq0', type is output 
+ cntrq0  = DFFE( _LC098 $  GND,  _EQ001,  VCC,  VCC,  VCC);
+  _EQ001 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq1' = '|LPM_FF:63|dffs1' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq1', type is output 
+ cntrq1  = DFFE( _LC116 $  GND,  _EQ002,  VCC,  VCC,  VCC);
+  _EQ002 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq2' = '|LPM_FF:63|dffs2' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq2', type is output 
+ cntrq2  = DFFE( _LC114 $  GND,  _EQ003,  VCC,  VCC,  VCC);
+  _EQ003 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq3' = '|LPM_FF:63|dffs3' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq3', type is output 
+ cntrq3  = DFFE( _LC090 $  GND,  _EQ004,  VCC,  VCC,  VCC);
+  _EQ004 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq4' = '|LPM_FF:63|dffs4' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq4', type is output 
+ cntrq4  = DFFE( _LC084 $  GND,  _EQ005,  VCC,  VCC,  VCC);
+  _EQ005 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq5' = '|LPM_FF:63|dffs5' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq5', type is output 
+ cntrq5  = DFFE( _LC100 $  GND,  _EQ006,  VCC,  VCC,  VCC);
+  _EQ006 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq6' = '|LPM_FF:63|dffs6' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq6', type is output 
+ cntrq6  = DFFE( _LC108 $  GND,  _EQ007,  VCC,  VCC,  VCC);
+  _EQ007 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq7' = '|LPM_FF:63|dffs7' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq7', type is output 
+ cntrq7  = DFFE( _LC101 $  GND,  _EQ008,  VCC,  VCC,  VCC);
+  _EQ008 =  _X001;
+  _X001  = EXP(!PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq8' = '|LPM_FF:67|dffs0' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq8', type is output 
+ cntrq8  = DFFE( _LC098 $  GND,  _EQ009,  VCC,  VCC,  VCC);
+  _EQ009 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq9' = '|LPM_FF:67|dffs1' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq9', type is output 
+ cntrq9  = DFFE( _LC116 $  GND,  _EQ010,  VCC,  VCC,  VCC);
+  _EQ010 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq10' = '|LPM_FF:67|dffs2' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq10', type is output 
+ cntrq10 = DFFE( _LC114 $  GND,  _EQ011,  VCC,  VCC,  VCC);
+  _EQ011 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq11' = '|LPM_FF:67|dffs3' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq11', type is output 
+ cntrq11 = DFFE( _LC090 $  GND,  _EQ012,  VCC,  VCC,  VCC);
+  _EQ012 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq12' = '|LPM_FF:67|dffs4' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq12', type is output 
+ cntrq12 = DFFE( _LC084 $  GND,  _EQ013,  VCC,  VCC,  VCC);
+  _EQ013 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq13' = '|LPM_FF:67|dffs5' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq13', type is output 
+ cntrq13 = DFFE( _LC100 $  GND,  _EQ014,  VCC,  VCC,  VCC);
+  _EQ014 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq14' = '|LPM_FF:67|dffs6' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq14', type is output 
+ cntrq14 = DFFE( _LC108 $  GND,  _EQ015,  VCC,  VCC,  VCC);
+  _EQ015 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq15' = '|LPM_FF:67|dffs7' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq15', type is output 
+ cntrq15 = DFFE( _LC101 $  GND,  _EQ016,  VCC,  VCC,  VCC);
+  _EQ016 =  _X002;
+  _X002  = EXP( PIC_A0 & !PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq16' = '|LPM_FF:139|dffs0' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq16', type is output 
+ cntrq16 = DFFE( _LC098 $  GND,  _EQ017,  VCC,  VCC,  VCC);
+  _EQ017 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq17' = '|LPM_FF:139|dffs1' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq17', type is output 
+ cntrq17 = DFFE( _LC116 $  GND,  _EQ018,  VCC,  VCC,  VCC);
+  _EQ018 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq18' = '|LPM_FF:139|dffs2' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq18', type is output 
+ cntrq18 = DFFE( _LC114 $  GND,  _EQ019,  VCC,  VCC,  VCC);
+  _EQ019 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq19' = '|LPM_FF:139|dffs3' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq19', type is output 
+ cntrq19 = DFFE( _LC090 $  GND,  _EQ020,  VCC,  VCC,  VCC);
+  _EQ020 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq20' = '|LPM_FF:139|dffs4' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq20', type is output 
+ cntrq20 = DFFE( _LC084 $  GND,  _EQ021,  VCC,  VCC,  VCC);
+  _EQ021 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq21' = '|LPM_FF:139|dffs5' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq21', type is output 
+ cntrq21 = DFFE( _LC100 $  GND,  _EQ022,  VCC,  VCC,  VCC);
+  _EQ022 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq22' = '|LPM_FF:139|dffs6' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq22', type is output 
+ cntrq22 = DFFE( _LC108 $  GND,  _EQ023,  VCC,  VCC,  VCC);
+  _EQ023 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'cntrq23' = '|LPM_FF:139|dffs7' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is 'cntrq23', type is output 
+ cntrq23 = DFFE( _LC101 $  GND,  _EQ024,  VCC,  VCC,  VCC);
+  _EQ024 =  _X003;
+  _X003  = EXP(!PIC_A0 &  PIC_A1 & !PIC_CS);
+
+-- Node name is 'PIC_DOUT' = ':15' 
+-- Equation name is 'PIC_DOUT', type is output 
+PIC_DOUT = TRI(_LC113, !_LC051);
+_LC113   = DFFE( _LC101 $  GND, !PIC_CLK,  VCC,  VCC,  VCC);
+
+-- Node name is 'SHARC_DOUT' = ':30' 
+-- Equation name is 'SHARC_DOUT', type is output 
+ SHARC_DOUT = DFFE( _LC079 $  GND, GLOBAL( CLK),  VCC,  VCC,  VCC);
+
+-- Node name is ':141' = 'wr_buf' 
+-- Equation name is 'wr_buf', location is LC118, type is buried.
+wr_buf   = DFFE( _EQ025 $  VCC, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ025 =  PIC_A0 &  PIC_A1 & !PIC_CS;
+
+-- Node name is '|LPM_FF:4|dffs0' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC122', type is buried 
+_LC122   = DFFE( _LC098 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:4|dffs1' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC124', type is buried 
+_LC124   = DFFE( _LC116 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:4|dffs2' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC127', type is buried 
+_LC127   = DFFE( _LC114 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:4|dffs3' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC095', type is buried 
+_LC095   = DFFE( _LC090 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:4|dffs4' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC103', type is buried 
+_LC103   = DFFE( _LC084 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:4|dffs5' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC112', type is buried 
+_LC112   = DFFE( _LC100 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:4|dffs6' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC106', type is buried 
+_LC106   = DFFE( _LC108 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:4|dffs7' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC119', type is buried 
+_LC119   = DFFE( _LC101 $  GND,  wr_buf,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs0' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC075', type is buried 
+_LC075   = DFFE( _LC087 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs1' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC070', type is buried 
+_LC070   = DFFE( _LC078 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs2' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC096', type is buried 
+_LC096   = DFFE( _LC065 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs3' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC092', type is buried 
+_LC092   = DFFE( _LC082 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs4' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC072', type is buried 
+_LC072   = DFFE( _LC083 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs5' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC066', type is buried 
+_LC066   = DFFE( _LC067 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs6' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC068', type is buried 
+_LC068   = DFFE( _LC076 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_FF:26|dffs7' from file "lpm_ff.tdf" line 58, column 6
+-- Equation name is '_LC073', type is buried 
+_LC073   = DFFE( _LC079 $  GND, !strobe,  VCC,  VCC,  VCC);
+
+-- Node name is '|LPM_LATCH:130|latches0' from file "lpm_latch.tdf" line 57, column 10
+-- Equation name is '_LC051', type is buried 
+_LC051   = LCELL( PIC_CS $  GND);
+
+-- Node name is '|LPM_SHIFTREG:6|dffs0' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC098', type is buried 
+_LC098   = DFFE( _EQ026 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ026 =  _LC075 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd8 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd0 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         # !PIC_CS &  PIC_DIN;
+
+-- Node name is '|LPM_SHIFTREG:6|dffs1' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC116', type is buried 
+_LC116   = DFFE( _EQ027 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ027 =  _LC070 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd9 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd1 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         #  _LC098 & !PIC_CS;
+
+-- Node name is '|LPM_SHIFTREG:6|dffs2' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC114', type is buried 
+_LC114   = DFFE( _EQ028 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ028 =  _LC096 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd10 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd2 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         #  _LC116 & !PIC_CS;
+
+-- Node name is '|LPM_SHIFTREG:6|dffs3' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC090', type is buried 
+_LC090   = DFFE( _EQ029 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ029 =  _LC092 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd11 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd3 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         #  _LC114 & !PIC_CS;
+
+-- Node name is '|LPM_SHIFTREG:6|dffs4' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC084', type is buried 
+_LC084   = DFFE( _EQ030 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ030 =  _LC072 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd12 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd4 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         #  _LC090 & !PIC_CS;
+
+-- Node name is '|LPM_SHIFTREG:6|dffs5' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC100', type is buried 
+_LC100   = DFFE( _EQ031 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ031 =  _LC066 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd13 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd5 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         #  _LC084 & !PIC_CS;
+
+-- Node name is '|LPM_SHIFTREG:6|dffs6' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC108', type is buried 
+_LC108   = DFFE( _EQ032 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ032 =  _LC068 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd14 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd6 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         #  _LC100 & !PIC_CS;
+
+-- Node name is '|LPM_SHIFTREG:6|dffs7' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC101', type is buried 
+_LC101   = DFFE( _EQ033 $  GND,  PIC_CLK,  VCC,  VCC,  VCC);
+  _EQ033 =  _LC073 &  PIC_A0 &  PIC_A1 &  PIC_CS
+         #  cntrd15 &  PIC_A0 & !PIC_A1 &  PIC_CS
+         #  cntrd7 & !PIC_A0 & !PIC_A1 &  PIC_CS
+         #  _LC108 & !PIC_CS;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs0' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC087', type is buried 
+_LC087   = DFFE( _EQ034 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ034 =  SHARC_DIN &  strobe
+         #  _LC122 & !strobe;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs1' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC078', type is buried 
+_LC078   = DFFE( _EQ035 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ035 =  _LC087 &  strobe
+         #  _LC124 & !strobe;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs2' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC065', type is buried 
+_LC065   = DFFE( _EQ036 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ036 =  _LC078 &  strobe
+         #  _LC127 & !strobe;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs3' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC082', type is buried 
+_LC082   = DFFE( _EQ037 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ037 =  _LC065 &  strobe
+         #  _LC095 & !strobe;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs4' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC083', type is buried 
+_LC083   = DFFE( _EQ038 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ038 =  _LC082 &  strobe
+         #  _LC103 & !strobe;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs5' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC067', type is buried 
+_LC067   = DFFE( _EQ039 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ039 =  _LC083 &  strobe
+         #  _LC112 & !strobe;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs6' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC076', type is buried 
+_LC076   = DFFE( _EQ040 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ040 =  _LC067 &  strobe
+         #  _LC106 & !strobe;
+
+-- Node name is '|LPM_SHIFTREG:25|dffs7' from file "lpm_shiftreg.tdf" line 60, column 7
+-- Equation name is '_LC079', type is buried 
+_LC079   = DFFE( _EQ041 $  GND, GLOBAL(!CLK),  VCC,  VCC,  VCC);
+  _EQ041 =  _LC076 &  strobe
+         #  _LC119 & !strobe;
+
+
+
+--     Shareable expanders that are duplicated in multiple LABs:
+--    _X001 occurs in LABs F, G, H
+--    _X002 occurs in LABs F, G, H
+--    _X003 occurs in LABs F, G, H
+
+
+
+
+Project Information  h:\d82xx\d8200\d820x\altera\d8205-011\d8200_interface.rpt
+
+** COMPILATION SETTINGS & TIMES **
+
+Processing Menu Commands
+------------------------
+
+Design Doctor                             = on
+   Rules                                  = EPLD Rules
+
+
+Logic Synthesis:
+
+   Synthesis Type Used                    = Standard
+
+   Default Synthesis Style                = NORMAL
+
+      Logic option settings in 'NORMAL' style for 'MAX3000A' family
+
+      DECOMPOSE_GATES                     = on
+      DUPLICATE_LOGIC_EXTRACTION          = on
+      MINIMIZATION                        = full
+      MULTI_LEVEL_FACTORING               = on
+      NOT_GATE_PUSH_BACK                  = on
+      PARALLEL_EXPANDERS                  = off
+      REDUCE_LOGIC                        = on
+      REFACTORIZATION                     = on
+      REGISTER_OPTIMIZATION               = on
+      RESYNTHESIZE_NETWORK                = on
+      SLOW_SLEW_RATE                      = off
+      SOFT_BUFFER_INSERTION               = on
+      SUBFACTOR_EXTRACTION                = on
+      TURBO_BIT                           = on
+      XOR_SYNTHESIS                       = on
+      IGNORE_SOFT_BUFFERS                 = off
+      USE_LPM_FOR_AHDL_OPERATORS          = off
+
+   Other logic synthesis settings:
+
+      Automatic Global Clock              = on
+      Automatic Global Clear              = on
+      Automatic Global Preset             = on
+      Automatic Global Output Enable      = on
+      Automatic Fast I/O                  = off
+      Automatic Register Packing          = off
+      Automatic Open-Drain Pins           = on
+      Automatic Implement in EAB          = off
+      One-Hot State Machine Encoding      = off
+      Optimize                            = 5
+
+Default Timing Specifications: None
+
+Cut All Bidir Feedback Timing Paths       = on
+Cut All Clear & Preset Timing Paths       = on
+
+Ignore Timing Assignments                 = off
+
+Functional SNF Extractor                  = off
+
+Linked SNF Extractor                      = off
+Timing SNF Extractor                      = on
+Optimize Timing SNF                       = off
+Generate AHDL TDO File                    = off
+Fitter Settings                           = NORMAL
+Smart Recompile                           = off
+Total Recompile                           = off
+
+Interfaces Menu Commands
+------------------------
+
+EDIF Netlist Writer                       = off
+Verilog Netlist Writer                    = off
+VHDL Netlist Writer                       = off
+
+Compilation Times
+-----------------
+
+   Compiler Netlist Extractor             00:00:01
+   Database Builder                       00:00:00
+   Logic Synthesizer                      00:00:01
+   Partitioner                            00:00:00
+   Fitter                                 00:00:00
+   Timing SNF Extractor                   00:00:01
+   Assembler                              00:00:03
+   Design Doctor                          00:00:00
+   --------------------------             --------
+   Total Time                             00:00:06
+
+
+Memory Allocated
+-----------------
+
+Peak memory allocated during compilation  = 4,693K

@@ -1,0 +1,6 @@
+
+; P-CAD 2002 Schematic Version 17.01.22 [C:\Ward-Beck systems\products\D82XX\D8204B\d8204B-ISS2.sch]--Thu May 19 06:58:02 2005
+;NetSplit "NET00014" "NET00001" "U2-2" "R22-2" 
+;NetSplit "NET00014" "NET00005" "U2-6" "R28-2" 
+;NetSplit "NET00014" "NET00006" "U5-2" "R38-2" 
+;NetSplit "NET00014" "NET00007" "R41-2" "U5-6" 

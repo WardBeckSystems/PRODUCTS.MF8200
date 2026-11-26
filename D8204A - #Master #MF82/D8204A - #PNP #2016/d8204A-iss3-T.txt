@@ -1,0 +1,625 @@
+Print To File: Generated 5/9/2016, 12:00:00 AM
+
+
+Program Listing: d8204A-iss3-T.prg
+!!!!Current Program Not Saved To Disk!!!!
+-------------------------
+Line#    Command            Designator Feeder     Rotate     X Data     Y Data
+0        Panel Ref.         PR                    Manual     6.1610     26.5400
+1        Panel Check                              Manual     9.6201     2.4932
+2        Load Tool                     2          Auto                  
+3        Pick & Place       C2 0.1     1          90         8.0411     0.4331
+4        Pick & Place       C6 0.1     1          0          9.0711     1.1401
+5        Pick & Place       C7 0.1     1          90         6.5111     0.5681
+6        Pick & Place       C8 0.1     1          90         6.4421     1.2001
+7        Pick & Place       C10 0.1    1          0          6.8051     0.4451
+8        Pick & Place       C11 0.1    1          90         8.4671     0.0831
+9        Pick & Place       C12 0.1    1          0          6.7051     0.4451
+10       Pick & Place       C13 0.1    1          90         8.7281     0.7431
+11       Pick & Place       C16 0.1    1          90         9.6031     0.1931
+12       Pick & Place       C22 0.1    1          0          7.4551     0.8651
+13       Pick & Place       C23 0.1    1          90         7.6381     0.7381
+14       Pick & Place       C34 0.1    1          90         5.5121     1.0891
+15       Pick & Place       C35 0.1    1          0          5.3351     1.1441
+16       Pick & Place       C41 0.1    1          0          3.6801     1.7031
+17       Pick & Place       C42 0.1    1          90         4.0971     1.7421
+18       Pick & Place       C43 0.1    1          0          2.8251     1.7781
+19       Pick & Place       C44 0.1    1          0          3.1751     1.8631
+20       Pick & Place       C53 0.1    1          0          3.6671     0.7481
+21       Pick & Place       C54 0.1    1          90         4.0821     0.7881
+22       Pick & Place       C55 0.1    1          0          2.8111     0.8231
+23       Pick & Place       C56 0.1    1          0          3.1611     0.9081
+24       Pick & Place       C57 0.1    1          0          6.0181     2.0491
+25       Pick & Place       C60 0.1    1          0          2.4051     1.4251
+26       Pick & Place       C61 0.1    1          0          2.5251     1.9821
+27       Pick & Place       C62 0.1    1          0          2.5161     1.0271
+28       Pick & Place       C63 0.1    1          0          2.3961     0.4741
+29       Pick & Place       C32 27p    3          90         2.9970     2.0350
+30       Pick & Place       C40 27p    3          90         3.0471     1.3871
+31       Pick & Place       C48 27p    3          90         2.9931     1.0852
+32       Pick & Place       C52 27p    3          90         3.0321     0.4321
+33       Pick & Place       C58 27p    3          0          6.3121     2.0491
+34       Pick & Place       C64 27p    3          90         6.1951     1.2013
+35       Pick & Place       R23 4K7    4          0          6.2201     0.5001
+36       Pick & Place       R25 4K7    4          0          6.2141     2.0491
+37       Pick & Place       R26 4K7    4          90         6.0471     1.4591
+38       Pick & Place       R37 4K7    4          90         5.7911     2.1052
+39       Pick & Place       R47 4K7    4          90         3.2321     2.0381
+40       Pick & Place       R64 4K7    4          90         3.2151     1.0821
+41       Unload Tool                   2          Auto                  
+42       Load Tool                     1          Auto                  
+43       Pick & Place       Q1 4401sot-5          270        5.5991     2.0491
+44       Pick & Place       D1 4148    6          0          8.8341     0.1331
+45       Pick & Place       D2 4148    6          180        8.6841     0.1401
+46       Unload Tool                   1          Auto                  
+47       Load Tool                     2          Auto                  
+48       Pick & Place       R7 75R     7          90         9.3271     0.8921
+49 >     Pick & Place       R8 75R     7          90         9.3271     1.0181
+50       Pick & Place       R9 75R     7          90         8.7871     0.3681
+51       Pick & Place       R15 75R    7          90         9.3271     1.1421
+52       Pick & Place       R16 75R    7          90         9.3281     1.2681
+53       Pick & Place       R1 750R    8          0          8.5451     0.3491
+54       Pick & Place       R3 750R    8          0          7.9951     0.2651
+55       Pick & Place       R4 750R    8          0          8.4451     0.3491
+56       Pick & Place       R5 750R    8          90         7.9721     0.0831
+57       Pick & Place       R6 750R    8          90         8.9681     0.7431
+58       Pick & Place       R11 750R   8          0          8.5991     1.0401
+59       Pick & Place       R12 750R   8          0          8.7101     1.0391
+60       Pick & Place       R14 750R   8          90         8.8781     1.2101
+61       Pick & Place       R39 10K0   9          90         3.6221     2.0431
+62       Pick & Place       R41 10K0   9          90         3.6131     1.3871
+63       Pick & Place       R42 10K0   9          90         4.0971     2.0431
+64       Pick & Place       R45 10K0   9          0          3.5550     1.7020
+65       Pick & Place       R49 10K0   9          90         3.0471     1.4871
+66       Pick & Place       R50 10K0   9          90         4.1021     1.4331
+67       Pick & Place       R52 10K0   9          90         2.8081     1.3861
+68       Pick & Place       R53 10K0   9          90         4.1021     1.5331
+69       Pick & Place       R56 10K0   9          90         3.6071     1.0881
+70       Pick & Place       R58 10K0   9          90         3.5981     0.4331
+71       Pick & Place       R59 10K0   9          90         4.0821     1.0881
+72       Pick & Place       R62 10K0   9          0          3.5401     0.7481
+73       Pick & Place       R65 10K0   9          90         3.0321     0.5321
+74       Pick & Place       R66 10K0   9          90         4.0871     0.4781
+75       Pick & Place       R68 10K0   9          90         2.7931     0.4321
+76       Pick & Place       R69 10K0   9          90         4.0871     0.5781
+77       Pick & Place       R40 20K0   10         90         2.9971     1.9381
+78       Pick & Place       R54 20K0   10         0          2.1451     1.2321
+79       Pick & Place       R57 20K0   10         90         2.9821     0.9821
+80       Pick & Place       R70 20K0   10         0          2.1211     0.7321
+81       Pick & Place       R38 30R    11         90         2.7671     1.5871
+82       Pick & Place       R44 30R    11         90         2.7671     1.4871
+83       Pick & Place       R55 30R    11         90         2.7521     0.6321
+84       Pick & Place       R61 30R    11         90         2.7521     0.5321
+85       Pick & Place       R71 30R    11         0          2.5261     1.4221
+86       Pick & Place       R72 30R    11         0          2.4051     1.9821
+87       Pick & Place       R73 30R    11         0          2.3961     1.0281
+88       Pick & Place       R74 30R    11         0          2.5171     0.4721
+89       Pick & Place       R10 110R   12         90         8.7871     0.2681
+90       Pick & Place       R19 110R   12         90         7.4731     0.1831
+91       Pick & Place       R30 110R   12         90         8.2181     0.0841
+92       Pick & Place       R31 110R   12         90         7.7981     0.4341
+93       Pick & Place       R13 330R   13         90         7.4731     0.0841
+94       Pick & Place       R32 330R   13         90         0.3371     1.8301
+95       Pick & Place       R33 330R   13         90         0.3371     1.9551
+96       Pick & Place       R34 330R   13         90         0.3370     2.0800
+97       Pick & Place       R75 330R   13         90         0.4520     0.7050
+98       Pick & Place       C17 6800p  14         0          6.3301     0.5001
+99       Pick & Place       C9 1000p   15         90         7.7231     0.0831
+100      Pick & Place       C29 1000p  15         90         3.8631     2.0431
+101      Pick & Place       C31 1000p  15         90         3.8471     1.3881
+102      Pick & Place       C38 1000p  15         90         4.1021     1.6381
+103      Pick & Place       C45 1000p  15         90         3.8481     1.0881
+104      Pick & Place       C47 1000p  15         90         3.8321     0.4331
+105      Pick & Place       C50 1000p  15         90         4.0871     0.6831
+106      Pick & Place       C20 .068   16         0          6.1111     0.4971
+107      Pick & Place       R43 3K3    17         90         3.8621     1.9421
+108      Pick & Place       R46 3K3    17         90         3.6131     1.5031
+109      Pick & Place       R51 3K3    17         90         4.0971     1.9431
+110      Pick & Place       R60 3K3    17         90         3.8471     0.9881
+111      Pick & Place       R63 3K3    17         90         3.5981     0.5481
+112      Pick & Place       R67 3K3    17         90         4.0821     0.9891
+113      Pick & Place       C15 220p   18         90         7.7231     0.1831
+114      Pick & Place       C30 220p   18         90         3.6221     1.9441
+115      Pick & Place       C33 220p   18         90         3.8471     1.5031
+116      Pick & Place       C39 220p   18         90         4.0951     1.8431
+117      Pick & Place       C46 220p   18         90         3.6071     0.9881
+118      Pick & Place       C49 220p   18         90         3.8321     0.5481
+119      Pick & Place       C51 220p   18         90         4.0821     0.8891
+120      Pick & Place       R2 10R     19         90         6.5121     0.3181
+121      Pick & Place       R36 10R    19         90         5.7931     2.0041
+122      Pick & Place       R48 10R    19         90         5.3971     1.3291
+123      Pick & Place       C1 10/10   20         90         8.2881     0.4311
+124      Pick & Place       C3 10/10   20         270        6.5181     0.4491
+125      Pick & Place       C4 10/10   20         270        6.4371     1.3091
+126      Pick & Place       C5 10/10   20         0          9.0700     0.8930
+127      Pick & Place       C26 10/10  20         270        8.7831     1.5841
+128      Pick & Place       C36 10/10  20         90         5.5181     1.1981
+129      Pick & Place       C37 10/10  20         180        5.2100     1.1380
+130      Pick & Place       C59 10/10  20         0          6.6650     2.2030
+131      Pick & Place       U5 NE5532SO23         270        3.8531     1.7271
+132      Pick & Place       U6 NE5532SO23         270        3.0030     1.7000
+133      Pick & Place       U8 NE5532SO23         270        3.8401     0.7701
+134      Pick & Place       U9 NE5532SO23         270        2.9901     0.7451
+135      Pick & Place       U11 NE5532S23         270        2.4791     1.7001
+136      Pick & Place       U12 NE5532S23         270        2.4701     0.7451
+137      Pick & Place       U1 EL5263IS49.04      270        8.2101     0.2561
+138      Pick & Place       U13 MC3416449.02      180        6.4770     2.1700
+139      Pick & Place       D3 1N4003  35         90         8.6571     2.2221
+140      Pick & Place       D4 1N4003  35         270        8.6581     2.3771
+141      Pick & Place       U2 EL5263IS49.04      180        8.8681     0.9891
+142      Unload Tool                   2          Auto                  
+143      Load Tool                     3          Auto                  
+144      Pick & Place       U3 CS8427  49.01      180        6.4281     0.8781
+145      Pick & Place       F1 RXE-050/27         90         9.1951     2.1121
+146      Pick & Place       F2 RXE-050/27         90         9.1951     2.3671
+147      Pick & Place       U7 CS4390SM1002       270        5.4381     0.8172
+148      Pick & Place       REG2 LM25961003       90         7.2011     1.8331
+149      Unload Tool                   3          Auto                  
+150      Park                          Go Home                          
+151      Pick & Place       D5 SK33    35         180        7.7260     1.7750
+
+
+Feeders: "d8204A-iss3-T"
+!!!!Current Settings Not Saved To Disk!!!!
+-------------------------
+Feeder#    Type      Width     Time      Cols Nx    Rows Ny    Col Dx     Row Dy     X Pos      Y Pos      Speed     Center    Comp. X Dim.    Comp. Y Dim.    Comp. Z Dim.    Comp. Z Cntr.    Z Pick Adjust    Outline    Fine Position    Count     Designators
+1          Tape      8mm       ---        1          1         ---        ---        0.5750     31.4240    Fast      XY        0.5000          0.7500          0.0300          0.0300           0.0300           3          None             -1        C1206-0.1
+3          Tape      8mm       ---        1          1         ---        ---        0.6270     30.1710    Fast      XY        0.5000          0.7500          0.0300          0.0300           0.0000           3          None             -1        C1206-27p
+4          Tape      8mm       ---        1          1         ---        ---        0.5770     29.5590    Fast      XY        0.5000          0.7500          0.0200          0.0201           0.0150           3          None             -1        R1206-4K7
+5          Tape      8mm       ---        1          1         ---        ---        0.7120     28.9420    Med.      XY        0.5000          0.7500          0.0400          0.0400           0.0450           5          None             -1        2N4401
+6          Tape      8mm       ---        1          1         ---        ---        0.5650     28.3080    Med.      XY        0.5000          0.7500          0.0400          0.0400           0.0300           5          None             -1        1N4148
+7          Tape      8mm       ---        1          1         ---        ---        0.5760     27.6860    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-75R
+8          Tape      8mm       ---        1          1         ---        ---        0.6360     27.0510    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-750R
+9          Tape      8mm       ---        1          1         ---        ---        0.5780     26.4300    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-10K
+10         Tape      8mm       ---        1          1         ---        ---        0.7030     25.8160    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-20K
+11         Tape      8mm       ---        1          1         ---        ---        0.6480     25.1840    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-30R
+12         Tape      8mm       ---        1          1         ---        ---        0.6280     24.5480    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-110R
+13         Tape      8mm       ---        1          1         ---        ---        0.6620     23.9320    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-330R
+14         Tape      8mm       ---        1          1         ---        ---        0.6350     23.3070    Fast      XY        0.5000          0.7500          0.0300          0.0300           0.0500           3          None             -1        C1206-6800P
+15         Tape      8mm       ---        1          1         ---        ---        0.5630     22.6970    Fast      XY        0.5000          0.7500          0.0300          0.0300           0.0300           3          None             -1        C1206-1nF
+16         Tape      8mm       ---        1          1         ---        ---        0.5860     22.0750    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        C1206-0.068
+17         Tape      8mm       ---        1          1         ---        ---        0.6990     21.4520    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-3k3
+18         Tape      8mm       ---        1          1         ---        ---        0.5520     20.8110    Fast      XY        0.5000          0.7500          0.0350          0.0350           0.0300           3          None             -1        C1206-220P
+19         Tape      8mm       ---        1          1         ---        ---        0.6910     20.1940    Fast      XY        0.5000          0.7500          0.0200          0.0200           0.0300           3          None             -1        R1206-10R
+20 >       Tape      8mm       ---        1          1         ---        ---        0.4860     19.5610    Fast      XY        0.5000          0.7500          0.0600          0.0600           0.0700           3          None             -1        KEMET-10/10
+23         Tape      12mm      ---        1          1         ---        ---        0.5510     17.7610    Med.      XY        0.5000          0.7500          0.0650          0.0650           0.0800           31         None             -1        NE5532-SO8
+25         Tape      12mm      ---        1          1         ---        ---        0.5550     16.5080    Med.      XY        0.5000          0.7500          0.0650          0.0650           0.0500           31         None             -1        EL5263-SO8
+27         Tape      16mm      ---        1          1         ---        ---        0.4360     15.3590    Med.      XY        0.5000          0.7500          0.0800          0.0800           0.0901           13         None             -1        RX50
+35         Tape      8mm       ---        1          1         ---        ---        0.5390     10.2580    Med.      XY        0.5000          0.7500          0.0600          0.0600           0.0730           15         None             -1        N4003
+36         Tape      8mm       ---        1          1         ---        ---        0.5490     9.5700     Med.      XY        0.5000          0.7500          0.0900          0.0900           0.0000           43         None             -1        SK33
+49.01      Tube      ---       3.2        1          1         ---        ---        19.6080    5.4390     Slow      XY        0.5000          0.7500          0.0980          0.0980           0.1200           35         None             599       CS8427-SO28
+49.02      Tube      ---       2.0        1          1         ---        ---        19.7770    3.5030     Slow      XY        0.5000          0.7500          0.0550          0.0550           0.1200           9          None             831       MC34164-SO8
+49.04      Tube      ---       4.3        1          1         ---        ---        19.2650    5.9700     Slow      XY        0.5000          0.7500          0.0550          0.0550           0.1200           9          None             151       EL5263IS
+49.05      Tube      ---       2.7        1          1         ---        ---        18.8960    4.1420     Slow      XY        0.5000          0.7500          0.1500          0.1500           0.2000           23         None             10        LM2596
+1000       Tray      ---       ---        72         1         0.1575     0.0000     5.4940     20.2420    Slow      XY        0.5000          0.7500          0.0600          0.0600           0.0000           15         None             30        IN4003
+1001       Tray      ---       ---        20         1         0.3150     0.0000     5.7170     21.0940    Slow      XY        0.5000          0.7500          0.0800          0.0800           0.0200           13         None             20        RXE-050
+1002       Tray      ---       ---        26         1         0.4713     0.0000     5.0940     24.1830    Med.      XY        0.5000          0.7500          0.0690          0.0690           0.1200           24         None             25        CS4390-SO8
+1003       Tray      ---       ---        20         1         0.6275     0.0000     5.0690     25.0500    Med.      XY        0.5000          0.7500          0.1500          0.1500           0.1300           23         None             19        LM2596
+
+
+Components
+-------------------------
+       Package      Speed     Center    Comp. X Dim.    Comp. Y Dim.    Comp. Z Dim.    Comp. Z Cntr.    Outline    Fine Position    Tool     Comment
+ >     1206         Fast      XY        0.1250          0.0630          0.0300          0.0300           3          None             1        
+       1210-TOKOS   Fast      XY        0.0980          0.1320          0.0600          0.0600           56         None             2        
+       1806FB       Fast      XY        0.1770          0.0630          0.0630          0.0630           16         None             2        
+       2010         Fast      XY        0.0984          0.1969          0.0390          0.0390           4          None             2        
+       219-8SM      Slow      XY        0.8640          0.2680          0.1600          0.0600           61         None             4        
+       ACASE        Fast      XY        0.1260          0.0630          0.0630          0.0630           3          None             2        
+       BGA-100x1.0  Slow      F Sqr.    0.4330          0.4330          0.0670          0.0670           20         None             4        
+       C10/25       Slow      XY        0.1650          0.1650          0.2300          0.1500           3          None             1        
+       C100/25-PAN-DSlow      XY        0.3700          0.3250          0.4000          0.2000           40         None             4        
+       C22/35-PANC  Slow      XY        0.2090          0.2320          0.2200          0.1800           41         None             3        
+       C603-0.1     Fast      XY        0.0310          0.0630          0.0230          0.0230           1          None             1        
+       C603-1.0u    Fast      XY        0.0310          0.0630          0.0300          0.0300           2          None             1        
+       C805-0.1     Fast      XY        0.0500          0.0800          0.0300          0.0300           2          None             1        
+       C805-1.0u    Fast      XY        0.0500          0.0800          0.0500          0.0500           2          None             2        
+       CE47/63F     Slow      XY        0.3270          0.3900          0.4000          0.4000           12         None             1        
+       CSX750       Slow      XY        0.2760          0.1970          0.0630          0.0630           22         None             4        
+       D2PAK        Fast      XY        0.4200          0.6250          0.1900          0.1900           23         None             1        
+       DCASE        Fast      XY        0.2870          0.1690          0.1100          0.1100           6          None             2        
+       DPAK         Fast      XY        0.3810          0.2590          0.0906          0.0906           7          None             2        
+       FBGA-484x1.0 Slow      F Sqr.    0.9060          0.9060          0.1020          0.1020           19         None             4        
+       GO1525       Slow      F Sqr.    0.2360          0.3070          0.0790          0.0790           21         None             4        
+       HLE-2X5-SAMTEFast      XY        0.2500          0.5000          0.1900          0.1900           68         None             4        TAPE
+       IDSP-3020-47USlow      XY        0.2800          0.3200          0.1950          0.1950           60         None             4        
+       LQFP-80      Slow      F Sqr.    0.6300          0.6300          0.0630          0.0630           42         None             4        
+       MQFP208      Slow      F Sqr.    1.2050          1.2050          0.1450          0.1450           33         None             4        
+       PLCC28       Slow      XY        0.4900          0.4900          0.1700          0.1700           53         None             4        
+       PLCC32       Med.      XY        0.4900          0.5900          0.1300          0.1300           58         None             4        
+       PLCC44       Slow      XY        0.6850          0.6850          0.1650          0.1650           45         None             4        
+       PQFP64       Slow      F Sqr.    0.6770          0.6770          0.0780          0.0780           57         None             4        
+       QFN15        Slow      F Sqr.    0.1570          0.1570          0.0340          0.0340           17         None             4        
+       QFN-16       Fast      XY        0.1250          0.0630          0.0300          0.0300           3          None             1        
+       QFN16-T      Slow      XY        0.1180          0.1180          0.0300          0.0300           17         None             2        
+       QFN16-tu     Slow      XY        0.1181          0.1180          0.0300          0.0300           80         None             2        TUBE
+       QFN64        Slow      F Sqr.    0.3540          0.3540          0.0390          0.0390           18         None             4        TQFP32-H=.047
+       QFP-144x0.5  Slow      F Sqr.    0.8660          0.8660          0.0620          0.0620           30         None             4        
+       QFP240       Slow      F Sqr.    1.3620          1.3620          0.1410          0.1410           37         None             4        
+       R603         Fast      XY        0.0310          0.0630          0.0100          0.0100           1          None             1        
+       R805         Fast      XY        0.0500          0.0800          0.0200          0.0200           2          None             2        
+       R-ARRAY-743G Fast      XY        0.0790          0.1000          0.0240          0.0240           29         None             1        
+       RXE-FUSE     Fast      XY        0.1800          0.2700          0.1000          0.1000           13         None             3        
+       S1D          Fast      XY        0.1150          0.1890          0.0600          0.0600           15         None             3        IN4003
+       SK33         Fast      XY        0.2300          0.2600          0.1400          0.1400           43         None             4        
+       SO14         Med.      XY        0.2440          0.3500          0.0690          0.0690           27         None             3        
+       SO16         Fast      XY        0.3898          0.1535          0.0630          0.0630           10         None             3        DS26LS32ACM
+       SO16-300mil  Slow      XY        0.4060          0.4060          0.0990          0.0990           44         None             4        
+       SO24         Med.      XY        0.4070          0.6060          0.0980          0.0980           38         None             3        
+       SO28         Slow      XY        0.4070          0.7050          0.0980          0.0980           35         None             4        
+       SO8          Med.      XY        0.1929          0.1535          0.0630          0.0630           9          None             3        
+       SOD323       Slow      XY        0.0550          0.1060          0.0410          0.0410           14         None             2        
+       SOT223       Fast      XY        0.2760          0.2560          0.0650          0.0650           28         None             3        
+       SOT-23       Slow      XY        0.0980          0.1180          0.0450          0.0450           5          None             2        2N4401
+       SOT-23A      Slow      XY        0.1220          0.1220          0.0570          0.0570           5          None             2        
+       SOT6-MINI    Slow      XY        0.0700          0.0800          0.0350          0.0350           62         None             2        
+       SOT89        Slow      XY        0.1770          0.1610          0.0590          0.0590           49         None             3        
+       SSOP20       Slow      XY        0.2440          0.3440          0.0690          0.0690           24         None             4        
+       SSOP28       Slow      XY        0.3500          0.2300          0.1000          0.1000           11         None             2        
+       SSOP-RS28    Slow      XY        0.3070          0.4020          0.0690          0.0260           32         None             4        
+       SUPER-SOT6   Slow      XY        0.1140          0.1140          0.0430          0.0430           39         None             2        
+       SW-EVQ       Slow      XY        0.1400          0.2350          0.1800          0.1800           67         None             2        
+       TQFP100x0.5  Slow      F Sqr.    0.6300          0.6300          0.0630          0.0630           8          None             4        LQFP100
+       TQFP44       Slow      F Sqr.    0.4720          0.4720          0.0430          0.0430           46         None             4        
+       TQFP64x0.8   Slow      F Sqr.    0.6300          0.6300          0.0470          0.0470           8          None             4        
+       TSOP50       Slow      XY        0.4100          0.7800          0.0470          0.0470           64         None             4        
+       TSSOP16      Slow      XY        0.2520          0.1970          0.0430          0.0430           48         None             3        TAPE
+       TSSOP16-tube Slow      XY        0.1970          0.2500          0.0470          0.0470           70         None             3        TUBE
+       TSSOP24      Slow      XY        0.2600          0.3110          0.0470          0.0470           25         None             4        
+       TSSOP28      Slow      XY        0.2520          0.3820          0.0470          0.0470           26         None             4        
+       VSOP28       Slow      XY        0.2820          0.3820          0.0420          0.0420           59         None             4        
+
+
+Outlines Listing:
+!!!!Current Outlines Not Saved To Disk!!!!
+----------------
+Outline#   X Dim.     Y Dim.     Comment
+1          0.031      0.063      0603
+2          0.050      0.080      0805
+3 >        0.060      0.120      1206
+4          0.098      0.197      2010
+5          0.126      0.112      SOT-23
+6          0.160      0.270      DCASE
+7          0.381      0.259      DPAK
+8          0.630      0.630      TQFP64/LQFP100
+9          0.197      0.244      SO8-Tube
+10         0.390      0.240      S016
+11         0.362      0.242      TSSOP28
+12         0.315      0.315      CE47/63F
+13         0.180      0.270      RXE50
+14         0.055      0.106      SOD323
+15         0.115      0.189      S1D
+16         0.060      0.165      1806FB
+17         0.157      0.157      QFN16
+18         0.354      0.354      QFN64
+19         0.906      0.906      FBGA-484
+20         0.433      0.433      BGA-100
+21         0.236      0.307      GO1525
+22         0.197      0.276      CSX750
+23         0.400      0.540      D2PAK
+24         0.325      0.244      SSOP20-PLL1705
+25         0.300      0.250      TSSOP24
+26         0.382      0.252      TSSOP28
+27         0.350      0.244      SO14
+28         0.276      0.256      SOT223
+29         0.079      0.100      RARRAY-743G
+30         0.866      0.866      QFP144
+31         0.236      0.192      SO8-tape
+32         0.390      0.290      SSOP-RS28
+33         1.205      1.205      MQFP208
+34         0.768      0.668      PLCC32-SOCKET
+35         0.705      0.407      SO28-300MIL
+36         0.122      0.122      SUPERSOT6
+37         1.362      1.362      QFP240
+38         0.580      0.380      SOIC24
+39         0.090      0.090      SUPER-SOT6
+40         0.320      0.320      C100/25
+41         0.197      0.197      C22/35-PANC
+42         0.630      0.630      LQFP-80
+43         0.210      0.280      SK33
+44         0.390      0.390      SO16-300mil
+45         0.640      0.640      PLCC44
+46         0.472      0.472      TQFP-44/LQFP64
+47         0.120      0.220      GO1535
+48         0.197      0.252      TSSOP16
+49         0.177      0.161      SOT89
+50         0.130      0.450      XTAL-27MHZ
+51         0.180      0.230      TSSOP14
+52         0.060      0.125      RARRAY-4
+53         0.490      0.490      PLCC28
+54         0.540      0.540      PQFP-44
+55         0.520      0.520      MQFP44
+56         0.098      0.132      1210-TOKOS
+57         0.677      0.677      PQFP64-CLC018
+58         0.490      0.590      PLCC32
+59         0.385      0.280      VSOP28
+60         0.280      0.320      IDSP-3020-47UH
+61         0.860      0.272      219-8SM
+62         0.070      0.080      MINI-SOT6
+63         1.460      0.210      ZIF30RA
+64         0.780      0.430      TSOP50
+65         0.300      0.244      SSOP20-TAPE
+66         0.200      0.300      SO8-WIDE
+67         0.140      0.235      SW
+68         0.250      0.500      HLE 2X5
+69         0.165      0.165      C10u/25V
+70         0.197      0.250      TSSOP16-tube
+71         0.200      0.360      XTAL-SMT-27MHZ
+72         0.040      0.070      C0.1
+73         0.064      0.126      LED1206
+74         0.022      0.042      402
+75         0.240      0.390      SO16-TAPE
+76         0.500      0.250      HLE2X5-TUBE
+77         0.380      0.580      SO24-tape
+78         0.138      0.138      QFN10
+79         0.197      0.197      QFN20
+80         0.158      0.197      SOIC8
+81         0.118      0.118      SON8
+82         0.236      0.236      QFN36
+83         0.236      0.197      MLP8
+84         0.098      0.130      1210
+85         0.452      0.375      61454
+86         0.190      0.300      USBMicro
+87         0.236      0.290      7mmx7mm
+88         0.300      0.300      470u
+89         0.120      0.250      2512
+90         0.500      0.500      Default
+91         0.500      0.500      Default
+92         0.500      0.500      Default
+93         0.500      0.500      Default
+94         0.500      0.500      Default
+95         0.500      0.500      Default
+96         0.500      0.500      Default
+97         0.500      0.500      Default
+98         0.500      0.500      Default
+99         0.500      0.500      Default
+100        0.500      0.500      Default
+101        0.500      0.500      Default
+102        0.500      0.500      Default
+103        0.500      0.500      Default
+104        0.500      0.500      Default
+105        0.500      0.500      Default
+106        0.500      0.500      Default
+107        0.500      0.500      Default
+108        0.500      0.500      Default
+109        0.500      0.500      Default
+110        0.500      0.500      Default
+111        0.500      0.500      Default
+112        0.500      0.500      Default
+113        0.500      0.500      Default
+114        0.500      0.500      Default
+115        0.500      0.500      Default
+116        0.500      0.500      Default
+117        0.500      0.500      Default
+118        0.500      0.500      Default
+119        0.500      0.500      Default
+120        0.500      0.500      Default
+121        0.500      0.500      Default
+122        0.500      0.500      Default
+123        0.500      0.500      Default
+124        0.500      0.500      Default
+125        0.500      0.500      Default
+126        0.500      0.500      Default
+127        0.500      0.500      Default
+128        0.500      0.500      Default
+129        0.500      0.500      Default
+130        0.500      0.500      Default
+131        0.500      0.500      Default
+132        0.500      0.500      Default
+133        0.500      0.500      Default
+134        0.500      0.500      Default
+135        0.500      0.500      Default
+136        0.500      0.500      Default
+137        0.500      0.500      Default
+138        0.500      0.500      Default
+139        0.500      0.500      Default
+140        0.500      0.500      Default
+141        0.500      0.500      Default
+142        0.500      0.500      Default
+143        0.500      0.500      Default
+144        0.500      0.500      Default
+145        0.500      0.500      Default
+146        0.500      0.500      Default
+147        0.500      0.500      Default
+148        0.500      0.500      Default
+149        0.500      0.500      Default
+150        0.500      0.500      Default
+151        0.500      0.500      Default
+152        0.500      0.500      Default
+153        0.500      0.500      Default
+154        0.500      0.500      Default
+155        0.500      0.500      Default
+156        0.500      0.500      Default
+157        0.500      0.500      Default
+158        0.500      0.500      Default
+159        0.500      0.500      Default
+160        0.500      0.500      Default
+161        0.500      0.500      Default
+162        0.500      0.500      Default
+163        0.500      0.500      Default
+164        0.500      0.500      Default
+165        0.500      0.500      Default
+166        0.500      0.500      Default
+167        0.500      0.500      Default
+168        0.500      0.500      Default
+169        0.500      0.500      Default
+170        0.500      0.500      Default
+171        0.500      0.500      Default
+172        0.500      0.500      Default
+173        0.500      0.500      Default
+174        0.500      0.500      Default
+175        0.500      0.500      Default
+176        0.500      0.500      Default
+177        0.500      0.500      Default
+178        0.500      0.500      Default
+179        0.500      0.500      Default
+180        0.500      0.500      Default
+181        0.500      0.500      Default
+182        0.500      0.500      Default
+183        0.500      0.500      Default
+184        0.500      0.500      Default
+185        0.500      0.500      Default
+186        0.500      0.500      Default
+187        0.500      0.500      Default
+188        0.500      0.500      Default
+189        0.500      0.500      Default
+190        0.500      0.500      Default
+191        0.500      0.500      Default
+192        0.500      0.500      Default
+193        0.500      0.500      Default
+194        0.500      0.500      Default
+195        0.500      0.500      Default
+196        0.500      0.500      Default
+197        0.050      0.050      Default
+198        13.000     3.500      Default
+199        0.050      0.050      Default
+200        13.000     3.500      Default
+
+
+Tools
+-------------------------
+Tool#    X Pos       Y Pos       Exit      Tool Level    Comp Level     Tool Present    Comment
+1        12.5370     0.6200      Front     15.00         23.00          Yes             Tool1
+< 2 >    11.5350     0.6180      Front     8.50          20.00          Yes             Tool2
+3        10.5330     0.6170      Front     8.00          15.00          Yes             Tool3
+4        9.5310      0.6150      Front     7.00          12.00          Yes             Tool4
+5        12.5120     0.7740      Front     20.00         28.10          Yes             
+6        11.5100     0.7770      Front     7.00          3.00           Yes             
+7        10.5080     0.7790      Front     8.00          15.00          Yes             
+8        9.5160      0.7720      Front     8.00          15.00          Yes             
+
+
+Motor Setup Listing:
+-------------------
+                    X Axis         Y Axis         Z Axis A       Theta A        Centering A
+Slow Spd.           5.0000         5.0000         10.0000        1000.00        1000.00
+Slow Acc.           50.0000        50.0000        5.0000         5000.00        2000.00
+Slow Dec.           50.0000        50.0000        5.0000         5000.00        2000.00
+Medium Spd.         35.0000        35.0000        100.0000       4000.00        2500.00
+Medium Acc.         250.0000       150.0000       350.0000       18000.00       5000.00
+Medium Dec.         250.0000       150.0000       350.0000       18000.00       5000.00
+Fast Spd.           65.0000        55.0000        100.0000       9000.00        25000.00
+Fast Acc.           400.0000       300.0000       600.0000       100000.00      20000.00
+Fast Dec.           400.0000       300.0000       600.0000       100000.00      20000.00
+Jog Spd.            5.0000         5.0000         10.0000        1000.00        1000.00
+Jog Acc.            50.0000        50.0000        5.0000         5000.00        2000.00
+Jog Dec.            50.0000        50.0000        5.0000         5000.00        2000.00
+Fast Jog Spd.       65.0000        55.0000        100.0000       9000.00        25000.00
+Fast Jog Acc.       400.0000       300.0000       600.0000       100000.00      20000.00
+Fast Jog Dec.       400.0000       300.0000       600.0000       100000.00      20000.00
+Home Spd.           5.0000         5.0000         0.2500         100.00         20.00
+Home Acc.           50.0000        50.0000        38.0000        50000.00       7030.00
+Creep Spd.          1.0000         1.0000         0.0800         10.00          20.00
+Home Preset         0.0000         0.0000         0.0000         0.00           0.00
+Home Offset         0.0000         0.0000         0.0000         90.00          -9.00
+Home Position       0.0000         0.0000         0.0000         0.00           0.00
+Max Rev Limit       0.0000         0.0000         -0.3000        -180.00        -11.00
+Max Fwd Limit       22.0000        31.8000        1.2000         360.00         30.00
+Safe Rev Limit      0.0000         0.0000         0.0000         0.00           0.00
+Safe Fwd Limit      0.0000         0.0000         0.0000         0.00           0.00
+Inch Scale          12703.00       12702.00       6518.99        12800.00       35.56
+Millimeter Scale    500.118        500.079        256.653        12800.000      35.556
+Encoder Scale       12703.0000     12702.0000     0.0000         4096.0000      0.0000
+Deadband            0.00050        0.00050        ---            ---            ---
+Proportional Gain   6.0            5.5            ---            ---            ---
+Integral Gain       0.8            1.3            ---            ---            ---
+Derivative Gain     16.0           38.0           ---            ---            ---
+Comments            X Axis         Y Axis         Z Axis         W Axis         
+                                                                                
+                                                                                
+                                                                                
+
+
+System Parameters
+-------------------------
+ID    Name              Value          Units    Description
+0                                               
+1     XY_EncoderType    Linear                  
+21    X_MaxPosError     0.0010          in.     
+22    Y_MaxPosError     0.0010          in.     
+26    CheckDwell        1000            ms      
+32    CamScaleX         1                       
+33    CamScaleY         1                       
+34    CamSize1          3246            Twips   
+35    CamSize2          3678            Twips   
+36    CamSize3          6600            Twips   
+37    CamCtrOffsetX     .02                     
+38    CamCtrOffsetY     .02                     
+
+
+Squaring Station Setup:
+-------------------------
+Upper Left X        6.9470      
+Upper Left Y        29.8120     
+Lower Right X       6.9470      
+Lower Right Y       31.8100     
+Z Down Ref.         1.0300      
+
+
+Dispenser Setup:
+-------------------------
+T_Down        0.20        Slide Down Time
+T_Off         0.20        Delay After Dispense
+T_Up          0.20        Slide Up Time
+T1            0.10        Default
+T2            0.20        Default
+T3            0.30        Default
+T4            0.40        Default
+T5            0.50        Default
+T6            0.60        Default
+T7            0.70        Default
+T8            0.80        Default
+T9            0.90        Default
+T10           1.00        Default
+CamOffsetX    3.3051      X Offset To Camera
+CamOffsetY    0.3831      Y Offset To Camera
+
+
+Bucket Setup:
+-------------------------
+Bucket X (Center)   18.7790     
+Bucket Y (Center)   6.1660      
+
+
+General Head Setup - Head A
+-------------------------
+CenteringType       Mechanical     Laser, Mechanical, or None
+LaserOffset         0.00           Correction for skew of laser, in Degrees
+ToolCenter          12902          Center of tool in laser, in Laser Pixels * 10
+ToolReadDelay       100            Delay after tool change before reading vacuum, in ms
+Z_ToolDown          1.130          Z down reference for tool changing, inches
+Z_PickDown          1.120          Z down reference for picking, inches
+Z_PlaceDown         1.057          Z down reference for placement, inches
+VacOnTime           50             Vacuum on time before raising part, in ms
+VacOffTime          60             Vacuum off time after placing part, in ms
+JawClosePos         18.00          Jaw close position, in Degrees
+CenterDwell         75             Dwell after closing jaws during mech. centering, in ms 
+RetryPreset         1              Number of pick retries
+PRSRetry            2              Number of PRS Retries
+ComponentDropRetry  3              Number of Component drop retries
+
+
+Placement Calibration - Head A
+-------------------------
+0 Deg. X Adj.       -0.0030     
+0 Deg. Y Adj.       0.0080      
+90 Deg. X Adj.      0.0060      
+90 Deg. Y Adj.      -0.0010     
+180 Deg. X Adj.     -0.0040     
+180 Deg. Y Adj.     0.0180      
+270 Deg. X Adj.     -0.0130     
+270 Deg. Y Adj.     0.0180      
+
+
+Spindle Calibration - Head A
+-------------------------
+Camera Offset X     -0.0100     
+Camera Offset Y     -1.5730     
+90 Deg. X Adj.      0.0070      
+90 Deg. Y Adj.      0.0020      
+180 Deg. X Adj.     0.0060      
+180 Deg. Y Adj.     0.0140      
+270 Deg. X Adj.     -0.0020     
+270 Deg. Y Adj.     0.0130      
+
+

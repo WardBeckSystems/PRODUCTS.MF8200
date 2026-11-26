@@ -1,0 +1,160 @@
+Version 4.2 Build 178 01/19/2005 Service Pack 1 SJ Web Edition
+29
+1466
+OFF
+OFF
+OFF
+OFF
+OFF
+FV_OFF
+VRSM_ON
+VHSM_ON
+RETIME_OFF
+REMAP_OFF
+0
+-- Start Partition --
+|
+ADV_NETLIST_OPT_SYNTH_WYSIWYG_REMAP
+Off
+ADV_NETLIST_OPT_SYNTH_GATE_RETIME
+Off
+STATE_MACHINE_PROCESSING
+Auto
+STRATIXII_OPTIMIZATION_TECHNIQUE
+Balanced
+CYCLONE_OPTIMIZATION_TECHNIQUE
+Balanced
+CYCLONEII_OPTIMIZATION_TECHNIQUE
+Balanced
+STRATIX_OPTIMIZATION_TECHNIQUE
+Balanced
+MAXII_OPTIMIZATION_TECHNIQUE
+Balanced
+----
+-- End Partition --
+# entity
+D8203
+# case_insensitive
+# source_file
+D8203.GDF
+902775716
+5
+# storage
+db|D8203.(0).cnf
+db|D8203.(0).cnf
+# end
+# entity
+lpm_counter
+# case_insensitive
+# source_file
+f:|altera|quartus42sp1|libraries|megafunctions|LPM_COUNTER.tdf
+1106197214
+6
+# storage
+db|D8203.(1).cnf
+db|D8203.(1).cnf
+# user_parameter {
+AUTO_CARRY_CHAINS
+ON
+AUTO_CARRY
+USR
+IGNORE_CARRY_BUFFERS
+OFF
+IGNORE_CARRY
+USR
+AUTO_CASCADE_CHAINS
+ON
+AUTO_CASCADE
+USR
+IGNORE_CASCADE_BUFFERS
+OFF
+IGNORE_CASCADE
+USR
+LPM_WIDTH
+2
+PARAMETER_UNKNOWN
+USR
+LPM_DIRECTION
+UP
+PARAMETER_UNKNOWN
+USR
+LPM_MODULUS
+4
+PARAMETER_UNKNOWN
+USR
+LPM_AVALUE
+UNUSED
+PARAMETER_UNKNOWN
+DEF
+LPM_SVALUE
+UNUSED
+PARAMETER_UNKNOWN
+DEF
+DEVICE_FAMILY
+MAX7000S
+PARAMETER_UNKNOWN
+USR
+CARRY_CHAIN
+MANUAL
+PARAMETER_UNKNOWN
+USR
+CARRY_CHAIN_LENGTH
+48
+CARRY_CHAIN_LENGTH
+USR
+NOT_GATE_PUSH_BACK
+ON
+NOT_GATE_PUSH_BACK
+USR
+CARRY_CNT_EN
+SMART
+PARAMETER_UNKNOWN
+DEF
+LABWIDE_SCLR
+ON
+PARAMETER_UNKNOWN
+DEF
+USE_NEW_VERSION
+TRUE
+PARAMETER_UNKNOWN
+DEF
+CBXI_PARAMETER
+NOTHING
+PARAMETER_UNKNOWN
+DEF
+}
+# used_port {
+clock
+q0
+q1
+sclr
+}
+# include_file {
+f:|altera|quartus42sp1|libraries|megafunctions|lpm_constant.inc
+1094913252
+f:|altera|quartus42sp1|libraries|megafunctions|lpm_decode.inc
+1094913300
+f:|altera|quartus42sp1|libraries|megafunctions|lpm_add_sub.inc
+1094913082
+f:|altera|quartus42sp1|libraries|megafunctions|cmpconst.inc
+1094912652
+f:|altera|quartus42sp1|libraries|megafunctions|lpm_compare.inc
+1094913226
+f:|altera|quartus42sp1|libraries|megafunctions|lpm_counter.inc
+1094913276
+f:|altera|quartus42sp1|libraries|megafunctions|dffeea.inc
+1094912840
+f:|altera|quartus42sp1|libraries|megafunctions|alt_synch_counter.inc
+1094911284
+f:|altera|quartus42sp1|libraries|megafunctions|alt_synch_counter_f.inc
+1094911300
+f:|altera|quartus42sp1|libraries|megafunctions|alt_counter_f10ke.inc
+1094910900
+f:|altera|quartus42sp1|libraries|megafunctions|alt_counter_stratix.inc
+1094910942
+f:|altera|quartus42sp1|libraries|megafunctions|aglobal42.inc
+1106197190
+}
+# end
+# complete
+

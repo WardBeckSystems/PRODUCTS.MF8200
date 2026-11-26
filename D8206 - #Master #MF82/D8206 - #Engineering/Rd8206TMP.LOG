@@ -1,0 +1,888 @@
+#
+# ACCEL to Specctra interface translator v2.1.
+#
+# ACCEL ASCII file C:\products\D82XX\D8206\d8206TMP.pcb 
+# will be translated to SPECCTRA Design File format.
+# The SPECCTRA design file will be named C:\products\D82XX\D8206\d8206TMP.DSN
+#
+# 1941221376 bytes free.
+#
+# Reading input file C:\products\D82XX\D8206\d8206TMP.pcb.
+# Reading asciiHeader section.
+# Reading library section.
+# Reading netlist section.
+# Reading pcbDesign section.
+#
+# Writing design file C:\products\D82XX\D8206\d8206TMP.DSN.
+# Writing parser section.
+# Writing resolution section.
+# Writing structure section.
+# Writing placement section.
+# Writing library section.
+# Writing network section.
+# Writing wiring section.
+#
+# The ACCEL to Specctra translation is complete.
+# The Specctra design file is C:\products\D82XX\D8206\d8206TMP.DSN.
+#
+# 278528 bytes used.
+# 
+# ===============================================================================
+#                     SPECCTRA ShapeBased Automation Software                    
+# Copyright 1990-1998  Cadence Design Systems, Inc.  All Rights Reserved.
+# ===============================================================================
+# 
+# Software licensed for sale by Cadence Design Systems, Inc.
+# Current time = Tue Feb 08 17:16:45 2000
+# 
+# SPECCTRA Version V8.0.6 made 99/05/20 at 16:39:00
+# Running on: doug, OS Version: Windows95 4.10.1998, Architecture: Intel Pentium
+# Orphan shapes will not be removed.
+# Licensing: The program will not obey any unlicensed rules
+# SPECCTRA will quit after -do file is executed!!
+# Design Name .\d8206TMP.DSN
+# Batch File Name: d8206TMP.DO
+# Output Log File Name: C:\CCT_CDS\TOOLS\SPECCTRA\BIN\sp.log
+# SPECCTRA running in Windows 95
+# Did File Name: .\02081716.did
+# Current time = Tue Feb 08 17:16:46 2000
+# PCB .
+# Master Unit set up as: MIL 100
+# PCB Limits xlo=3670.0000 ylo=3895.0000 xhi=15330.0000 yhi=8185.0000
+# Total 4 Images Consolidated.
+# Via 'CCTVIA_(Default)' z=1, 4 xlo=-20.0000 ylo=-20.0000 xhi= 20.0000 yhi= 20.0000
+# Via MOUNT95 z=1, 4 xlo=-100.0000 ylo=-100.0000 xhi=100.0000 yhi=100.0000
+# Via P:EX60Y60D38A z=1, 4 xlo=-30.0000 ylo=-30.0000 xhi= 30.0000 yhi= 30.0000
+# Via V:CX40Y40D24A z=1, 4 xlo=-20.0000 ylo=-20.0000 xhi= 20.0000 yhi= 20.0000
+# Via VIA30X15 z=1, 4 xlo=-15.0000 ylo=-15.0000 xhi= 15.0000 yhi= 15.0000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# Wires Processed 2, Vias Processed 5
+# Layers Processed: Signal Layers 4
+# Components Placed 157, Images Processed 29, Padstacks Processed 20
+# Nets Processed 200, Net Terminals 745
+# PCB Area=28938000.000  EIC=67  Area/EIC=431910.448  SMDs=84
+# Total Pin Count: 939
+# Checked out license feature ViewBase_ALL
+# Unclaimed fixed wiring assigned to Net: Orphan_net
+# Signal Connections Created 285
+# 
+# Design Rules --------------------------------------------
+# Via Grid 0.1000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid 0.1000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid 0.1000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid 0.1000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid 0.1000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Cpu Time = 0:00:00  Elapsed Time = 0:00:00
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 285
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 0, at vias 0 Total Vias 5
+# Percent Connected   47.32
+# Manhattan Length 301740.3200 Horizontal 232911.3100 Vertical 68829.0100
+# Routed Length 5000.0000 Horizontal   0.0000 Vertical 5000.0000
+# Ratio Actual / Manhattan   0.0166
+# Unconnected Length 301740.3200 Horizontal 230985.5400 Vertical 70754.7800
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Cpu Time = 0:00:02  Elapsed Time = 0:00:02
+bestsave on $\best.w
+status_file $\progress.sts
+unit mil
+grid wire 25.000000 
+grid via 25.000000 
+rule pcb (width 10.0)
+bus diagonal
+# Checked out license feature RouteBase_ALL
+# Checked out license feature RouteADV_ALL
+# Diagonal wire corners are preferred.
+# Current time = Tue Feb 08 17:16:50 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 285
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 0, at vias 0 Total Vias 5
+# Percent Connected   47.32
+# Manhattan Length 301740.3200 Horizontal 232911.3100 Vertical 68829.0100
+# Routed Length 5000.0000 Horizontal   0.0000 Vertical 5000.0000
+# Ratio Actual / Manhattan   0.0166
+# Unconnected Length 301740.3200 Horizontal 230985.5400 Vertical 70754.7800
+# Attempts 24 Successes 22 Failures 2 Vias 5
+# 90 degree wire corners are preferred.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Cpu Time = 0:00:02  Elapsed Time = 0:00:02
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 263
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 0, at vias 0 Total Vias 5
+# Percent Connected   51.39
+# Manhattan Length 301740.3200 Horizontal 232911.3100 Vertical 68829.0100
+# Routed Length 7400.0000 Horizontal 2400.0000 Vertical 5000.0000
+# Ratio Actual / Manhattan   0.0245
+# Unconnected Length 299340.3200 Horizontal 228585.5400 Vertical 70754.7800
+route 50
+# Current time = Tue Feb 08 17:16:52 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 263
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 0, at vias 0 Total Vias 5
+# Percent Connected   51.39
+# Manhattan Length 301740.3200 Horizontal 232911.3100 Vertical 68829.0100
+# Routed Length 7400.0000 Horizontal 2400.0000 Vertical 5000.0000
+# Ratio Actual / Manhattan   0.0245
+# Unconnected Length 299340.3200 Horizontal 228585.5400 Vertical 70754.7800
+# Start Route Pass 1 of 50
+# Routing 263 wires.
+# Total Conflicts: 260 (Cross: 208, Clear: 52, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 263 Successes 263 Failures 0 Vias 79
+# Cpu Time = 0:00:08  Elapsed Time = 0:00:08
+# End Pass 1 of 50
+# Wiring Written to File .\best.w
+# Start Route Pass 2 of 50
+# Routing 353 wires.
+# Total Conflicts: 98 (Cross: 86, Clear: 12, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 282 Successes 281 Failures 1 Vias 101
+# Cpu Time = 0:00:12  Elapsed Time = 0:00:12
+# Conflict Reduction  0.6231
+# End Pass 2 of 50
+# Wiring Written to File .\best.w
+# Start Route Pass 3 of 50
+# Routing 377 wires.
+# Total Conflicts: 54 (Cross: 50, Clear: 4, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 286 Successes 286 Failures 0 Vias 107
+# Cpu Time = 0:00:09  Elapsed Time = 0:00:09
+# Conflict Reduction  0.4490
+# End Pass 3 of 50
+# Wiring Written to File .\best.w
+# Start Route Pass 4 of 50
+# Routing 386 wires.
+# Total Conflicts: 16 (Cross: 13, Clear: 3, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 285 Successes 285 Failures 0 Vias 118
+# Cpu Time = 0:00:08  Elapsed Time = 0:00:09
+# Conflict Reduction  0.7037
+# End Pass 4 of 50
+# Wiring Written to File .\best.w
+# Start Route Pass 5 of 50
+# Routing 34 wires.
+# Total Conflicts: 3 (Cross: 0, Clear: 3, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 32 Successes 31 Failures 1 Vias 128
+# Cpu Time = 0:00:05  Elapsed Time = 0:00:05
+# End Pass 5 of 50
+# Wiring Written to File .\best.w
+# Start Route Pass 6 of 50
+# Routing 13 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 13 Successes 13 Failures 0 Vias 128
+# Cpu Time = 0:00:02  Elapsed Time = 0:00:02
+# End Pass 6 of 50
+# Wiring Written to File .\best.w
+# Cpu Time = 0:00:50  Elapsed Time = 0:00:50
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# ROUTING HISTORY ================================================================
+#     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+#   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+#----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+# Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+# Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+# Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+# Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+# Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+# Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+# Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+# Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time: 0:00:46
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 23, at vias 11 Total Vias 128
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230011.9200 Vertical 71728.4000
+# Routed Length 331454.4300 Horizontal 238236.5900 Vertical 93217.8400
+# Ratio Actual / Manhattan   1.0985
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+clean 4
+# Current time = Tue Feb 08 17:17:42 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 23, at vias 11 Total Vias 128
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230011.9200 Vertical 71728.4000
+# Routed Length 331454.4300 Horizontal 238236.5900 Vertical 93217.8400
+# Ratio Actual / Manhattan   1.0985
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+# Start Clean Pass 1 of 4
+# Routing 398 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 285 Successes 280 Failures 5 Vias 110
+# Cpu Time = 0:00:06  Elapsed Time = 0:00:06
+# End Pass 1 of 4
+# Wiring Written to File .\best.w
+# Start Clean Pass 2 of 4
+# Routing 398 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 295 Successes 291 Failures 4 Vias 110
+# Cpu Time = 0:00:05  Elapsed Time = 0:00:05
+# End Pass 2 of 4
+# Wiring Written to File .\best.w
+# Start Clean Pass 3 of 4
+# Routing 401 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 291 Successes 286 Failures 5 Vias 104
+# Cpu Time = 0:00:05  Elapsed Time = 0:00:06
+# End Pass 3 of 4
+# Wiring Written to File .\best.w
+# Start Clean Pass 4 of 4
+# Routing 390 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 294 Successes 290 Failures 4 Vias 104
+# Cpu Time = 0:00:07  Elapsed Time = 0:00:06
+# End Pass 4 of 4
+# Wiring Written to File .\best.w
+# Cpu Time = 0:00:26  Elapsed Time = 0:00:26
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# ROUTING HISTORY ================================================================
+#     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+#   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+#----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+# Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+# Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+# Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+# Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+# Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+# Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+# Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+# Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+# Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+# Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+# Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+# Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time: 0:01:09
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 231013.4900 Vertical 70726.8300
+# Routed Length 329824.9100 Horizontal 237560.3700 Vertical 92264.5400
+# Ratio Actual / Manhattan   1.0931
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+route 50 16
+# Current time = Tue Feb 08 17:18:08 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 231013.4900 Vertical 70726.8300
+# Routed Length 329824.9100 Horizontal 237560.3700 Vertical 92264.5400
+# Ratio Actual / Manhattan   1.0931
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+# Start Route Pass 1 of 50
+# Routing 0 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 0 Successes 0 Failures 0 Vias 104
+# Cpu Time = 0:00:01  Elapsed Time = 0:00:02
+# End Pass 1 of 50
+# Wiring Written to File .\best.w
+# Cpu Time = 0:00:03  Elapsed Time = 0:00:03
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# ROUTING HISTORY ================================================================
+#     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+#   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+#----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+# Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+# Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+# Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+# Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+# Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+# Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+# Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+# Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+# Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+# Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+# Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+# Route    | 11|     0|     0|   0|    0|  104|    0|   0|  0|  0:00:01|  0:01:10|
+# Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time: 0:01:10
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 231013.4900 Vertical 70726.8300
+# Routed Length 329824.9100 Horizontal 237560.3700 Vertical 92264.5400
+# Ratio Actual / Manhattan   1.0931
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+clean 4
+# Current time = Tue Feb 08 17:18:11 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 231013.4900 Vertical 70726.8300
+# Routed Length 329824.9100 Horizontal 237560.3700 Vertical 92264.5400
+# Ratio Actual / Manhattan   1.0931
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+# Start Clean Pass 1 of 4
+# Routing 385 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 293 Successes 288 Failures 5 Vias 106
+# Cpu Time = 0:00:06  Elapsed Time = 0:00:06
+# End Pass 1 of 4
+# Wiring Written to File .\best.w
+# Start Clean Pass 2 of 4
+# Routing 391 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 295 Successes 292 Failures 3 Vias 106
+# Cpu Time = 0:00:07  Elapsed Time = 0:00:07
+# End Pass 2 of 4
+# Wiring Written to File .\best.w
+# Start Clean Pass 3 of 4
+# Routing 398 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 290 Successes 285 Failures 5 Vias 106
+# Cpu Time = 0:00:06  Elapsed Time = 0:00:06
+# End Pass 3 of 4
+# Wiring Written to File .\best.w
+# Start Clean Pass 4 of 4
+# Routing 397 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 297 Successes 294 Failures 3 Vias 106
+# Cpu Time = 0:00:07  Elapsed Time = 0:00:07
+# End Pass 4 of 4
+# Wiring Written to File .\best.w
+# Cpu Time = 0:00:28  Elapsed Time = 0:00:28
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# ROUTING HISTORY ================================================================
+#     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+#   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+#----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+# Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+# Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+# Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+# Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+# Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+# Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+# Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+# Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+# Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+# Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+# Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+# Route    | 11|     0|     0|   0|    0|  104|    0|   0|  0|  0:00:01|  0:01:10|
+# Clean    | 12|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:16|
+# Clean    | 13|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:23|
+# Clean    | 14|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:29|
+# Clean    | 15|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:36|
+# Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time: 0:01:36
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 29, at vias 8 Total Vias 106
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230879.7100 Vertical 70860.6100
+# Routed Length 329860.9100 Horizontal 237306.3700 Vertical 92554.5400
+# Ratio Actual / Manhattan   1.0932
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+filter 5
+# Current time = Tue Feb 08 17:18:39 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 29, at vias 8 Total Vias 106
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230879.7100 Vertical 70860.6100
+# Routed Length 329860.9100 Horizontal 237306.3700 Vertical 92554.5400
+# Ratio Actual / Manhattan   1.0932
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+# Start Filter Pass 1 of 5
+# Routing 0 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 0 Successes 0 Failures 0 Vias 106
+# Cpu Time = 0:00:02  Elapsed Time = 0:00:02
+# End Pass 1 of 5
+# Wiring Written to File .\best.w
+# Cpu Time = 0:00:03  Elapsed Time = 0:00:02
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# ROUTING HISTORY ================================================================
+#     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+#   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+#----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+# Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+# Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+# Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+# Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+# Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+# Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+# Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+# Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+# Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+# Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+# Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+# Route    | 11|     0|     0|   0|    0|  104|    0|   0|  0|  0:00:01|  0:01:10|
+# Clean    | 12|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:16|
+# Clean    | 13|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:23|
+# Clean    | 14|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:29|
+# Clean    | 15|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:36|
+# Filter   | 16|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:38|
+# Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time: 0:01:38
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 29, at vias 8 Total Vias 106
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230879.7100 Vertical 70860.6100
+# Routed Length 329860.9100 Horizontal 237306.3700 Vertical 92554.5400
+# Ratio Actual / Manhattan   1.0932
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+route 100 16
+# Current time = Tue Feb 08 17:18:42 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 29, at vias 8 Total Vias 106
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230879.7100 Vertical 70860.6100
+# Routed Length 329860.9100 Horizontal 237306.3700 Vertical 92554.5400
+# Ratio Actual / Manhattan   1.0932
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+# Start Route Pass 1 of 100
+# Routing 0 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 0 Successes 0 Failures 0 Vias 106
+# Cpu Time = 0:00:02  Elapsed Time = 0:00:02
+# End Pass 1 of 100
+# Wiring Written to File .\best.w
+# Cpu Time = 0:00:03  Elapsed Time = 0:00:03
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# ROUTING HISTORY ================================================================
+#     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+#   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+#----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+# Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+# Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+# Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+# Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+# Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+# Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+# Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+# Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+# Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+# Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+# Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+# Route    | 11|     0|     0|   0|    0|  104|    0|   0|  0|  0:00:01|  0:01:10|
+# Clean    | 12|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:16|
+# Clean    | 13|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:23|
+# Clean    | 14|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:29|
+# Clean    | 15|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:36|
+# Filter   | 16|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:38|
+# Route    | 17|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:40|
+# Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time: 0:01:40
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 29, at vias 8 Total Vias 106
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230879.7100 Vertical 70860.6100
+# Routed Length 329860.9100 Horizontal 237306.3700 Vertical 92554.5400
+# Ratio Actual / Manhattan   1.0932
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+clean 2
+# Current time = Tue Feb 08 17:18:45 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 29, at vias 8 Total Vias 106
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230879.7100 Vertical 70860.6100
+# Routed Length 329860.9100 Horizontal 237306.3700 Vertical 92554.5400
+# Ratio Actual / Manhattan   1.0932
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+# Start Clean Pass 1 of 2
+# Routing 385 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 290 Successes 285 Failures 5 Vias 108
+# Cpu Time = 0:00:06  Elapsed Time = 0:00:06
+# End Pass 1 of 2
+# Wiring Written to File .\best.w
+# Start Clean Pass 2 of 2
+# Routing 393 wires.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Attempts 296 Successes 293 Failures 3 Vias 104
+# Cpu Time = 0:00:05  Elapsed Time = 0:00:05
+# End Pass 2 of 2
+# Wiring Written to File .\best.w
+# Cpu Time = 0:00:13  Elapsed Time = 0:00:13
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# ROUTING HISTORY ================================================================
+#     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+#   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+#----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+# Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+# Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+# Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+# Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+# Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+# Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+# Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+# Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+# Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+# Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+# Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+# Route    | 11|     0|     0|   0|    0|  104|    0|   0|  0|  0:00:01|  0:01:10|
+# Clean    | 12|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:16|
+# Clean    | 13|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:23|
+# Clean    | 14|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:29|
+# Clean    | 15|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:36|
+# Filter   | 16|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:38|
+# Route    | 17|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:40|
+# Clean    | 18|     0|     0|   5|    0|  108|    0|   0|   |  0:00:06|  0:01:46|
+# Clean    | 19|     0|     0|   3|    0|  104|    0|   0|   |  0:00:05|  0:01:51|
+# Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time: 0:01:51
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230890.4400 Vertical 70849.8800
+# Routed Length 329319.1500 Horizontal 237058.3300 Vertical 92260.8200
+# Ratio Actual / Manhattan   1.0914
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+delete conflicts
+# Current time = Tue Feb 08 17:18:58 2000
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Cpu Time = 0:00:01  Elapsed Time = 0:00:01
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230890.4400 Vertical 70849.8800
+# Routed Length 329319.1500 Horizontal 237058.3300 Vertical 92260.8200
+# Ratio Actual / Manhattan   1.0914
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+write wire $\d8206TMP.w
+# Wiring Written to File .\d8206TMP.w
+spread 
+# Checked out license feature RouteDFM_ALL
+# Current time = Tue Feb 08 17:18:59 2000
+# 
+#    VIA      Top    GROUND     POWER    Bottom 
+# 
+#    Top  --------  VIA30X15  VIA30X15  VIA30X15
+# GROUND  VIA30X15  --------  VIA30X15  VIA30X15
+#  POWER  VIA30X15  VIA30X15  --------  VIA30X15
+# Bottom  VIA30X15  VIA30X15  VIA30X15  --------
+# 
+# 
+# Design Rules --------------------------------------------
+# Via Grid25.0000 with offset 0.0000
+# Layer Top Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer GROUND Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer POWER Horz Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# Layer Bottom Vert Signal Wire Grid25.0000 with offset 0.0000, Width=10.0000, Clearance=12.0000
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230890.4400 Vertical 70849.8800
+# Routed Length 329319.1500 Horizontal 237058.3300 Vertical 92260.8200
+# Ratio Actual / Manhattan   1.0914
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Cpu Time = 0:00:03  Elapsed Time = 0:00:03
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 31, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230890.4400 Vertical 70849.8800
+# Routed Length 329319.1500 Horizontal 237058.3300 Vertical 92260.8200
+# Ratio Actual / Manhattan   1.0914
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+miter
+# Diagonal wire corners are preferred.
+# Current time = Tue Feb 08 17:19:02 2000
+# Convert orthogonal pin exit to diagonal...
+# Convert wire segment to diagonal...
+# Convert orthogonal corner to diagonal...
+# Corners changed 472
+# 90 degree wire corners are preferred.
+# Total Conflicts: 0 (Cross: 0, Clear: 0, Xtalk: 0, Length: 0, Polygon Clear: 0 )
+# Cpu Time = 0:00:04  Elapsed Time = 0:00:04
+# 
+# Wiring Statistics ----------------- .\d8206TMP.DSN
+# Nets 201 Connections 541 Unroutes 0
+# Signal Layers 4 Power Layers 0
+# Wire Junctions 20, at vias 8 Total Vias 104
+# Percent Connected  100.00
+# Manhattan Length 301740.3200 Horizontal 230915.2900 Vertical 70825.0300
+# Routed Length 307480.3555 Horizontal 237499.3300 Vertical 92567.8200
+# Ratio Actual / Manhattan   1.0190
+# Unconnected Length   0.0000 Horizontal   0.0000 Vertical   0.0000
+write wire $\d8206TMP.m
+# Wiring Written to File .\d8206TMP.m
+write session $\d8206TMP.ses
+# Session Files Saved as .\d8206TMP.ses
+report status $\d8206TMP.sts
+# Report Written to File .\d8206TMP.sts
+#SPECCTRA Version V8.0.6 made 99/05/20 at 16:39:00
+#Host 
+#ROUTING STATUS <<< .\d8206TMP.DSN >>>
+Start  Time: Tue Feb 08 17:16:46 2000
+Report Time: Tue Feb 08 17:19:06 2000
+
+Nets         =      201   Connections         =      541
+Current Wire =        0   Reroute wires       =      296
+Completion   =  100.00%   Unconnections       =        0
+| ROUTING HISTORY ================================================================
+|     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+|   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+|----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+| Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+| Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+| Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+| Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+| Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+| Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+| Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+| Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+| Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+| Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+| Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+| Route    | 11|     0|     0|   0|    0|  104|    0|   0|  0|  0:00:01|  0:01:10|
+| Clean    | 12|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:16|
+| Clean    | 13|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:23|
+| Clean    | 14|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:29|
+| Clean    | 15|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:36|
+| Filter   | 16|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:38|
+| Route    | 17|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:40|
+| Clean    | 18|     0|     0|   5|    0|  108|    0|   0|   |  0:00:06|  0:01:46|
+| Clean    | 19|     0|     0|   3|    0|  104|    0|   0|   |  0:00:05|  0:01:51|
+| Delete   | 19|     0|     0|   0|    0|  104|    0|   0|   |  0:00:01|  0:01:52|
+| Spread   | 19|     0|     0|   0|    0|  104|    0|   0|   |  0:00:03|  0:01:55|
+| Miter    | 19|     0|     0|   0|    0|  104|    0|   0|   |  0:00:04|  0:01:59|
+| Conflicts between polygon wires and fixed objects:   0
+#
+# Specctra to ACCEL interface translator v2.1.
+#
+# Specctra session file C:\products\D82XX\D8206\d8206TMP.ses 
+# will be merged with ACCEL ASCII file C:\products\D82XX\D8206\d8206TMP.pcb.
+# The routed ACCEL ASCII file will be named C:\products\D82XX\D8206\Rd8206TMP.pcb
+#
+# 1958109184 bytes free.
+#
+# Reading Specctra session file C:\products\D82XX\D8206\d8206TMP.ses.
+#
+# Skipping base_design section.
+# Skipping history section.
+# Reading routes section.
+# Reading resolution section.
+# Reading parser section.
+# Reading structure section.
+# Reading library section.
+# Reading network section.
+#
+# Merging Specctra session file with ACCEL ASCII file.
+#
+# Copying asciiHeader section.
+# Copying library section.
+# Copying netlist section.
+# Merging pcbDesign section.
+#
+# The Specctra to ACCEL translation is complete.
+# The routed ACCEL ASCII file is C:\products\D82XX\D8206\Rd8206TMP.pcb
+#
+# 81920 bytes used.

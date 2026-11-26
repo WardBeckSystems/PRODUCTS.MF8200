@@ -1,0 +1,280 @@
+Analog Devices ADSP-210x0 Linker             8205core.map             Page 1
+Release 3.3, Version 2.21                    Mon Nov 15 16:23:23 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+Architecture Description: SHARC_EZKIT_Lite
+ 
+Segment     Start     End       Length      Memory Type          Attribute    Width
+ 
+seg_rth     020000    020084    133         Program Memory       RAM
+seg_pmco    020085    020fff    3963        Program Memory       RAM
+seg_pmdf    021000    021fff    4096        Program Memory       RAM
+seg_pmda    023000    023fff    4096        Program Memory       RAM
+seg_dmdf    00024000  00025fff  8192        Data Memory          RAM
+seg_dmda    00027000  00027fff  4096        Data Memory          RAM
+ 
+ 
+Memory Usage (Actual):
+ 
+Segment     Start     End       Length      Memory Type          Attribute
+ 
+seg_rth     020000    02007f    128         Program Memory       RAM
+seg_pmco    020085    0203c6    834         Program Memory       RAM
+seg_pmdf    021000    02121a    539         Program Memory       RAM
+seg_pmda    ******    ******    0           Program Memory       RAM
+seg_dmdf    ********  ********  0           Data Memory          RAM
+seg_dmda    00027000  00027075  118         Data Memory          RAM
+ 
+ 
+Memory Usage Summaries:
+ 
+Memory Type     Attribute  Total
+ 
+Program Memory  ROM        0
+Program Memory  RAM        1501
+Program Memory  PORT       0
+Data Memory     ROM        0
+Data Memory     RAM        118
+Data Memory     PORT       0
+ 
+ 
+Cross Reference for file -> 8205tstn.obj:
+ 
+Symbol                             Type  Address   Class
+ 
+___sin_path                        PM      0200bc  static
+_cosf                              PM      0200ae  static
+_float_divide                      PM      0200a4  global
+_sinf                              PM      0200b1  static
+compute_R                          PM      0200cc  static
+compute_f                          PM      0200c6  static
+compute_modulo                     PM      0200c0  static
+compute_poly                       PM      0200cf  static
+compute_sign                       PM      0200d3  static
+form_testtone_sampl                PM      020085  global
+formed_tone_sampl                  PM      021003  global
+ftt_1                              PM      020098  static
+pi                                 PM      021004  static
+reg_save                           PM      0200b3  static
+restore_state                      PM      0200d4  static
+sine_data                          PM      021008  static
+sine_in                            PM      021006  static
+sine_out                           PM      021007  static
+tt_att                             PM      021002  global
+tt_cnt                             PM      021005  static
+tt_freq                            PM      021001  static
+Analog Devices ADSP-210x0 Linker             8205core.map             Page 2
+Release 3.3, Version 2.21                    Mon Nov 15 16:23:23 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+tt_max_freq                        PM      021000  static
+ 
+ 
+Cross Reference for file -> 8205init.obj:
+ 
+Symbol                             Type  Address   Class
+ 
+___lib_CB15I                       PM      020058  static
+___lib_CB7I                        PM      020054  static
+___lib_EP0I                        PM      020040  static
+___lib_EP1I                        PM      020044  static
+___lib_EP2I                        PM      020048  static
+___lib_EP3I                        PM      02004c  static
+___lib_FPINV                       PM      02006c  static
+___lib_FPOVF                       PM      020064  static
+___lib_FPUNF                       PM      020068  static
+___lib_FXOVF                       PM      020060  static
+___lib_IRQ0I                       PM      020020  static
+___lib_IRQ1I                       PM      02001c  global
+___lib_IRQ2I                       PM      020018  global
+___lib_LP2I                        PM      020038  static
+___lib_LP3I                        PM      02003c  static
+___lib_LSRQ                        PM      020050  static
+___lib_RSRV0                       PM      020000  global
+___lib_RSRV1                       PM      020008  static
+___lib_RSRV2                       PM      020024  static
+___lib_RSTI                        PM      020004  global
+___lib_SOVFI                       PM      02000c  global
+___lib_SPR0I                       PM      020028  global
+___lib_SPR1I                       PM      02002c  static
+___lib_SPT0I                       PM      020030  global
+___lib_SPT1I                       PM      020034  static
+___lib_TMZHI                       PM      020010  global
+___lib_TMZLI                       PM      02005c  global
+___lib_USW0                        PM      020070  static
+___lib_USW1                        PM      020074  static
+___lib_USW2                        PM      020078  static
+___lib_USW3                        PM      02007c  static
+___lib_VIRPTI                      PM      020014  static
+aud_r_asserted                     PM      020155  external (8205core.obj:seg_pmco)
+aud_t_asserted                     PM      020169  external (8205core.obj:seg_pmco)
+ctrl_r_asserted                    PM      020179  external (8205core.obj:seg_pmco)
+ctrl_t_asserted                    PM      02019d  external (8205core.obj:seg_pmco)
+end_setup                          PM      0200ee  static
+init_proc_registers                PM      0200d7  global
+start                              PM      0200f2  external (8205core.obj:seg_pmco)
+ 
+ 
+Cross Reference for file -> 8205core.obj:
+ 
+Symbol                             Type  Address   Class
+ 
+ASTAT_AR_save                      DM    0002705b  static
+ASTAT_AT_save                      DM    00027054  static
+ASTAT_CR_save                      DM    00027063  static
+ASTAT_CT_save                      DM    0002705f  static
+AUD_DMA_rx_buf                     DM    00027002  global
+AUD_DMA_tx_buf                     DM    00027000  global
+AUD_fx_buf                         PM      021013  global
+AUD_rx_buf                         DM    00027006  global
+AUD_rx_tcb                         DM    00027008  static
+Analog Devices ADSP-210x0 Linker             8205core.map             Page 3
+Release 3.3, Version 2.21                    Mon Nov 15 16:23:23 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+AUD_tx_buf                         DM    00027004  global
+AUD_tx_tcb                         DM    00027011  static
+CTRL_rx_buf                        DM    0002702e  static
+CTRL_rx_tcb                        DM    00027030  static
+CTRL_tx_buf                        DM    0002702c  static
+CTRL_tx_tcb                        DM    00027039  static
+MODE1_AR_save                      DM    0002705c  static
+MODE1_AT_save                      DM    00027055  static
+MODE1_CR_save                      DM    00027064  static
+MODE1_CT_save                      DM    00027060  static
+R0_AR_save                         DM    00027056  static
+R0_AT_save                         DM    00027052  static
+R0_CR_save                         DM    00027061  static
+R0_CT_save                         DM    0002705d  static
+R1_AR_save                         DM    00027057  static
+R1_AT_save                         DM    00027053  static
+R1_CR_save                         DM    00027062  static
+R1_CT_save                         DM    0002705e  static
+R2_AR_save                         DM    00027058  static
+R3_AR_save                         DM    00027059  static
+R4_AR_save                         DM    0002705a  static
+TST_rx_tcb                         DM    0002701a  static
+TST_tx_tcb                         DM    00027023  static
+_set_AUD_TESTTONE_OFF              PM      020219  static
+_set_AUD_TESTTONE_ON               PM      0201f7  static
+_set_CTRL_sport                    PM      020221  static
+_synhron_sport                     PM      02019e  static
+ap_fix                             PM      020305  static
+ap_mono                            PM      0202fd  static
+ara_end                            PM      020165  static
+asrf                               PM      0202df  static
+ata_end                            PM      020175  static
+aud_proc                           PM      0202ed  static
+aud_r_asserted                     PM      020155  global
+aud_sampl_receive_and_float        PM      0202be  static
+aud_t_asserted                     PM      020169  global
+aud_testtone_flag                  DM    0002704b  global
+beg_synhron                        PM      02011b  static
+bs_lp                              PM      02012a  static
+code1                              DM    00027044  static
+code2                              DM    00027045  static
+cra_end                            PM      020198  static
+ctrl_r_asserted                    PM      020179  global
+ctrl_t_asserted                    PM      02019d  global
+delay                              PM      02014b  static
+delay_cnt                          DM    00027043  static
+dl                                 PM      02014c  static
+err_LED_on                         DM    00027051  global
+form_testtone_sampl                PM      020085  external (8205tstn.obj:seg_pmco)
+formed_tone_sampl                  PM      021003  external (8205tstn.obj:seg_pmdf)
+frameword                          DM    00027048  static
+gen_test_tone                      PM      02031e  static
+init_detectors                     PM      020337  external (8205indc.obj:seg_pmco)
+init_jumpers                       PM      02023e  static
+ja_lt_next                         PM      02028c  static
+ja_lt_vol                          PM      02028a  static
+ja_stp19                           PM      020292  static
+ja_stp20                           PM      020298  static
+ja_stp21_22                        PM      02029f  static
+ja_stp4                            PM      020281  static
+ja_stp7                            PM      02028c  static
+Analog Devices ADSP-210x0 Linker             8205core.map             Page 4
+Release 3.3, Version 2.21                    Mon Nov 15 16:23:23 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+ja_stp_end                         PM      0202b9  static
+ja_tt_on                           PM      02027e  static
+ji_PIC_reg                         DM    00027065  static
+ji_XOR_input                       DM    0002706b  static
+ji_bcount                          DM    00027068  static
+ji_bounce_reg                      DM    0002706a  static
+ji_debounce_gn                     DM    00027069  static
+ji_input                           DM    00027067  static
+ji_outside                         PM      02026e  static
+ji_proc                            PM      02025e  static
+ji_raw_input                       DM    00027066  static
+jmp_init_flag                      DM    0002706d  static
+jmp_state_changed_flag             DM    0002706c  static
+jumpers_analize                    PM      020271  static
+jumpers_debounce                   PM      020251  static
+jumpers_input                      PM      020247  static
+lookup_tbl                         DM    00027042  global
+main                               PM      020139  static
+mn1                                PM      020144  static
+peak_detector                      PM      0203b1  external (8205indc.obj:seg_pmco)
+peak_ovfl                          DM    00027075  external (8205indc.obj:seg_dmda)
+proc_LED_on                        DM    00027050  global
+sampl_gn                           DM    00027049  global
+start                              PM      0200f2  global
+stereo_mono_flag                   DM    0002704c  global
+stop_transm_flag                   DM    0002704d  global
+synh_atmpt                         DM    00027046  static
+synh_end                           PM      0201f0  static
+synhron_error_flag                 DM    0002704e  global
+the20bit_flag                      DM    0002704f  global
+timeout                            DM    00027047  static
+trim_lookup_tbl                    PM      021015  static
+tt_att                             PM      021002  external (8205tstn.obj:seg_pmdf)
+vol_detector                       PM      02034c  external (8205indc.obj:seg_pmco)
+vol_lookup_tbl                     PM      021115  static
+vol_peak_flag                      DM    0002704a  global
+w_beg                              PM      0201a0  static
+w_r_end                            PM      0201ad  static
+w_t                                PM      0201b8  static
+w_t_end                            PM      0201c0  static
+ 
+ 
+Cross Reference for file -> 8205indc.obj:
+ 
+Symbol                             Type  Address   Class
+ 
+AUD_fx_buf                         PM      021013  external (8205core.obj:seg_pmdf)
+_float_divide                      PM      0200a4  external (8205tstn.obj:seg_pmco)
+init_detectors                     PM      020337  global
+peak_cnt                           DM    00027074  static
+peak_detector                      PM      0203b1  global
+peak_ovfl                          DM    00027075  global
+phase_detector                     PM      020374  static
+phs_cnt1                           DM    00027071  static
+phs_cnt2                           DM    00027072  static
+phs_cor                            DM    00027070  static
+phs_led_on                         PM      0203ae  static
+phs_sum                            PM      021219  static
+phs_test_tooth                     DM    00027073  static
+proc_LED_on                        DM    00027050  external (8205core.obj:seg_dmda)
+vd_cnt                             DM    0002706e  static
+Analog Devices ADSP-210x0 Linker             8205core.map             Page 5
+Release 3.3, Version 2.21                    Mon Nov 15 16:23:23 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+vd_led_on                          PM      020371  static
+vd_normlz                          PM      021216  static
+vd_sum                             PM      021217  static
+vd_test_tooth                      DM    0002706f  static
+vd_thrsh                           PM      021215  static
+vol_detector                       PM      02034c  global
+vol_peak_flag                      DM    0002704a  external (8205core.obj:seg_dmda)
+vpd_gn                             PM      0203bf  static
+vpd_strt                           PM      0203ba  static
+ 
+ 

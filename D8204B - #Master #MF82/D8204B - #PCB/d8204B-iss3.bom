@@ -1,0 +1,51 @@
+P-CAD Bill of Materials                                d8204B-iss3.pcb
+
+                             D8204B-iss3
+
+======================================================================
+
+Count  Value           PatternName    
+------ --------------- ---------------
+
+     1 .068            1206           
+    16 0.1             1206           
+     8 1.0u            1206           
+     1 2N4401/SM       SOT-23         
+     1 3K              1206           
+     3 4K7             1206           
+     1 4.9152          XTAL1          
+     3 10/10           KEMETACASE     
+     1 10R             1206           
+     1 10R,1/2W        R400           
+     2 27p             1206           
+     7 68/10           DCASE          
+     9 75R             1206           
+     5 110R            1206           
+     1 220p            1206           
+     2 220\35          C150R          
+     1 221R            1206           
+     4 330R            1206           
+     1 665R            1206           
+    12 750R            1206           
+     1 1000p           1206           
+     3 4148            SOT-23         
+     1 6800p           1206           
+     1 AL05-1.0-K      R400           
+     1 CS8427          S028           
+     1 D8205PCB        EDAC30\156     
+     2 DNI             1206           
+     3 EL5263IS        SO8            
+     1 GREEN           LED1206        
+     2 H1X3            H1X3           
+     1 H2X3            H2X3           
+     1 LM337D          REG3           
+     1 LM2596          TO263S         
+     1 PE-53823        LP-37          
+     1 PE-65612        AESPULSE       
+     1 PHA-2UEE        SW1            
+     1 PIC16F874       QFP44          
+     1 RED             LED1206        
+     2 RXE-050/SM      RXE050SMT      
+     1 SK33            SK33           
+     1 YELLOW          LED1206        
+     2                 FIDUCIAL-PNL-RE

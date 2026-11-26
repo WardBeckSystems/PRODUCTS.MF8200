@@ -1,0 +1,22 @@
+Warning[215] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 20 : Processor superceded by command line.  Verify processor symbol.
+Message[301] C:\PROGRA~1\MPLAB\P16C73A.INC 37 : MESSAGE: (Processor-header file mismatch.  Verify selected processor.)
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 135 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 136 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 138 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 140 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 142 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1097 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1101 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1119 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1135 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1147 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1153 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1166 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1180 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1181 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1187 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1191 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1206 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1207 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1216 : Register in operand not in bank 0.  Ensure that bank bits are correct.
+Message[302] J:\D82XX\D8207\PRG_V101\D8207_V1.ASM 1218 : Register in operand not in bank 0.  Ensure that bank bits are correct.

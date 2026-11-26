@@ -1,0 +1,39 @@
+ACCEL Board Statistics                                       D8205.pcb
+
+======================================================================
+
+Primitives Count
+
+
+Components: 102                 Pads:     659
+Vias:       12                  Nets:     121
+
+Board Dimensions
+------------------------------------------------------------------------
+Board Layer: 10610.0mil x 3368.6mil
+
+All Layers:  13585.0mil x 9372.0mil
+
+Line Widths Used
+------------------------------------------------------------------------
+12.0mil     80.0mil     100.0mil    50.0mil     20.0mil     14.0mil     24.0mil     8.0mil      10.0mil     
+
+Layer Types Used
+------------------------------------------------------------------------
+Signal:     4
+Nonsignal:  10
+Plane:      0
+
+Hole Diameters and Quantities
+------------------------------------------------------------------------
+Diameter      Plated        Quantity:
+
+130.0mil      Plated        1
+40.0mil       Plated        8
+24.0mil       Plated        12
+0.0mil        Nonplated     342
+110.0mil      Plated        2
+65.0mil       Plated        5
+124.0mil      Plated        4
+30.0mil       Plated        42
+38.0mil       Plated        255

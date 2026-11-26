@@ -1,0 +1,177 @@
+-- MAX+plus II Compiler Fit File      
+-- Version 9.21 2/10/99               
+-- Compiled: 05/17/1999 12:31:52      
+
+-- Copyright (C) 1988-1999 Altera Corporation
+-- Any megafunction design, and related net list (encrypted or decrypted),
+-- support information, device programming or simulation file, and any other
+-- associated documentation or information provided by Altera or a partner
+-- under Altera's Megafunction Partnership Program may be used only to
+-- program PLD devices (but not masked PLD devices) from Altera.  Any other
+-- use of such megafunction design, net list, support information, device
+-- programming or simulation file, or any other related documentation or
+-- information is prohibited for any other purpose, including, but not
+-- limited to modification, reverse engineering, de-compiling, or use with
+-- any other silicon devices, unless such use is explicitly licensed under
+-- a separate agreement with Altera or a megafunction partner.  Title to
+-- the intellectual property, including patents, copyrights, trademarks,
+-- trade secrets, or maskworks, embodied in any such megafunction design,
+-- net list, support information, device programming or simulation file, or
+-- any other related documentation or information provided by Altera or a
+-- megafunction partner, remains with Altera, the megafunction partner, or
+-- their respective licensors.  No other licenses, including any licenses
+-- needed under any third party's intellectual property, are provided herein.
+
+CHIP "d8206"
+BEGIN
+
+    DEVICE = "EPM7128STC100-10";
+
+    "AESREF"                       : INPUT_PIN  = 98     ; -- LC8
+    "BCYCLE"                       : INPUT_PIN  = 8      ; -- LC25
+    "DATA0"                        : INPUT_PIN  = 9      ; -- LC24
+    "DATA1"                        : INPUT_PIN  = 10     ; -- LC22
+    "DATA2"                        : INPUT_PIN  = 13     ; -- LC19
+    "DATA3"                        : INPUT_PIN  = 94     ; -- LC13
+    "DATA4"                        : INPUT_PIN  = 97     ; -- LC9
+    "DATA5"                        : INPUT_PIN  = 92     ; -- LC16
+    "DATA6"                        : INPUT_PIN  = 93     ; -- LC14
+    "DATA7"                        : INPUT_PIN  = 96     ; -- LC11
+    "FREQA"                        : INPUT_PIN  = 99     ; -- LC6
+    "FREQB"                        : INPUT_PIN  = 100    ; -- LC5
+    "REF0"                         : INPUT_PIN  = 1      ; -- LC3
+    "REF1"                         : INPUT_PIN  = 2      ; -- LC1
+    "VCOIN"                        : INPUT_PIN  = 87     ;
+    "24M576"                       : INPUT_PIN  = 90     ;
+    "PLL6"                         : OUTPUT_PIN = 40     ; -- LC65
+    "SA0"                          : OUTPUT_PIN = 81     ; -- LC123
+    "SA1"                          : OUTPUT_PIN = 80     ; -- LC121
+    "SA2"                          : OUTPUT_PIN = 79     ; -- LC120
+    "SA3"                          : OUTPUT_PIN = 78     ; -- LC118
+    "SA4"                          : OUTPUT_PIN = 77     ; -- LC117
+    "SA5"                          : OUTPUT_PIN = 76     ; -- LC115
+    "SA6"                          : OUTPUT_PIN = 75     ; -- LC113
+    "sb0"                          : OUTPUT_PIN = 53     ; -- LC83
+    "sb1"                          : OUTPUT_PIN = 54     ; -- LC85
+    "sclk"                         : OUTPUT_PIN = 57     ; -- LC89
+    "sdata"                        : OUTPUT_PIN = 56     ; -- LC88
+    "WCLK1"                        : OUTPUT_PIN = 55     ; -- LC86
+    "WCLK2"                        : OUTPUT_PIN = 52     ; -- LC81
+    "|d8206-1:1|:56"               : LOCATION   = LC108  ;
+    "|d8206-2:2|LPM_COUNTER:3|dffs0" : LOCATION   = LC105  ; -- PIN 69
+    "|d8206-2:2|LPM_COUNTER:3|dffs1" : LOCATION   = LC87   ;
+    "|d8206-2:2|LPM_COUNTER:3|dffs2" : LOCATION   = LC93   ; -- PIN 60
+    "|d8206-2:2|LPM_COUNTER:3|dffs3" : LOCATION   = LC92   ;
+    "|d8206-2:2|LPM_SHIFTREG:111|dffs0" : LOCATION   = LC91   ; -- PIN 58
+    "|d8206-2:2|LPM_SHIFTREG:111|dffs1" : LOCATION   = LC84   ;
+    "|d8206-2:2|LPM_SHIFTREG:111|dffs2" : LOCATION   = LC82   ;
+    "|d8206-2:2|LPM_SHIFTREG:111|dffs3" : LOCATION   = LC96   ; -- PIN 62
+    "|d8206-2:2|LPM_SHIFTREG:111|dffs4" : LOCATION   = LC95   ;
+    "|d8206-2:2|LPM_SHIFTREG:111|dffs5" : LOCATION   = LC94   ; -- PIN 61
+    "|d8206-2:2|LPM_SHIFTREG:111|dffs6" : LOCATION   = LC90   ;
+    "|d8206-3:3|LPM_COUNTER:80|dffs0" : LOCATION   = LC98   ;
+    "|d8206-3:3|LPM_COUNTER:80|dffs1" : LOCATION   = LC107  ; -- PIN 70
+    "|d8206-3:3|LPM_COUNTER:80|dffs2" : LOCATION   = LC125  ; -- PIN 83
+    "|d8206-3:3|LPM_COUNTER:80|dffs3" : LOCATION   = LC114  ;
+    "|d8206-3:3|LPM_COUNTER:80|dffs4" : LOCATION   = LC116  ;
+    "|d8206-3:3|LPM_COUNTER:80|dffs5" : LOCATION   = LC122  ;
+    "|d8206-3:3|LPM_COUNTER:80|dffs6" : LOCATION   = LC127  ;
+    "|d8206-3:3|LPM_COUNTER:80|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node3" : LOCATION   = LC124  ;
+    "|d8206-3:3|LPM_COUNTER:80|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node4" : LOCATION   = LC128  ; -- PIN 85
+    "|d8206-3:3|LPM_COUNTER:80|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node5" : LOCATION   = LC119  ;
+    "|d8206-3:3|LPM_COUNTER:80|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node6" : LOCATION   = LC126  ; -- PIN 84
+    "|d8206-3:3|LPM_COUNTER:122|dffs0" : LOCATION   = LC101  ; -- PIN 65
+    "|d8206-3:3|LPM_COUNTER:122|dffs1" : LOCATION   = LC100  ;
+    "|d8206-3:3|LPM_COUNTER:122|dffs2" : LOCATION   = LC99   ; -- PIN 64
+    "|d8206-3:3|LPM_COUNTER:122|dffs3" : LOCATION   = LC102  ; -- PIN 67
+    "|d8206-3:3|LPM_COUNTER:122|dffs4" : LOCATION   = LC109  ; -- PIN 71
+    "|d8206-3:3|LPM_COUNTER:122|dffs5" : LOCATION   = LC111  ;
+    "|d8206-3:3|LPM_COUNTER:122|dffs6" : LOCATION   = LC97   ; -- PIN 63
+    "|d8206-3:3|LPM_COUNTER:122|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node3" : LOCATION   = LC112  ; -- PIN 73
+    "|d8206-3:3|LPM_COUNTER:122|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node4" : LOCATION   = LC103  ;
+    "|d8206-3:3|LPM_COUNTER:122|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node5" : LOCATION   = LC106  ;
+    "|d8206-3:3|LPM_COUNTER:122|lpm_add_sub:add_sub|addcore:adder|addcore:adder0|result_node6" : LOCATION   = LC110  ; -- PIN 72
+    "|LPM_COUNTER:48|dffs0"        : LOCATION   = LC104  ; -- PIN 68
+    "|LPM_COUNTER:48|dffs1"        : LOCATION   = LC73   ; -- PIN 46
+    "|LPM_COUNTER:48|dffs2"        : LOCATION   = LC72   ; -- PIN 45
+    "|LPM_COUNTER:48|dffs3"        : LOCATION   = LC68   ;
+    "|LPM_COUNTER:48|dffs4"        : LOCATION   = LC71   ;
+    "|LPM_COUNTER:48|dffs5"        : LOCATION   = LC67   ; -- PIN 41
+    ":10"                          : LOCATION   = LC70   ; -- PIN 44
+
+END;
+
+INTERNAL_INFO "d8206"
+BEGIN
+	DEVICE = EPM7128STC100-10;
+	LC65    : LORAX = "G98R0";
+	LC121   : LORAX = "G142R0";
+	LC123   : LORAX = "G144R0";
+	LC117   : LORAX = "G110R0";
+	LC120   : LORAX = "G113R0";
+	LC118   : LORAX = "G111R0";
+	LC113   : LORAX = "G53R0";
+	LC115   : LORAX = "G55R0";
+	LC89    : LORAX = "G134R0";
+	LC81    : LORAX = "G45R0,PA7R0C7,PA4R0C5,PA4R0C6";
+	LC88    : LORAX = "G105R0";
+	LC86    : LORAX = "G103R0";
+	LC85    : LORAX = "G102R0,PA13R0C5";
+	LC83    : LORAX = "G47R0,PA2R0C5";
+	OH128R0P87 : LORAX = "G203R0,PA27R0C4";
+	LC67    : LORAX = "G100R0,PA17R0C4";
+	LC71    : LORAX = "G43R0,PA3R0C4";
+	LC68    : LORAX = "G101R0,PA15R0C4";
+	LC72    : LORAX = "G44R0,PA6R0C4";
+	LC73    : LORAX = "G187R0,PA33R0C4";
+	LC104   : LORAX = "G52R0,PA0R0C4";
+	OH5R0P99 : LORAX = "G205R0,PA28R0C7";
+	LC100   : LORAX = "G109R0,PA9R0C6,PA9R0C7";
+	LC101   : LORAX = "G49R0,PA2R0C6,PA4R0C7";
+	LC107   : LORAX = "G197R0,PA27R0C7";
+	LC98    : LORAX = "G107R0,PA15R0C7,PA15R0C6";
+	OH4R0P100 : LORAX = "G204R0,PA29R0C7";
+	LC109   : LORAX = "G138R0,PA25R0C6,PA25R0C7";
+	LC97    : LORAX = "G106R0,PA11R0C6,PA11R0C7";
+	LC111   : LORAX = "G140R0,PA18R0C6,PA18R0C7";
+	LC102   : LORAX = "G50R0,PA1R0C6,PA1R0C7";
+	LC99    : LORAX = "G108R0,PA12R0C6,PA16R0C7";
+	LC112   : LORAX = "G141R0,PA20R0C6";
+	LC106   : LORAX = "G196R0,PA28R0C6";
+	LC110   : LORAX = "G139R0,PA19R0C6";
+	LC103   : LORAX = "G51R0,PA7R0C6";
+	LC116   : LORAX = "G56R0,PA2R0C7";
+	LC127   : LORAX = "G201R0,PA30R0C7";
+	LC122   : LORAX = "G143R0,PA23R0C7";
+	LC114   : LORAX = "G54R0,PA6R0C7";
+	LC125   : LORAX = "G199R0,PA34R0C7";
+	LC124   : LORAX = "G145R0,PA24R0C7";
+	LC119   : LORAX = "G112R0,PA12R0C7";
+	LC126   : LORAX = "G200R0,PA32R0C7";
+	LC128   : LORAX = "G202R0,PA31R0C7";
+	LC92    : LORAX = "G137R0,PA19R0C5";
+	LC93    : LORAX = "G191R0,PA35R0C5";
+	LC87    : LORAX = "G104R0,PA11R0C5";
+	LC105   : LORAX = "G195R0,PA34R0C5";
+	LC70    : LORAX = "G42R0,PA0R0C6,PA7R0C5";
+	OH0R0P2 : LORAX = "G147R0,PA20R0C4";
+	OH2R0P1 : LORAX = "G148R0,PA19R0C4";
+	LC108   : LORAX = "G198R0,PA29R0C4";
+	OH7R0P98 : LORAX = "G206R0,PA32R0C4";
+	OH10R0P96 : LORAX = "G1R0,PA3R0C5";
+	LC90    : LORAX = "G135R0,PA20R0C5";
+	OH13R0P93 : LORAX = "G58R0,PA12R0C5";
+	LC94    : LORAX = "G192R0,PA29R0C5";
+	OH15R0P92 : LORAX = "G59R0,PA16R0C5";
+	LC95    : LORAX = "G193R0,PA30R0C5";
+	OH8R0P97 : LORAX = "G0R0,PA8R0C5";
+	LC96    : LORAX = "G194R0,PA32R0C5";
+	OH12R0P94 : LORAX = "G57R0,PA17R0C5";
+	LC82    : LORAX = "G46R0,PA1R0C5";
+	OH18R0P13 : LORAX = "G208R0,PA31R0C5";
+	LC84    : LORAX = "G48R0,PA0R0C5";
+	OH21R0P10 : LORAX = "G151R0,PA22R0C5";
+	LC91    : LORAX = "G136R0,PA21R0C5";
+	OH23R0P9 : LORAX = "G152R0,PA23R0C5";
+	OH24R0P8 : LORAX = "G60R0,PA9R0C5";
+END;

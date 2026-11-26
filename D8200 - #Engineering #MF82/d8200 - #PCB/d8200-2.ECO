@@ -1,0 +1,13 @@
+; ACCEL P-CAD PCB Version 15.00.50 [C:\products\D82XX\d8200\d8200-2.pcb]--Fri Mar 17 11:00:28 2000
+;CompAttrModify "R40" "Value" "750R" "" "string" ""
+;CompAttrModify "R25" "Value" "4K7" "" "string" ""
+;CompAttrModify "R31" "Value" "750R" "" "string" ""
+;CompAttrModify "R33" "Value" "4K7" "" "string" ""
+;CompAttrModify "R46" "Value" "4K7" "" "string" ""
+;CompAttrModify "R49" "Value" "750R" "" "string" ""
+; ACCEL Schematic Version 15.00.50 [H:\D82XX\d8200\d8200-2.sch]--Tue Nov 27 15:35:40 2001
+CompAttrModify "C29" "Value" "6800p" "" "string" ""
+CompAttrModify "C23" "Value" "6800p" "" "string" ""
+; P-CAD 2002 PCB Version 17.01.22 [H:\D82XX\d8200\d8200-2.pcb]--Tue Oct 30 12:45:58 2007
+CompAttrModify "C23" "Value" "6800p" "" "string" ""
+CompAttrModify "C29" "Value" "6800p" "" "string" ""

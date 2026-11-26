@@ -1,0 +1,4 @@
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8202\ISS4\D8202-ISS4-2layers.pcb]--Wed Aug 31 12:38:49 2005
+CompAttrModify "R14" "Value" "110R" "" "string" ""
+CompAttrModify "R14" "Value" "75R" "" "string" ""
+CompAttrModify "R13" "Value" "110R" "" "string" ""

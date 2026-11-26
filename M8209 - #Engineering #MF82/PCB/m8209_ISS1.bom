@@ -1,0 +1,172 @@
+P-CAD Bill of Materials                                 m8209_ISS1.pcb
+
+                                D8205
+
+======================================================================
+
+Count  Value           RefDes          ComponentName   PatternName    
+------ --------------- --------------- --------------- ---------------
+
+     1 0R              LK3             R400            R400           
+     8 0.1             C100            CAP100          CAP100         
+                       C101                                           
+                       C102                                           
+                       C103                                           
+                       C104                                           
+                       C105                                           
+                       C106                                           
+                       C107                                           
+     4 0.1             C12             CAP100P         CAP100P        
+                       C14                                            
+                       C15                                            
+                       C17                                            
+     2 1K              R7              R400            R400           
+                       R13                                            
+     2 1N4003          D1              D400            D400           
+                       D2                                             
+    12 1N4148          D3              D400            D400           
+                       D4                                             
+                       D5                                             
+                       D6                                             
+                       D7                                             
+                       D8                                             
+                       D9                                             
+                       D10                                            
+                       D11                                            
+                       D12                                            
+                       D13                                            
+                       D14                                            
+     2 2K              R55             R400            R400           
+                       R56                                            
+     2 2K              CMRA            TRIM3           TRIM3          
+                       CMRB                                           
+     4 2N4401          Q3              NPN             TO92           
+                       Q6                                             
+                       Q7                                             
+                       Q10                                            
+     4 2R2             R83             R400            R400           
+                       R84                                            
+                       R86                                            
+                       R87                                            
+     4 3K6             R20             R400            R400           
+                       R25                                            
+                       R34                                            
+                       R40                                            
+    16 4.7R,1/2W       R16             R400            R400           
+                       R17                                            
+                       R18                                            
+                       R19                                            
+                       R24                                            
+                       R28                                            
+                       R29                                            
+                       R30                                            
+                       R36                                            
+                       R42                                            
+                       R43                                            
+                       R44                                            
+                       R45                                            
+                       R46                                            
+                       R47                                            
+                       R48                                            
+     2 5K              LVLA            MULTI           MULTI          
+                       LVLB                                           
+     4 5K6             R22             R400            R400           
+                       R23                                            
+                       R32                                            
+                       R37                                            
+     4 6K8             R21             R400            R400           
+                       R26                                            
+                       R33                                            
+                       R38                                            
+     1 10K             R5              R400            R400           
+    17 10K0            R1              R400            R400           
+                       R2                                             
+                       R3                                             
+                       R8                                             
+                       R11                                            
+                       R12                                            
+                       R14                                            
+                       R15                                            
+                       R27                                            
+                       R31                                            
+                       R35                                            
+                       R39                                            
+                       R41                                            
+                       R50                                            
+                       R51                                            
+                       R71                                            
+                       R73                                            
+     3 20K0            R49             R400            R400           
+                       R52                                            
+                       R53                                            
+    10 22p             C3              CAP200          CAP200         
+                       C4                                             
+                       C5                                             
+                       C7                                             
+                       C9                                             
+                       C10                                            
+                       C11                                            
+                       C13                                            
+                       C16                                            
+                       C18                                            
+     4 30R,1/2W        R54             R400            R400           
+                       R58                                            
+                       R62                                            
+                       R66                                            
+     2 43K1            R6              R400            R400           
+                       R10                                            
+    10 47/63           C19             CAP100PRAD300   CAP100PRAD300  
+                       C20                                            
+                       C21                                            
+                       C22                                            
+                       C23                                            
+                       C24                                            
+                       C25                                            
+                       C26                                            
+                       C27                                            
+                       C28                                            
+     4 68/10           C1              CAP200POBLONG   C200PT         
+                       C2                                             
+                       C6                                             
+                       C8                                             
+     8 100K            R74             R400            R400           
+                       R76                                            
+                       R77                                            
+                       R78                                            
+                       R79                                            
+                       R80                                            
+                       R82                                            
+                       R85                                            
+     4 108H            T1              XFRMR108        XFRMR108       
+                       T2                                             
+                       T3                                             
+                       T4                                             
+     4 137R            R4              R400            R400           
+                       R9                                             
+                       R70                                            
+                       R72                                            
+     2 551-0305        LED1            LEDRA2          LEDRA2         
+                       LED2                                           
+     2 620R            R75             R400            R400           
+                       R81                                            
+     1 EDAC30\156      P1              EDAC30\156      EDAC30\156     
+     4 NE5532          U1              NE5532N         DIP8           
+                       U2                                             
+                       U3                                             
+                       U4                                             
+     1 PHA2UEE         PB1             SW1             SW1            
+     1 PHA-2UEE        PB2             SW1             SW1            
+     2 RXE050          F1              RXE050          CAP200         
+                       F2                                             
+     4 TIP29           Q1              TIP29-1         TIP            
+                       Q4                                             
+                       Q8                                             
+                       Q11                                            
+     4 TIP30           Q2              TIP30-1         TIP            
+                       Q5                                             
+                       Q9                                             
+                       Q12                                            
+     2 {Value}         H3              H1X3            H1X3           
+                       H4                                             
+     2                 H1              H1X3            H1X3           
+                       H2                                             

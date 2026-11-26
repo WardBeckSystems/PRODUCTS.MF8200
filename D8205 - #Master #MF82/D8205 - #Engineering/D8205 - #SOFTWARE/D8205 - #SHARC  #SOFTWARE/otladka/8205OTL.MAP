@@ -1,0 +1,178 @@
+Analog Devices ADSP-210x0 Linker             8205otl.map              Page 1
+Release 3.3, Version 2.21                    Fri Nov 05 14:25:02 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+Architecture Description: SHARC_EZKIT_Lite
+ 
+Segment     Start     End       Length      Memory Type          Attribute    Width
+ 
+seg_rth     020000    020084    133         Program Memory       RAM
+seg_init    020085    020094    16          Program Memory       RAM
+seg_knlc    020095    0202ff    619         Program Memory       RAM
+seg_pmco    020300    021fff    7424        Program Memory       RAM
+seg_pmda    023000    023fff    4096        Program Memory       RAM
+seg_dmda    00024000  00025fff  8192        Data Memory          RAM
+seg_heap    00026000  00026fff  4096        Data Memory          RAM
+seg_stak    00027000  00027e7f  3712        Data Memory          RAM
+seg_knld    00027e80  00027fff  384         Data Memory          RAM
+ 
+ 
+Memory Usage (Actual):
+ 
+Segment     Start     End       Length      Memory Type          Attribute
+ 
+seg_rth     020000    02007f    128         Program Memory       RAM
+seg_init    020085    020093    15          Program Memory       RAM
+seg_knlc    ******    ******    0           Program Memory       RAM
+seg_pmco    020300    0203e7    232         Program Memory       RAM
+seg_pmda    023000    023241    578         Program Memory       RAM
+seg_dmda    00024000  0002406e  111         Data Memory          RAM
+seg_heap    ********  ********  0           Data Memory          RAM
+seg_stak    ********  ********  0           Data Memory          RAM
+seg_knld    ********  ********  0           Data Memory          RAM
+ 
+ 
+Memory Usage Summaries:
+ 
+Memory Type     Attribute  Total
+ 
+Program Memory  ROM        0
+Program Memory  RAM        953
+Program Memory  PORT       0
+Data Memory     ROM        0
+Data Memory     RAM        111
+Data Memory     PORT       0
+ 
+ 
+Cross Reference for file -> 8205init.o:
+ 
+Symbol                             Type  Address   Class
+ 
+___lib_CB15I                       PM      020058  static
+___lib_CB7I                        PM      020054  static
+___lib_EP0I                        PM      020040  static
+___lib_EP1I                        PM      020044  static
+___lib_EP2I                        PM      020048  static
+___lib_EP3I                        PM      02004c  static
+___lib_FPINV                       PM      02006c  static
+___lib_FPOVF                       PM      020064  static
+___lib_FPUNF                       PM      020068  static
+___lib_FXOVF                       PM      020060  static
+___lib_IRQ0I                       PM      020020  static
+___lib_IRQ1I                       PM      02001c  global
+___lib_IRQ2I                       PM      020018  global
+___lib_LP2I                        PM      020038  static
+___lib_LP3I                        PM      02003c  static
+Analog Devices ADSP-210x0 Linker             8205otl.map              Page 2
+Release 3.3, Version 2.21                    Fri Nov 05 14:25:02 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+___lib_LSRQ                        PM      020050  static
+___lib_RSRV0                       PM      020000  global
+___lib_RSRV1                       PM      020008  static
+___lib_RSRV2                       PM      020024  static
+___lib_RSTI                        PM      020004  global
+___lib_SOVFI                       PM      02000c  global
+___lib_SPR0I                       PM      020028  global
+___lib_SPR1I                       PM      02002c  static
+___lib_SPT0I                       PM      020030  global
+___lib_SPT1I                       PM      020034  static
+___lib_TMZHI                       PM      020010  global
+___lib_TMZLI                       PM      02005c  global
+___lib_USW0                        PM      020070  static
+___lib_USW1                        PM      020074  static
+___lib_USW2                        PM      020078  static
+___lib_USW3                        PM      02007c  static
+___lib_VIRPTI                      PM      020014  static
+end_setup                          PM      020317  static
+init_proc_registers                PM      020300  global
+irq1_asserted                      PM      020347  external (8205otl.o:seg_pmco)
+spr1_asserted                      PM      02034f  external (8205otl.o:seg_pmco)
+spt1_asserted                      PM      020358  external (8205otl.o:seg_pmco)
+start                              PM      02031b  external (8205otl.o:seg_pmco)
+timer_lo_pri_int                   PM      020339  external (8205otl.o:seg_pmco)
+ 
+ 
+Cross Reference for file -> 8205otl.o:
+ 
+Symbol                             Type  Address   Class
+ 
+AUD_DMA_rx_buf                     DM    00024002  global
+AUD_DMA_tx_buf                     DM    00024000  global
+AUD_fx_buf                         PM      023000  global
+AUD_rx_buf                         DM    00024006  global
+AUD_rx_tcb                         DM    00024008  static
+AUD_tx_buf                         DM    00024004  global
+AUD_tx_tcb                         DM    00024011  static
+CTRL_rx_buf                        DM    0002401c  static
+CTRL_rx_tcb                        DM    0002401e  static
+CTRL_tx_buf                        DM    0002401a  static
+CTRL_tx_tcb                        DM    00024027  static
+E_restore_state                    PM      020373  static
+_mul_engine                        PM      02035f  static
+_synhron_sport                     PM      020374  static
+_timer_off                         PM      020341  static
+_timer_on                          PM      02033e  static
+_timer_set                         PM      020344  static
+aud_testtone_flag                  DM    00024037  global
+code1                              DM    00024032  static
+code2                              DM    00024033  static
+coef_buf                           PM      023002  static
+delay                              PM      02032f  static
+delay_cnt                          DM    00024031  static
+dl                                 PM      020330  static
+err_LED_on                         DM    0002403d  global
+flag_int                           DM    0002406e  static
+input_buf                          DM    0002403e  static
+irq1_asserted                      PM      020347  global
+lookup_tbl                         DM    00024030  global
+lp                                 PM      020326  static
+lp_in                              PM      02036f  static
+Analog Devices ADSP-210x0 Linker             8205otl.map              Page 3
+Release 3.3, Version 2.21                    Fri Nov 05 14:25:02 1999
+Copyright (c) 1991-1996 Analog Devices, Inc.
+ 
+ 
+lp_out                             PM      020372  static
+otl                                PM      0203c1  static
+otl1                               PM      0203ce  static
+output_buf                         DM    00024056  static
+proc_LED_on                        DM    0002403c  global
+sampl_gn                           DM    00024035  global
+spr1_asserted                      PM      02034f  global
+spt1_asserted                      PM      020358  global
+start                              PM      02031b  global
+stereo_mono_flag                   DM    00024038  global
+stop_transm_flag                   DM    00024039  global
+synh_beg                           PM      02037a  static
+synh_end                           PM      0203e7  static
+synhron_error_flag                 DM    0002403a  global
+the20bit_flag                      DM    0002403b  global
+timeout                            DM    00024034  static
+timer_lo_pri_int                   PM      020339  global
+tss                                PM      02031e  static
+vol_peak_flag                      DM    00024036  global
+w_beg                              PM      02037c  static
+w_r_end                            PM      020383  static
+w_t                                PM      020397  static
+w_t_end                            PM      02039e  static
+ 
+ 
+Cross Reference for file -> C Support Objects:
+ 
+Symbol                             Type  Address   Class
+ 
+___inits                           PM      02008d  global
+___lib_dmbank1                     PM      020087  global
+___lib_dmbank2                     PM      020088  global
+___lib_dmbank3                     PM      020089  global
+___lib_dmwait                      PM      02008a  global
+___lib_heap_space                  PM      02008e  global
+___lib_pmbank1                     PM      02008b  global
+___lib_pmwait                      PM      02008c  global
+___lib_stack_length                PM      020086  global
+___lib_stack_space                 PM      020085  global
+ 
+ 

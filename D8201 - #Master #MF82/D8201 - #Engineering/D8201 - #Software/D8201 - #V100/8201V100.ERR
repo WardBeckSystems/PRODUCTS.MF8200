@@ -1,0 +1,5 @@
+Warning[215] M:\D82XX\D8201\V100\8201V100.ASM 4 : Processor superceded by command line.  Verify processor symbol.
+Message[305] M:\D82XX\D8201\V100\8201V100.ASM 68 : Using default destination of 1 (file).
+Message[305] M:\D82XX\D8201\V100\8201V100.ASM 80 : Using default destination of 1 (file).
+Warning[224] M:\D82XX\D8201\V100\8201V100.ASM 95 : Use of this instruction is not recommended.
+Warning[224] M:\D82XX\D8201\V100\8201V100.ASM 97 : Use of this instruction is not recommended.

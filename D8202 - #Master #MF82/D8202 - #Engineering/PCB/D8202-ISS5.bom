@@ -1,0 +1,58 @@
+P-CAD Bill of Materials                                 D8202-ISS5.pcb
+
+                              D8202-ISS5
+
+======================================================================
+
+Count  Value           PatternName    
+------ --------------- ---------------
+
+     2 0R              1206           
+     1 .068            1206           
+    32 0.1             1206           
+     2 1N4003          1N4003SMT      
+     2 2N4401          SOT-23         
+     1 2R2,1/2W        R400           
+     6 3K3             1206           
+     5 4K7             1206           
+     1 7K5             1206           
+     7 10/10           KEMETACASE     
+    16 10K             1206           
+     4 10R             1206           
+    24 15K             1206           
+    14 27p             1206           
+    12 30R             1206           
+     1 75R             1206           
+     1 100K            1206           
+     5 110R            1206           
+     4 220/35          C150R          
+     7 220p            1206           
+     5 330R            1206           
+     4 750R            1206           
+     7 1000p           1206           
+     1 6800p           1206           
+     2 AL05-1.0K       R400           
+     1 CS4390-KS       20PINSSOP      
+     1 CS8427-CS       S028           
+     2 DNI             1206           
+     1 EDAC30\156      EDAC30\156     
+     1 EL5263IS        SO8            
+     1 GRN             LEDRA          
+     3 H1X3            H1X3           
+     2 H2X3            H2X3           
+     1 LM2596          TO263S         
+     1 MC79L05ACZ      TO92           
+     1 MC34164         SO8            
+     2 MMBN4148LT      SOT-23         
+     2 NE5532D8        SO8            
+     8 OP275           SO8            
+     1 PE-53823        LP-37          
+     1 PE-65612        AESPULSE       
+     1 PHA-2UEE        SW1            
+     1 PIC16C54RC/P    DIP18          
+     2 PT10H-20K       TRIM3          
+     1 RED             LEDRA          
+     2 RXE-050/SM      RXE050SMT      
+     1 SK33            SK33           
+     2 YEL             LEDRA          
+     2                 FIDUCIAL-PNL-RE

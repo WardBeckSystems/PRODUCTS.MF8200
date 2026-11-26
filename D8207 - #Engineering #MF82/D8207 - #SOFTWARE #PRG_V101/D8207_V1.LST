@@ -1,0 +1,1844 @@
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001 ;**********************************************************************
+                    00002 ;                                                                     *
+                    00003 ;    Filename:      D8207.asm                                         *
+                    00004 ;    Date:          November  15, 1999                                *
+                    00005 ;    File Version:  1.01                                              *
+                    00006 ;                                                                     *
+                    00007 ;    Author:        Slava Lee                                         *
+                    00008 ;    Company:       WBS                                               *
+                    00009 ;                                                                     *
+                    00010 ;**********************************************************************
+                    00011 ;                                                                     *
+                    00012 ;    Notes:         Software to support D8207 (Sample rate converter) *
+                    00013 ;    New in v101:   When main audio source is plug off,               *
+                    00014 ;                   the output of MN8420  is off                      *
+                    00015 ;                                                                     *
+                    00016 ;                                                                     *
+                    00017 ;**********************************************************************
+                    00018 
+                    00019 
+Warning[215]: Processor superceded by command line.  Verify processor symbol.
+                    00020     LIST      P=16C73A            ; list directive to define processor
+                    00021     #INCLUDE <P16C73A.INC>        ; processor specific variable definitions
+                    00001         LIST
+                    00002 ; P16C73A.INC  Standard Header File, Version 1.02    Microchip Technology, Inc.
+Message[301]: MESSAGE: (Processor-header file mismatch.  Verify selected processor.)
+                    00309         LIST
+                    00022 
+                    00023 ;    __CONFIG   _CP_OFF & _WDT_ON & _BODEN_ON & _PWRTE_ON & _RC_OSC
+                    00024 
+                    00025 ; '__CONFIG' directive is used to embed configuration data within .asm file.
+                    00026 ; The lables following the directive are located in the respective .inc file.
+                    00027 ; See respective data sheet for additional information on configuration word.
+                    00028 
+                    00029 
+  00000022          00030 REF_SRC_ADR     EQU     B'00100010'     ; I2C Address "0010001x" of refference Sample rate converter
+  00000020          00031 MN_SRC_ADR      EQU     B'00100000'     ; I2C Address "0010000x" of main Sample rate converter
+  000000B2          00032 ML6431_ADR      EQU     B'10110010'     ; I2C Address "10110010" of main Sample rate converter
+  00000008          00033 BCOUNT_NUM      EQU     0X08
+  00000010          00034 REF_LED_FL_DELAY EQU     0X10
+  00000010          00035 AES_OUTPUT_CNT_NUM EQU     0X10
+                    00036 
+                    00037 ;*****************************************************************************
+                    00038 ;                     Bit Assignments
+                    00039 ;******** BIT_BUF Bits ********************************************************
+                    00040 
+  00000007          00041 DI              EQU     7               ; BIT_BUF input
+  00000006          00042 DO              EQU     6               ; BIT_BUF output
+                    00043 
+                    00044 ;******* FLAG Bits ***********************************************************
+  00000007          00045 MN_AES_OUTPUT_OFF EQU   7               ; 
+  00000006          00046 REF_FLASH_TGL   EQU     6               ; toggle bit for flash ref LED
+  00000005          00047 MN_DE_YES       EQU     5               ; 
+  00000004          00048 REF_DE_YES      EQU     4               ; 
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+  00000003          00049 REF_LOCK_YES    EQU     3               ; 
+  00000002          00050 AUX_MODE        EQU     2               ; 
+  00000001          00051 DEBOUNCE_ON     EQU     1               ; debounce procedure is going
+  00000000          00052 ERR_1           EQU     0               ; Error flag
+                    00053 
+                    00054 ;******* PORT C bits *********************************************************
+  00000004          00055 SDA             EQU     4               ; I2C Interface
+  00000003          00056 SCL             EQU     3               ; I2C Interface
+  00000002          00057 LOCKED          EQU     2               ; From ML6431
+  00000001          00058 NO_SIGNAL       EQU     1               ; From ML6431
+                    00059 
+                    00060 ;******* PORT B bits *********************************************************
+  00000007          00061 LED_ERROR       EQU     7               ; Red LED 
+  00000006          00062 LED_AUDIO_LOCK  EQU     6               ; Green LED 
+  00000005          00063 LED_REF_LOCK    EQU     5               ; Yellow LED 
+  00000004          00064 ERR_MN_SRC      EQU     4               ; Error of refference Sample rate converter
+  00000003          00065 RST_REF_SRC     EQU     3               ; Reset refference Sample rate converter
+  00000002          00066 RST_MN_SRC      EQU     2               ; Reset main Sample rate converter
+                    00067 
+                    00068 ;******* PORT A bits *********************************************************
+  00000005          00069 ERR_REF_SRC     EQU     5               ; Error of main Sample rate converter
+  00000004          00070 JMP_H1          EQU     4               ; Jumper H1                     | for MODE register too
+  00000003          00071 JMP_48_44       EQU     3               ; Jumper 48k\44k1               | for MODE register too
+  00000002          00072 JMP_SRC         EQU     2               ; Jumper SRC on\off             | for MODE register too
+  00000001          00073 JMP_DITHER      EQU     1               ; Jumper DITHER on\off          | for MODE register too
+  00000000          00074 JMP_20_24       EQU     0               ; Jumper 20\24 bit audio data   | for MODE register too
+                    00075 
+                    00076 ;******* MODE register *********************************************************
+  00000004          00077 MODE_H1         EQU     4               ; Mode H1                       
+  00000003          00078 MODE_48_44      EQU     3               ; Mode 1=48k\0=44k1             
+  00000002          00079 MODE_SRC        EQU     2               ; Mode 1=SRC on\0=SRC off               
+  00000001          00080 MODE_DITHER     EQU     1               ; Mode 1=DITHER on\0=DITHER off         
+  00000000          00081 MODE_20_24      EQU     0               ; Mode 1=20\0=24 bit audio data 
+                    00082 
+                    00083 
+                    00084 ;*****************************************************************************
+0000                00085                 ORG     0X000             ; processor reset vector
+0000 2005           00086 START           CALL    INIT              ; ensure page bits are claared
+0001 2900           00087                 GOTO    MAIN              ; go to beginning of program
+                    00088 
+                    00089 
+0004                00090                 ORG     0X004             ; interrupt vector location
+0004 0009           00091                 RETFIE                    ; return from interrupt
+0005                00092 INIT
+0005 0064           00093                 CLRWDT
+0006 01A0           00094                 CLRF    FLAG
+0007 01A1           00095                 CLRF    BIT_BUF
+0008 01A2           00096                 CLRF    ERCODE
+0009 01A3           00097                 CLRF    DEV_ADDR
+000A 01A4           00098                 CLRF    MAP
+000B 01A5           00099                 CLRF    MASK
+000C 01A6           00100                 CLRF    DATAI
+000D 01A7           00101                 CLRF    DATAO
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+000E 01A8           00102                 CLRF    SLAVE
+000F 01A9           00103                 CLRF    TXBUF
+0010 01AA           00104                 CLRF    RXBUF
+0011 01AB           00105                 CLRF    COUNT
+0012 01AC           00106                 CLRF    TEMP
+0013 01AD           00107                 CLRF    ROW
+0014 01AE           00108                 CLRF    NEW_KEY
+0015 01AF           00109                 CLRF    OLD_KEY
+0016 01B0           00110                 CLRF    DISPVAL
+0017 01B1           00111                 CLRF    TEMP1
+0018 01B2           00112                 CLRF    TEMP_W
+0019 01B3           00113                 CLRF    TEMP_STAT
+001A 01B5           00114                 CLRF    TEST_RESULT
+001B 01B6           00115                 CLRF    TMP_JMPTST
+001C 01B7           00116                 CLRF    BCOUNT
+001D 01B8           00117                 CLRF    BCOUNT_REG
+001E 01B9           00118                 CLRF    BOUNCE_REG
+001F 01BA           00119                 CLRF    B0_REF
+0020 01BB           00120                 CLRF    B1_REF
+0021 01BC           00121                 CLRF    B2_REF
+0022 01BD           00122                 CLRF    B3_REF
+0023 01BE           00123                 CLRF    B4_REF
+0024 01BF           00124                 CLRF    TMP_B_REF
+0025 0187           00125                 CLRF    PORTC           ; Set SDA, SCL low when not is tri-state
+0026 303B           00126                 MOVLW   B'00111011'     ; I2C 7 bit slave mode with master 
+0027 0094           00127                 MOVWF   SSPCON          ;  mode enabled
+0028 3010           00128                 MOVLW   REF_LED_FL_DELAY
+0029 00C0           00129                 MOVWF   REFLED_FLASH_CNT
+                    00130 
+002A 1106           00131                 BCF     PORTB, RST_MN_SRC       
+002B 1186           00132                 BCF     PORTB, RST_REF_SRC      
+                    00133 
+002C 1683           00134                 BSF     STATUS,RP0      ; Select page 1
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+002D 151F           00135                 BSF     ADCON1,PCFG2    ; disable AD converters 
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+002E 149F           00136                 BSF     ADCON1,PCFG1    ; disable AD converters 
+002F 30FF           00137                 MOVLW   0XFF
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0030 0085           00138                 MOVWF   TRISA           ; Set PORT_A to all inputs
+0031 3010           00139                 MOVLW   B'00010000'
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0032 0086           00140                 MOVWF   TRISB           ; Set PORT_B to outputs
+0033 30FF           00141                 MOVLW   0XFF
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0034 0087           00142                 MOVWF   TRISC           ; Set PORT_C to input
+                    00143 ;               bsf     TRISC, SCL      ; Set SCL high
+                    00144 ;               bsf     TRISC, SDA      ; Set SDA high
+0035 1283           00145                 BCF     STATUS,RP0      ; Select page 0
+                    00146 
+0036 1786           00147                 BSF     PORTB, LED_ERROR
+                    00148 
+0037 238B           00149                 CALL    DELAY
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0038 1506           00150                 BSF     PORTB, RST_MN_SRC       
+0039 1586           00151                 BSF     PORTB, RST_REF_SRC      
+003A 2052           00152                 CALL    PRESET_CHIPS
+003B 01B4           00153                 CLRF    MODE
+                    00154 
+003C 1805           00155                 BTFSC   PORTA, JMP_20_24        ;0=20bit , 1=24bit
+003D 22B2           00156                 CALL    SET_MAIN8420_24BIT
+003E 1C05           00157                 BTFSS   PORTA, JMP_20_24
+003F 22AA           00158                 CALL    SET_MAIN8420_20BIT
+                    00159 
+0040 1985           00160                 BTFSC   PORTA, JMP_48_44        ;0=48k , 1=44k
+0041 223F           00161                 CALL    SET_ML6431_44
+0042 1D85           00162                 BTFSS   PORTA, JMP_48_44
+0043 2239           00163                 CALL    SET_ML6431_48
+                    00164 
+0044 1885           00165                 BTFSC   PORTA, JMP_DITHER       ;0=dither_on ,1=dither_off 
+0045 22A2           00166                 CALL    SET_MAIN8420_DITHER_OFF
+0046 1C85           00167                 BTFSS   PORTA, JMP_DITHER
+0047 229A           00168                 CALL    SET_MAIN8420_DITHER_ON
+                    00169 
+0048 1A05           00170                 BTFSC   PORTA, JMP_H1           ;0=video, 1=audio
+0049 2245           00171                 CALL    SET_REF8420_AUDIO
+004A 1E05           00172                 BTFSS   PORTA, JMP_H1
+004B 2252           00173                 CALL    SET_REF8420_VIDEO
+                    00174 
+004C 1905           00175                 BTFSC   PORTA, JMP_SRC          ;0=SRC_on, 1=SRC_off
+004D 21E3           00176                 CALL    RST_AUX_MODE
+004E 1D05           00177                 BTFSS   PORTA, JMP_SRC          
+004F 21E8           00178                 CALL    SET_AUX_MODE
+                    00179 
+0050 1386           00180                 BCF     PORTB, LED_ERROR
+                    00181 
+0051 0008           00182                 RETURN
+                    00183 
+0052                00184 PRESET_CHIPS
+                    00185                 ;----- preset ML6431 ------------------------------------------
+0052 30B2           00186                 MOVLW   ML6431_ADR      ; Address and  READ mode
+0053 00A3           00187                 MOVWF   DEV_ADDR                
+0054 3070           00188                 MOVLW   0X70            ; Enable Audio on pin 16
+0055 00A7           00189                 MOVWF   DATAO           ; 
+0056 22BA           00190                 CALL    WRBYTE          ; 
+0057 3080           00191                 MOVLW   0X80            ; 48K
+0058 00A7           00192                 MOVWF   DATAO           ; 
+0059 22BA           00193                 CALL    WRBYTE          ; 
+005A 30A2           00194                 MOVLW   0XA2            ; NTSC 601 Standard
+005B 00A7           00195                 MOVWF   DATAO           ; 
+005C 22BA           00196                 CALL    WRBYTE          ; 
+                    00197 
+                    00198                 ;----- preset reference CS8420 --------------------------------
+005D 3022           00199                 MOVLW   REF_SRC_ADR     ; I2C Address
+005E 00A3           00200                 MOVWF   DEV_ADDR                
+005F 3000           00201                 MOVLW   0X00            ; default
+0060 00A7           00202                 MOVWF   DATAO           ; 
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0061 3001           00203                 MOVLW   0X01            ; MAP: Miscellaneous Control 1
+0062 00A4           00204                 MOVWF   MAP             ; 
+0063 22E2           00205                 CALL    WRBYTE_M        ; 
+0064 3002           00206                 MOVLW   0X02            ; MAP: Miscellaneous Control 2
+0065 00A4           00207                 MOVWF   MAP             ; 
+0066 22E2           00208                 CALL    WRBYTE_M        ; 
+0067 3005           00209                 MOVLW   0X05            ; MAP: Serial audio input port
+0068 00A4           00210                 MOVWF   MAP             ; 
+0069 22E2           00211                 CALL    WRBYTE_M        ; 
+006A 300A           00212                 MOVLW   0X0A            ; MAP: Int reg 1 mode register
+006B 00A4           00213                 MOVWF   MAP             ; 
+006C 22E2           00214                 CALL    WRBYTE_M        ; 
+006D 300B           00215                 MOVLW   0X0B            ; MAP: Int reg 1 mode register
+006E 00A4           00216                 MOVWF   MAP             ; 
+006F 22E2           00217                 CALL    WRBYTE_M        ; 
+0070 300C           00218                 MOVLW   0X0C            ; MAP: Int reg 2 register mask
+0071 00A4           00219                 MOVWF   MAP             ; 
+0072 22E2           00220                 CALL    WRBYTE_M        ; 
+0073 300D           00221                 MOVLW   0X0D            ; MAP: Int reg 2 mode register
+0074 00A4           00222                 MOVWF   MAP             ; 
+0075 22E2           00223                 CALL    WRBYTE_M        ; 
+0076 300E           00224                 MOVLW   0X0E            ; MAP: Int reg 2 mode register
+0077 00A4           00225                 MOVWF   MAP             ; 
+0078 22E2           00226                 CALL    WRBYTE_M        ; 
+0079 3012           00227                 MOVLW   0X12            ; MAP: Channel Status Data buffer Control (18)
+007A 00A4           00228                 MOVWF   MAP             ; 
+007B 22E2           00229                 CALL    WRBYTE_M        ; 
+007C 3013           00230                 MOVLW   0X13            ; MAP: User Data buffer Control (19)
+007D 00A4           00231                 MOVWF   MAP             ; 
+007E 22E2           00232                 CALL    WRBYTE_M        ; 
+                    00233 
+007F 3003           00234                 MOVLW   0X03            ; MAP: DATAFLOW CNTRL
+0080 00A4           00235                 MOVWF   MAP             ; 
+0081 3001           00236                 MOVLW   B'00000001'     ; AES input
+0082 00A7           00237                 MOVWF   DATAO           ; 
+0083 22E2           00238                 CALL    WRBYTE_M        ; 
+0084 3004           00239                 MOVLW   0X04            ; MAP: CLOCKFLOW CNTRL
+0085 00A4           00240                 MOVWF   MAP             ; 
+0086 3049           00241                 MOVLW   B'01001001'     ; AES input
+0087 00A7           00242                 MOVWF   DATAO           ; 
+0088 22E2           00243                 CALL    WRBYTE_M        ; 
+0089 3006           00244                 MOVLW   0X06            ; MAP: Serial output
+008A 00A4           00245                 MOVWF   MAP             ; 
+008B 3080           00246                 MOVLW   B'10000000'     ; Serial output in master mode
+008C 00A7           00247                 MOVWF   DATAO           ; 
+008D 22E2           00248                 CALL    WRBYTE_M        ; 
+008E 3009           00249                 MOVLW   0X09            ; MAP: Interrupt 1 Register Mask
+008F 00A4           00250                 MOVWF   MAP             ; 
+0090 3006           00251                 MOVLW   B'00000110'     ; DETCM=1, EFTCM=1
+0091 00A7           00252                 MOVWF   DATAO           ; 
+0092 22E2           00253                 CALL    WRBYTE_M        ; 
+0093 3011           00254                 MOVLW   0X11            ; MAP: Receive Error Mask (17)
+0094 00A4           00255                 MOVWF   MAP             ; 
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0095 301E           00256                 MOVLW   B'00011110'     ; Unmasking error bits
+0096 00A7           00257                 MOVWF   DATAO           ; 
+0097 22E2           00258                 CALL    WRBYTE_M        ; 
+                    00259 
+                    00260                 ;----- preset main CS8420 ---------------------------------------
+                    00261 
+0098 3020           00262                 MOVLW   MN_SRC_ADR      ; I2C Address
+0099 00A3           00263                 MOVWF   DEV_ADDR                
+009A 3000           00264                 MOVLW   0X00            ; default
+009B 00A7           00265                 MOVWF   DATAO           ; 
+009C 3001           00266                 MOVLW   0X01            ; MAP: Miscellaneous Control 1
+009D 00A4           00267                 MOVWF   MAP             ; 
+009E 22E2           00268                 CALL    WRBYTE_M        ; 
+009F 3002           00269                 MOVLW   0X02            ; MAP: Miscellaneous Control 2
+00A0 00A4           00270                 MOVWF   MAP             ; 
+00A1 22E2           00271                 CALL    WRBYTE_M        ; 
+00A2 3005           00272                 MOVLW   0X05            ; MAP: Serial audio input port
+00A3 00A4           00273                 MOVWF   MAP             ; 
+00A4 22E2           00274                 CALL    WRBYTE_M        ; 
+00A5 300A           00275                 MOVLW   0X0A            ; MAP: Int reg 1 mode register
+00A6 00A4           00276                 MOVWF   MAP             ; 
+00A7 22E2           00277                 CALL    WRBYTE_M        ; 
+00A8 300B           00278                 MOVLW   0X0B            ; MAP: Int reg 1 mode register
+00A9 00A4           00279                 MOVWF   MAP             ; 
+00AA 22E2           00280                 CALL    WRBYTE_M        ; 
+00AB 300C           00281                 MOVLW   0X0C            ; MAP: Int reg 2 register mask
+00AC 00A4           00282                 MOVWF   MAP             ; 
+00AD 22E2           00283                 CALL    WRBYTE_M        ; 
+00AE 300D           00284                 MOVLW   0X0D            ; MAP: Int reg 2 mode register
+00AF 00A4           00285                 MOVWF   MAP             ; 
+00B0 22E2           00286                 CALL    WRBYTE_M        ; 
+00B1 300E           00287                 MOVLW   0X0E            ; MAP: Int reg 2 mode register
+00B2 00A4           00288                 MOVWF   MAP             ; 
+00B3 22E2           00289                 CALL    WRBYTE_M        ; 
+00B4 3012           00290                 MOVLW   0X12            ; MAP: Channel Status Data buffer Control (18)
+00B5 00A4           00291                 MOVWF   MAP             ; 
+00B6 22E2           00292                 CALL    WRBYTE_M        ; 
+00B7 3013           00293                 MOVLW   0X13            ; MAP: User Data buffer Control (19)
+00B8 00A4           00294                 MOVWF   MAP             ; 
+00B9 22E2           00295                 CALL    WRBYTE_M        ; 
+                    00296 
+00BA 3003           00297                 MOVLW   0X03            ; MAP: DATAFLOW CNTRL
+00BB 00A4           00298                 MOVWF   MAP             ; 
+00BC 3001           00299                 MOVLW   B'00000001'     ; AES input
+00BD 00A7           00300                 MOVWF   DATAO           ; 
+00BE 22E2           00301                 CALL    WRBYTE_M        ; 
+00BF 3004           00302                 MOVLW   0X04            ; MAP: CLOCKFLOW CNTRL
+00C0 00A4           00303                 MOVWF   MAP             ; 
+00C1 3049           00304                 MOVLW   B'01001001'     ; AES input
+00C2 00A7           00305                 MOVWF   DATAO           ; 
+00C3 22E2           00306                 CALL    WRBYTE_M        ; 
+00C4 3006           00307                 MOVLW   0X06            ; MAP: Serial output
+00C5 00A4           00308                 MOVWF   MAP             ; 
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00C6 3080           00309                 MOVLW   B'10000000'     ; Serial output in master mode
+00C7 00A7           00310                 MOVWF   DATAO           ; 
+00C8 22E2           00311                 CALL    WRBYTE_M        ; 
+00C9 3009           00312                 MOVLW   0X09            ; MAP: Interrupt 1 Register Mask
+00CA 00A4           00313                 MOVWF   MAP             ; 
+00CB 3006           00314                 MOVLW   B'00000110'     ; DETCM=1, EFTCM=1
+00CC 00A7           00315                 MOVWF   DATAO           ; 
+00CD 22E2           00316                 CALL    WRBYTE_M        ; 
+00CE 3011           00317                 MOVLW   0X11            ; MAP: Receive Error Mask (17)
+00CF 00A4           00318                 MOVWF   MAP             ; 
+00D0 301E           00319                 MOVLW   B'00011110'     ; Unmasking error bits
+00D1 00A7           00320                 MOVWF   DATAO           ; 
+00D2 22E2           00321                 CALL    WRBYTE_M        ; 
+00D3 0008           00322                 RETURN
+                    00323 
+0020                00324                 ORG 20H         ;BANK0 MEMORY 
+                    00325 ;***** VARIABLE DEFINITIONS
+0020                00326 FLAG            RES     1             ; Common flag bits register
+0021                00327 BIT_BUF         RES     1             ; Bit buffer
+0022                00328 ERCODE          RES     1             ; Error code (to indicate bus status)
+0023                00329 DEV_ADDR        RES     1             ; Stored data output register
+0024                00330 MAP             RES     1             ; Memory Address Pointer
+0025                00331 MASK            RES     1
+0026                00332 DATAI           RES     1             ; Stored data input register
+0027                00333 DATAO           RES     1             ; Stored data output register
+0028                00334 SLAVE           RES     1             ; Device address (1010xxx0)
+0029                00335 TXBUF           RES     1             ; TX buffer
+002A                00336 RXBUF           RES     1             ; RX buffer
+002B                00337 COUNT           RES     1             ; Bit counter
+002C                00338 TEMP            RES     1               ; Temporary storage
+002D                00339 ROW             RES     1               ; Keypad row
+002E                00340 NEW_KEY         RES     1               ; Storage for latest key
+002F                00341 OLD_KEY         RES     1               ; Storage for last key pressed
+0030                00342 DISPVAL         RES     1               ; Value displayed on LEDs
+0031                00343 TEMP1           RES     1               ; Scratchpad register
+0032                00344 TEMP_W          RES     1               ; Storage for W register
+0033                00345 TEMP_STAT       RES     1               ; Storage for STATUS register
+0034                00346 MODE            RES     1               ; MODE 
+0035                00347 TEST_RESULT     RES     1               ; storage of test lock result
+0036                00348 TMP_JMPTST      RES     1
+0037                00349 BCOUNT          RES     1
+0038                00350 BCOUNT_REG      RES     1
+0039                00351 BOUNCE_REG      RES     1
+003A                00352 B0_REF          RES     1
+003B                00353 B1_REF          RES     1
+003C                00354 B2_REF          RES     1
+003D                00355 B3_REF          RES     1
+003E                00356 B4_REF          RES     1
+003F                00357 TMP_B_REF       RES     1
+0040                00358 REFLED_FLASH_CNT RES    1
+0041                00359 SHUT_OFF_AES_CNT RES    1
+                    00360 
+                    00361 ;**************************************************************************************
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0100                00362                 ORG 100H        
+0100                00363 MAIN
+0100 0064           00364                 CLRWDT
+0101 21A6           00365                 CALL    TEST_LOCK_STATE
+0102 21FE           00366                 CALL    TEST_JMP_STATE
+0103 2107           00367                 CALL    REF_CHANNEL_STATUS
+0104 2139           00368                 CALL    MN_CHANNEL_STATUS
+                    00369 
+0105 238B           00370                 CALL    DELAY
+0106 2900           00371                 GOTO    MAIN            ; branch if not lock
+                    00372 
+                    00373 ;**************************************************************************************
+                    00374 ; This is routines that processing channel data in MN8420 and REF8420
+                    00375 ;**************************************************************************************
+                    00376 
+0107                00377 REF_CHANNEL_STATUS
+0107 1D20           00378                 BTFSS   FLAG,AUX_MODE   ; check if bypass mode then return
+0108 0008           00379                 RETURN
+0109 1A20           00380                 BTFSC   FLAG,REF_DE_YES
+010A 0008           00381                 RETURN
+010B 1E34           00382                 BTFSS   MODE,MODE_H1    ; If MODE_H1=0 (video) then return
+010C 292D           00383                 GOTO    REF_END
+                    00384 
+010D 3022           00385                 MOVLW   REF_SRC_ADR     ; Read interruption D-E in reference
+010E 00A3           00386                 MOVWF   DEV_ADDR                
+010F 3007           00387                 MOVLW   0X07            ; MAP: INTERRUPT REGISTER
+0110 00A4           00388                 MOVWF   MAP             ; 
+0111 22F1           00389                 CALL    RDBYTE_M        ;
+0112 1D26           00390                 BTFSS   DATAI,2         ; DETC interruption
+0113 0008           00391                 RETURN
+                    00392 
+0114 3020           00393                 MOVLW   0X20            ; MAP: REF8420 channel buffer byte 0 
+0115 00A4           00394                 MOVWF   MAP             ; 
+0116 22F1           00395                 CALL    RDBYTE_M        ;
+0117 0826           00396                 MOVF    DATAI,W
+0118 00BA           00397                 MOVWF   B0_REF 
+0119 3021           00398                 MOVLW   0X21            ; MAP: REF8420 channel buffer byte 1
+011A 00A4           00399                 MOVWF   MAP             ; 
+011B 22F1           00400                 CALL    RDBYTE_M        ;
+011C 0826           00401                 MOVF    DATAI,W
+011D 00BB           00402                 MOVWF   B1_REF 
+011E 3022           00403                 MOVLW   0X22            ; MAP: REF8420 channel buffer byte 2
+011F 00A4           00404                 MOVWF   MAP             ; 
+0120 22F1           00405                 CALL    RDBYTE_M        ;
+0121 0826           00406                 MOVF    DATAI,W
+0122 00BC           00407                 MOVWF   B2_REF 
+0123 3023           00408                 MOVLW   0X23            ; MAP: REF8420 channel buffer byte 3
+0124 00A4           00409                 MOVWF   MAP             ; 
+0125 22F1           00410                 CALL    RDBYTE_M        ;
+0126 0826           00411                 MOVF    DATAI,W
+0127 00BD           00412                 MOVWF   B3_REF 
+0128 3024           00413                 MOVLW   0X24            ; MAP: REF8420 channel buffer byte 4
+0129 00A4           00414                 MOVWF   MAP             ; 
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+012A 22F1           00415                 CALL    RDBYTE_M        ;
+012B 0826           00416                 MOVF    DATAI,W
+012C 00BE           00417                 MOVWF   B4_REF 
+                    00418 
+012D                00419 REF_END
+012D 1620           00420                 BSF     FLAG,REF_DE_YES
+                    00421 
+012E 3020           00422                 MOVLW   MN_SRC_ADR      ; 
+012F 00A3           00423                 MOVWF   DEV_ADDR                
+0130 3007           00424                 MOVLW   0X07            ; MAP: INTERRUPT REGISTER
+0131 00A4           00425                 MOVWF   MAP             ; 
+0132 22F1           00426                 CALL    RDBYTE_M        ; Clear interruption bits for MN8420
+0133 3012           00427                 MOVLW   0X12            ; MAP: Channel Status Data Buffer Control
+0134 00A4           00428                 MOVWF   MAP             ; 
+0135 3004           00429                 MOVLW   B'00000100'     ; DETCI=0, EFTCI=1 
+0136 00A7           00430                 MOVWF   DATAO           ; 
+0137 22E2           00431                 CALL    WRBYTE_M        ; 
+0138 0008           00432                 RETURN
+                    00433                 
+0139                00434 MN_CHANNEL_STATUS
+0139 1D20           00435                 BTFSS   FLAG,AUX_MODE   ; check if bypass mode then return
+013A 0008           00436                 RETURN
+013B 1E20           00437                 BTFSS   FLAG,REF_DE_YES
+013C 0008           00438                 RETURN
+013D 1AA0           00439                 BTFSC   FLAG,MN_DE_YES
+013E 2997           00440                 GOTO    MN_WT_EF_INT
+                    00441 
+013F 3020           00442                 MOVLW   MN_SRC_ADR      ; Wait interruption D-E in main
+0140 00A3           00443                 MOVWF   DEV_ADDR                
+0141 3007           00444                 MOVLW   0X07            ; MAP: INTERRUPT REGISTER
+0142 00A4           00445                 MOVWF   MAP             ; 
+0143 22F1           00446                 CALL    RDBYTE_M        ;
+0144 1D26           00447                 BTFSS   DATAI,2         ; DETC interruption
+0145 0008           00448                 RETURN
+                    00449                 
+0146 3020           00450                 MOVLW   0X20            ; MAP: MN8420 channel buffer 0 byte 
+0147 00A4           00451                 MOVWF   MAP             ; 
+0148 22F1           00452                 CALL    RDBYTE_M        ;
+0149 1BA6           00453                 BTFSC   DATAI,7         ;test if in main channel prof mode
+014A 2953           00454                 GOTO    MN_PROF_MODE
+014B 3012           00455                 MOVLW   0X12            ; MAP: Channel Status Data Buffer Control
+014C 00A4           00456                 MOVWF   MAP             ; 
+014D 3000           00457                 MOVLW   B'00000000'     ; DETCI=0, EFTCI=0 
+014E 00A7           00458                 MOVWF   DATAO           ; 
+014F 22E2           00459                 CALL    WRBYTE_M        ; 
+0150 12A0           00460                 BCF     FLAG,MN_DE_YES
+0151 1220           00461                 BCF     FLAG,REF_DE_YES
+0152 0008           00462                 RETURN
+                    00463 
+0153 16A0           00464 MN_PROF_MODE    BSF     FLAG,MN_DE_YES
+0154 3012           00465                 MOVLW   0X12            ; MAP: Channel Status Data Buffer Control
+0155 00A4           00466                 MOVWF   MAP             ; 
+0156 300C           00467                 MOVLW   B'00001100'     ; DETCI=1, EFTCI=1 
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0157 00A7           00468                 MOVWF   DATAO           ; 
+0158 22E2           00469                 CALL    WRBYTE_M        ; 
+                    00470 
+0159 3020           00471                 MOVLW   0X20            ; MAP: MN8420 channel buffer byte 0 
+015A 00A4           00472                 MOVWF   MAP             ; 
+015B 3003           00473                 MOVLW   B'00000011'     ; MASK
+015C 00A5           00474                 MOVWF   MASK
+015D 1A34           00475                 BTFSC   MODE,MODE_H1    ; If MODE_H1=1 (audio) then goto 
+015E 2962           00476                 GOTO    MN_AUD
+015F 1DB4           00477                 BTFSS   MODE,MODE_48_44
+0160 2981           00478                 GOTO    MN_SET_44K
+0161 297D           00479                 GOTO    MN_SET_48K
+                    00480 
+0162 1FBA           00481 MN_AUD          BTFSS   B0_REF,7        ; synh audio: test if it is prof mode or consumer
+0163 2967           00482                 GOTO    MN_AUD_CONSUM
+0164 083A           00483                 MOVF    B0_REF,W        ; PROCESSING PROFESSIONAL BYTES FROM REF
+0165 00A7           00484                 MOVWF   DATAO
+0166 2984           00485                 GOTO    MN_DTO
+0167                00486 MN_AUD_CONSUM                           ; PROCESSING CONSUMER BYTES FROM REF
+0167 083D           00487                 MOVF    B3_REF,W
+0168 39F0           00488                 ANDLW   0XF0
+0169 00BF           00489                 MOVWF   TMP_B_REF
+016A 3000           00490                 MOVLW   B'00000000'     ;44k1
+016B 023F           00491                 SUBWF   TMP_B_REF,W
+016C 1903           00492                 BTFSC   STATUS,Z
+016D 2981           00493                 GOTO    MN_SET_44K
+016E 3040           00494                 MOVLW   B'01000000'     ;48k
+016F 023F           00495                 SUBWF   TMP_B_REF,W
+0170 1903           00496                 BTFSC   STATUS,Z
+0171 297D           00497                 GOTO    MN_SET_48K
+0172 30C0           00498                 MOVLW   B'11000000'     ;32k
+0173 023F           00499                 SUBWF   TMP_B_REF,W
+0174 1903           00500                 BTFSC   STATUS,Z
+0175 2979           00501                 GOTO    MN_SET_32K
+0176 3000           00502                 MOVLW   B'00000000'     ; Sample rate not indicated
+0177 00A7           00503                 MOVWF   DATAO
+0178 2984           00504                 GOTO    MN_DTO
+0179                00505 MN_SET_32K
+0179 3003           00506                 MOVLW   B'00000011'     ; sample rate 32K
+017A 00A7           00507                 MOVWF   DATAO
+017B 22D9           00508                 CALL    MDFBYTE_M
+017C 2984           00509                 GOTO    MN_DTO
+017D                00510 MN_SET_48K
+017D 3001           00511                 MOVLW   B'00000001'     ; sample rate 48K
+017E 00A7           00512                 MOVWF   DATAO
+017F 22D9           00513                 CALL    MDFBYTE_M
+0180 2984           00514                 GOTO    MN_DTO
+                    00515 
+0181 3002           00516 MN_SET_44K      MOVLW   B'00000010'     ; sample rate 44K
+0182 00A7           00517                 MOVWF   DATAO
+0183 2984           00518                 GOTO    MN_DTO
+                    00519 
+0184                00520 MN_DTO
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0184 22D9           00521                 CALL    MDFBYTE_M       ; refresh sample rate   
+0185 3022           00522                 MOVLW   0X22            ; MAP: MN8420 channel buffer (byte 2)
+0186 00A4           00523                 MOVWF   MAP             ; 
+0187 1C34           00524                 BTFSS   MODE,MODE_20_24 ;0=20bit , 1=24bit
+0188 3030           00525                 MOVLW   B'00110000'
+0189 1834           00526                 BTFSC   MODE,MODE_20_24 ;0=20bit , 1=24bit
+018A 3034           00527                 MOVLW   B'00110100'
+018B 00A7           00528                 MOVWF   DATAO
+018C 30FC           00529                 MOVLW   B'11111100'     ; MASK
+018D 00A5           00530                 MOVWF   MASK
+018E 22D9           00531                 CALL    MDFBYTE_M       ; refresh data width
+                    00532 
+018F 3007           00533                 MOVLW   0X07            ; MAP: INTERRUPT REGISTER 
+0190 00A4           00534                 MOVWF   MAP             ; 
+0191 22F1           00535                 CALL    RDBYTE_M        ; Clear interrupt status register
+0192 3012           00536                 MOVLW   0X12            ; MAP: Channel Status Data Buffer Control
+0193 00A4           00537                 MOVWF   MAP             ; 
+0194 3008           00538                 MOVLW   B'00001000'     ; DETCI=1, EFTCI=0 
+0195 00A7           00539                 MOVWF   DATAO           ; 
+0196 22E2           00540                 CALL    WRBYTE_M        ; 
+                    00541 
+0197                00542 MN_WT_EF_INT
+0197 3020           00543                 MOVLW   MN_SRC_ADR      ; 
+0198 00A3           00544                 MOVWF   DEV_ADDR                
+0199 3007           00545                 MOVLW   0X07            ; MAP: INTERRUPT REGISTER
+019A 00A4           00546                 MOVWF   MAP             ; 
+019B 22F1           00547                 CALL    RDBYTE_M        ;
+019C 1CA6           00548                 BTFSS   DATAI,1         ; EFTC interruption
+019D 0008           00549                 RETURN  
+                    00550 
+019E 3012           00551                 MOVLW   0X12            ; MAP: Channel Status Data Buffer Control
+019F 00A4           00552                 MOVWF   MAP             ; 
+01A0 3004           00553                 MOVLW   B'00000100'     ; DETCI=0, EFTCI=1 
+01A1 00A7           00554                 MOVWF   DATAO           ; 
+01A2 22E2           00555                 CALL    WRBYTE_M        ; 
+01A3 12A0           00556                 BCF     FLAG,MN_DE_YES
+01A4 1220           00557                 BCF     FLAG,REF_DE_YES
+01A5 0008           00558                 RETURN
+                    00559 
+                    00560 ;**************************************************************************************
+                    00561 ; This is routine that check LOCK state and switch main 8420 to bypass or aux mode 
+                    00562 ;**************************************************************************************
+01A6                00563 TEST_LOCK_STATE
+01A6 3022           00564                 MOVLW   REF_SRC_ADR     ; Read error word from REF
+01A7 00A3           00565                 MOVWF   DEV_ADDR                
+01A8 3010           00566                 MOVLW   0X10            ; MAP: Receive Error (16)
+01A9 00A4           00567                 MOVWF   MAP             ; 
+01AA 22F1           00568                 CALL    RDBYTE_M        ;
+                    00569 
+01AB 11A0           00570                 BCF     FLAG,REF_LOCK_YES
+01AC 1E26           00571                 BTFSS   DATAI,4 
+01AD 15A0           00572                 BSF     FLAG,REF_LOCK_YES
+01AE 1A34           00573                 BTFSC   MODE,MODE_H1    ; If MODE_H1=0 (video) then test for lock
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 12
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+01AF 29B2           00574                 GOTO    TST_MN_LCK      
+01B0 1D07           00575                 BTFSS   PORTC,LOCKED
+01B1 11A0           00576                 BCF     FLAG,REF_LOCK_YES
+                    00577 
+01B2 3020           00578 TST_MN_LCK      MOVLW   MN_SRC_ADR      ; Read error word from MAIN     
+01B3 00A3           00579                 MOVWF   DEV_ADDR                
+01B4 3010           00580                 MOVLW   0X10            ; MAP: Receive Error (16)
+01B5 00A4           00581                 MOVWF   MAP             ; 
+01B6 22F1           00582                 CALL    RDBYTE_M        ;
+                    00583 
+01B7 1386           00584                 BCF     PORTB,LED_ERROR
+01B8 1926           00585                 BTFSC   DATAI,2         ; confidence
+01B9 1786           00586                 BSF     PORTB,LED_ERROR
+01BA 18A6           00587                 BTFSC   DATAI,1         ; biphase error
+01BB 1786           00588                 BSF     PORTB,LED_ERROR
+01BC 1306           00589                 BCF     PORTB,LED_AUDIO_LOCK
+                    00590 
+01BD 1706           00591                 BSF     PORTB,LED_AUDIO_LOCK    ; suppose that MN lock = Ok
+01BE 1A26           00592                 BTFSC   DATAI,4                 ; TEST FOR MN LOCK
+01BF 29C7           00593                 GOTO    TLS_NO_MN_LCK           
+01C0 1FA0           00594                 BTFSS   FLAG,MN_AES_OUTPUT_OFF  ; MN lock=yes
+01C1 29CD           00595                 GOTO    TLS_NEXT                ; MN lock=yes, FLAG MN_AES_OUTPUT_OFF=0
+01C2 0BC1           00596                 DECFSZ  SHUT_OFF_AES_CNT,F      ; MN lock=yes, FLAG MN_AES_OUTPUT_OFF=1 
+01C3 29CD           00597                 GOTO    TLS_NEXT                
+01C4 2269           00598                 CALL    SHUT_ON_AES_OUTPUT      ; switch on AES output  
+01C5 13A0           00599                 BCF     FLAG,MN_AES_OUTPUT_OFF  
+01C6 29CD           00600                 GOTO    TLS_NEXT                
+01C7                00601 TLS_NO_MN_LCK
+01C7 1306           00602                 BCF     PORTB,LED_AUDIO_LOCK    ; MN lock=no
+01C8 3010           00603                 MOVLW   AES_OUTPUT_CNT_NUM
+01C9 00C1           00604                 MOVWF   SHUT_OFF_AES_CNT
+01CA 1FA0           00605                 BTFSS   FLAG,MN_AES_OUTPUT_OFF          
+01CB 225F           00606                 CALL    SHUT_OFF_AES_OUTPUT     ; MN lock=no, FLAG MN_AES_OUTPUT_OFF=0
+01CC 17A0           00607                 BSF     FLAG,MN_AES_OUTPUT_OFF  ; MN lock=no, FLAG MN_AES_OUTPUT_OFF=1
+                    00608 
+01CD                00609 TLS_NEXT
+01CD 1820           00610                 BTFSC   FLAG,ERR_1      ; if error occured in I2C protocol then restart
+01CE 2800           00611                 GOTO    START
+                    00612 
+01CF 3001           00613                 MOVLW   0X01            ; MAP: Miscellaneous Control 1 (1)
+01D0 00A4           00614                 MOVWF   MAP             ; 
+01D1 1DA6           00615                 BTFSS   DATAI,3 
+01D2 3000           00616                 MOVLW   B'00000000'
+01D3 19A6           00617                 BTFSC   DATAI,3 
+01D4 3040           00618                 MOVLW   B'01000000'
+01D5 00A7           00619                 MOVWF   DATAO
+01D6 3040           00620                 MOVLW   B'01000000'     ; MASK
+01D7 00A5           00621                 MOVWF   MASK
+01D8 22D9           00622                 CALL    MDFBYTE_M       ; refresh Validity bit
+                    00623 
+01D9 1934           00624                 BTFSC   MODE, MODE_SRC          ; if MODE_SRC=1 (No SRC) then make ref LED to flash and re
+                          turn
+01DA 29EB           00625                 GOTO    MK_REF_FLASH
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 13
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00626 
+01DB 1DA0           00627                 BTFSS   FLAG,REF_LOCK_YES
+01DC 1286           00628                 BCF     PORTB,LED_REF_LOCK
+01DD 19A0           00629                 BTFSC   FLAG,REF_LOCK_YES
+01DE 1686           00630                 BSF     PORTB,LED_REF_LOCK
+                    00631 
+01DF 19A0           00632                 BTFSC   FLAG,REF_LOCK_YES
+01E0 29E6           00633                 GOTO    REF_LCK_YES
+                    00634 
+01E1 1D20           00635                 BTFSS   FLAG,AUX_MODE           ; REFLOCK=No 
+01E2 0008           00636                 RETURN                          ; REFLOCK=No & AUX MODE=0 
+01E3 1120           00637 RST_AUX_MODE    BCF     FLAG,AUX_MODE           ; REFLOCK=No & AUX MODE=1       (reset AUX mode)
+01E4 2273           00638                 CALL    SET_MAIN8420_BYPASS     
+01E5 0008           00639                 RETURN
+01E6 1920           00640 REF_LCK_YES     BTFSC   FLAG,AUX_MODE           ; REFLOCK=Yes 
+01E7 0008           00641                 RETURN                          ; REFLOCK=Yes & AUX MODE=1 
+01E8 1520           00642 SET_AUX_MODE    BSF     FLAG,AUX_MODE           ; REFLOCK=Yes & AUX MODE=0      (set AUX mode)
+01E9 2286           00643                 CALL    SET_MAIN8420_AUX_SYNH
+01EA 0008           00644                 RETURN
+                    00645 
+01EB                00646 MK_REF_FLASH                                    ; This is for make ref LED flash
+01EB 1286           00647                 BCF     PORTB,LED_REF_LOCK
+01EC 1DA0           00648                 BTFSS   FLAG, REF_LOCK_YES
+01ED 0008           00649                 RETURN
+                    00650 
+01EE 1B20           00651                 BTFSC   FLAG, REF_FLASH_TGL
+01EF 29F7           00652                 GOTO    MK_REF_FL_ON
+                    00653 
+01F0 1286           00654                 BCF     PORTB, LED_REF_LOCK
+01F1 0BC0           00655                 DECFSZ  REFLED_FLASH_CNT,F
+01F2 0008           00656                 RETURN
+01F3 1720           00657                 BSF     FLAG, REF_FLASH_TGL
+01F4 3010           00658                 MOVLW   REF_LED_FL_DELAY
+01F5 00C0           00659                 MOVWF   REFLED_FLASH_CNT
+                    00660 
+01F6 0008           00661                 RETURN
+01F7                00662 MK_REF_FL_ON
+01F7 1686           00663                 BSF     PORTB,LED_REF_LOCK
+01F8 0BC0           00664                 DECFSZ  REFLED_FLASH_CNT,F
+01F9 0008           00665                 RETURN
+01FA 1320           00666                 BCF     FLAG, REF_FLASH_TGL
+01FB 3010           00667                 MOVLW   REF_LED_FL_DELAY
+01FC 00C0           00668                 MOVWF   REFLED_FLASH_CNT
+01FD 0008           00669                 RETURN
+                    00670 
+                    00671 ;**************************************************************************************
+                    00672 ; This is routine that check JMP state, debounce and change mode 
+                    00673 ;**************************************************************************************
+01FE                00674 TEST_JMP_STATE
+01FE 18A0           00675                 BTFSC   FLAG,DEBOUNCE_ON        ;Test if waiting for closure or releas
+01FF 2A0D           00676                 GOTO    PROCESSING
+                    00677 
+0200 0805           00678                 MOVF    PORTA,W
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 14
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0201 391F           00679                 ANDLW   0X1F
+0202 00B6           00680                 MOVWF   TMP_JMPTST
+0203 0234           00681                 SUBWF   MODE,W
+0204 1903           00682                 BTFSC   STATUS,Z
+0205 0008           00683                 RETURN  
+                    00684 
+0206 14A0           00685                 BSF     FLAG,DEBOUNCE_ON
+0207                00686 BOUNCESET       
+0207 0836           00687                 MOVF    TMP_JMPTST,W
+0208 391F           00688                 ANDLW   0X1F
+0209 00B9           00689                 MOVWF   BOUNCE_REG
+020A 3008           00690 RESET_BCOUNT    MOVLW   BCOUNT_NUM      ;Set bounce counter
+020B 00B7           00691                 MOVWF   BCOUNT
+020C 0008           00692                 RETURN  
+                    00693 
+020D                00694 PROCESSING      
+020D 0805           00695                 MOVF    PORTA,W
+020E 391F           00696                 ANDLW   0X1F
+020F 0239           00697                 SUBWF   BOUNCE_REG,W
+0210 1D03           00698                 BTFSS   STATUS,Z
+0211 2A37           00699                 GOTO    OUTSIDE
+                    00700 
+0212 0BB7           00701                 DECFSZ  BCOUNT,F
+0213 0008           00702                 RETURN          
+                    00703 
+0214 0839           00704                 MOVF    BOUNCE_REG,W
+0215 0634           00705                 XORWF   MODE,W
+0216 00B6           00706                 MOVWF   TMP_JMPTST      ; bits=1 indicate what JMP were changed
+0217 0839           00707                 MOVF    BOUNCE_REG,W
+0218 00B4           00708                 MOVWF   MODE
+                    00709 
+0219 1C36           00710                 BTFSS   TMP_JMPTST,MODE_20_24   
+021A 2A1F           00711                 GOTO    SW_NEXT0
+021B 1834           00712                 BTFSC   MODE, MODE_20_24        ;0=20bit , 1=24bit
+021C 22B2           00713                 CALL    SET_MAIN8420_24BIT
+021D 1C34           00714                 BTFSS   MODE, MODE_20_24
+021E 22AA           00715                 CALL    SET_MAIN8420_20BIT
+021F                00716 SW_NEXT0
+021F 1DB6           00717                 BTFSS   TMP_JMPTST,MODE_48_44   
+0220 2A25           00718                 GOTO    SW_NEXT1
+0221 19B4           00719                 BTFSC   MODE, MODE_48_44        ;0=48k , 1=44k
+0222 223F           00720                 CALL    SET_ML6431_44
+0223 1DB4           00721                 BTFSS   MODE, MODE_48_44
+0224 2239           00722                 CALL    SET_ML6431_48
+0225                00723 SW_NEXT1
+0225 1CB6           00724                 BTFSS   TMP_JMPTST,MODE_DITHER
+0226 2A2B           00725                 GOTO    SW_NEXT2
+0227 18B4           00726                 BTFSC   MODE, MODE_DITHER       ;0=dither_on ,1=dither_off 
+0228 22A2           00727                 CALL    SET_MAIN8420_DITHER_OFF
+0229 1CB4           00728                 BTFSS   MODE, MODE_DITHER
+022A 229A           00729                 CALL    SET_MAIN8420_DITHER_ON
+022B                00730 SW_NEXT2
+022B 1E36           00731                 BTFSS   TMP_JMPTST,MODE_H1
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 15
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+022C 2A31           00732                 GOTO    SW_NEXT3
+022D 1A34           00733                 BTFSC   MODE, MODE_H1           ;0=video, 1=audio
+022E 2245           00734                 CALL    SET_REF8420_AUDIO
+022F 1E34           00735                 BTFSS   MODE, MODE_H1
+0230 2252           00736                 CALL    SET_REF8420_VIDEO
+0231                00737 SW_NEXT3
+0231 1D36           00738                 BTFSS   TMP_JMPTST,MODE_SRC     
+0232 2A37           00739                 GOTO    OUTSIDE
+0233 1934           00740                 BTFSC   MODE, MODE_SRC          ;0=SRC_on, 1=SRC_off
+0234 21E3           00741                 CALL    RST_AUX_MODE
+0235 1D34           00742                 BTFSS   MODE, MODE_SRC          
+0236 21E8           00743                 CALL    SET_AUX_MODE
+                    00744 
+0237 10A0           00745 OUTSIDE         BCF     FLAG,DEBOUNCE_ON
+0238 0008           00746                 RETURN
+                    00747 
+                    00748 ;*******************************************************************
+                    00749 ; set CHIPS routines
+                    00750 ;******************************************************************* 
+                    00751 
+                    00752 ;----- set ML6431 ---------------------------------------
+0239                00753 SET_ML6431_48 
+0239 30B2           00754                 MOVLW   ML6431_ADR      ; Address and  READ mode
+023A 00A3           00755                 MOVWF   DEV_ADDR                
+023B 3080           00756                 MOVLW   0X80            ; 48K
+023C 00A7           00757                 MOVWF   DATAO           ; 
+023D 22BA           00758                 CALL    WRBYTE          ; Output byte 
+023E 0008           00759                 RETURN
+023F                00760 SET_ML6431_44
+023F 30B2           00761                 MOVLW   ML6431_ADR      ; Address and  READ mode
+0240 00A3           00762                 MOVWF   DEV_ADDR                
+0241 3081           00763                 MOVLW   0X81            ; 44K
+0242 00A7           00764                 MOVWF   DATAO           ; 
+0243 22BA           00765                 CALL    WRBYTE          ; Output byte 
+0244 0008           00766                 RETURN
+                    00767                 
+                    00768                 ;----- set reference CS8420 --------------------------------
+0245                00769 SET_REF8420_AUDIO
+0245 3022           00770                 MOVLW   REF_SRC_ADR     ; I2C Address
+0246 00A3           00771                 MOVWF   DEV_ADDR                
+0247 3003           00772                 MOVLW   0X03            ; MAP: DATAFLOW CNTRL
+0248 00A4           00773                 MOVWF   MAP             ; 
+0249 3055           00774                 MOVLW   B'01010101'     ; AES input
+024A 00A7           00775                 MOVWF   DATAO           ; 
+024B 22E2           00776                 CALL    WRBYTE_M        ; 
+024C 3004           00777                 MOVLW   0X04            ; MAP: CLOCKFLOW CNTRL
+024D 00A4           00778                 MOVWF   MAP             ; 
+024E 3049           00779                 MOVLW   B'01001001'     ; AES input
+024F 00A7           00780                 MOVWF   DATAO           ; 
+0250 22E2           00781                 CALL    WRBYTE_M        ; 
+0251 0008           00782                 RETURN
+0252                00783 SET_REF8420_VIDEO
+0252 3022           00784                 MOVLW   REF_SRC_ADR     ; I2C Address
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 16
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0253 00A3           00785                 MOVWF   DEV_ADDR                
+0254 3003           00786                 MOVLW   0X03            ; MAP: DATAFLOW CNTRL
+0255 00A4           00787                 MOVWF   MAP             ; 
+0256 304A           00788                 MOVLW   B'01001010'     ; Serial input
+0257 00A7           00789                 MOVWF   DATAO           ; 
+0258 22E2           00790                 CALL    WRBYTE_M        ; 
+0259 3004           00791                 MOVLW   0X04            ; MAP: CLOCKFLOW CNTRL
+025A 00A4           00792                 MOVWF   MAP             ; 
+025B 3048           00793                 MOVLW   B'01001000'     ; Serial input
+025C 00A7           00794                 MOVWF   DATAO           ; 
+025D 22E2           00795                 CALL    WRBYTE_M        ; 
+025E 0008           00796                 RETURN
+                    00797 
+                    00798                 ;----- set main CS8420 ---------------------------------------
+025F                00799 SHUT_OFF_AES_OUTPUT                     ; AES transmitter of MN 8420 switch off
+025F 3020           00800                 MOVLW   MN_SRC_ADR      ; I2C Address
+0260 00A3           00801                 MOVWF   DEV_ADDR                
+0261 3003           00802                 MOVLW   0X03            ; MAP: Data Flow Control (3)
+0262 00A4           00803                 MOVWF   MAP             ; 
+0263 3040           00804                 MOVLW   B'01000000'     ; TXOFF=1
+0264 00A7           00805                 MOVWF   DATAO
+0265 3040           00806                 MOVLW   B'01000000'     ; MASK
+0266 00A5           00807                 MOVWF   MASK
+0267 22D9           00808                 CALL    MDFBYTE_M
+0268 0008           00809                 RETURN
+                    00810 
+0269                00811 SHUT_ON_AES_OUTPUT                      ; AES transmitter of MN 8420 switch on
+0269 3020           00812                 MOVLW   MN_SRC_ADR      ; I2C Address
+026A 00A3           00813                 MOVWF   DEV_ADDR                
+026B 3003           00814                 MOVLW   0X03            ; MAP: Data Flow Control (3)
+026C 00A4           00815                 MOVWF   MAP             ; 
+026D 3000           00816                 MOVLW   B'00000000'     ; TXOFF=0
+026E 00A7           00817                 MOVWF   DATAO
+026F 3040           00818                 MOVLW   B'01000000'     ; MASK
+0270 00A5           00819                 MOVWF   MASK
+0271 22D9           00820                 CALL    MDFBYTE_M
+0272 0008           00821                 RETURN
+                    00822 
+0273                00823 SET_MAIN8420_BYPASS
+0273 3020           00824                 MOVLW   MN_SRC_ADR      ; I2C Address
+0274 00A3           00825                 MOVWF   DEV_ADDR                
+0275 3003           00826                 MOVLW   0X03            ; MAP: DATAFLOW CNTRL
+0276 00A4           00827                 MOVWF   MAP             ; 
+0277 3015           00828                 MOVLW   B'00010101'     ; AES input
+0278 00A7           00829                 MOVWF   DATAO           ; 
+0279 30BF           00830                 MOVLW   B'10111111'     ; MASK
+027A 00A5           00831                 MOVWF   MASK
+027B 22D9           00832                 CALL    MDFBYTE_M
+027C 3004           00833                 MOVLW   0X04            ; MAP: CLOCKFLOW CNTRL
+027D 00A4           00834                 MOVWF   MAP             ; 
+027E 3049           00835                 MOVLW   B'01001001'     ; AES input
+027F 00A7           00836                 MOVWF   DATAO           ; 
+0280 22E2           00837                 CALL    WRBYTE_M        ; 
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 17
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0281 3012           00838                 MOVLW   0X12            ; MAP: Channel Status Data Buffer Control
+0282 00A4           00839                 MOVWF   MAP             ; 
+0283 3000           00840                 MOVLW   B'00000000'     ; DETCI=0, EFTCI=0 
+0284 00A7           00841                 MOVWF   DATAO           ; 
+0285 0008           00842                 RETURN
+0286                00843 SET_MAIN8420_AUX_SYNH
+0286 3020           00844                 MOVLW   MN_SRC_ADR      ; I2C Address
+0287 00A3           00845                 MOVWF   DEV_ADDR                
+0288 3003           00846                 MOVLW   0X03            ; MAP: DATAFLOW CNTRL
+0289 00A4           00847                 MOVWF   MAP             ; 
+028A 3001           00848                 MOVLW   B'00000001'     ; AES input
+028B 00A7           00849                 MOVWF   DATAO           ; 
+028C 30BF           00850                 MOVLW   B'10111111'     ; MASK
+028D 00A5           00851                 MOVWF   MASK
+028E 22D9           00852                 CALL    MDFBYTE_M
+028F 3004           00853                 MOVLW   0X04            ; MAP: CLOCKFLOW CNTRL
+0290 00A4           00854                 MOVWF   MAP             ; 
+0291 3041           00855                 MOVLW   B'01000001'     ; AES input
+0292 00A7           00856                 MOVWF   DATAO           ; 
+0293 22E2           00857                 CALL    WRBYTE_M        ; 
+0294 3012           00858                 MOVLW   0X12            ; MAP: Channel Status Data Buffer Control
+0295 00A4           00859                 MOVWF   MAP             ; 
+0296 3000           00860                 MOVLW   B'00000000'     ; DETCI=0, EFTCI=0 
+0297 00A7           00861                 MOVWF   DATAO           ; 
+0298 22E2           00862                 CALL    WRBYTE_M        ; 
+0299 0008           00863                 RETURN
+029A                00864 SET_MAIN8420_DITHER_ON
+029A 3020           00865                 MOVLW   MN_SRC_ADR      ; I2C Address
+029B 00A3           00866                 MOVWF   DEV_ADDR                
+029C 3001           00867                 MOVLW   0X01            ; MAP: Misc CNTRL1 
+029D 00A4           00868                 MOVWF   MAP             ; 
+029E 3000           00869                 MOVLW   B'00000000'     ; Dither on
+029F 00A7           00870                 MOVWF   DATAO           ; 
+02A0 22E2           00871                 CALL    WRBYTE_M        ; 
+02A1 0008           00872                 RETURN
+02A2                00873 SET_MAIN8420_DITHER_OFF
+02A2 3020           00874                 MOVLW   MN_SRC_ADR      ; I2C Address
+02A3 00A3           00875                 MOVWF   DEV_ADDR                
+02A4 3001           00876                 MOVLW   0X01            ; MAP: Misc CNTRL1 
+02A5 00A4           00877                 MOVWF   MAP             ; 
+02A6 3008           00878                 MOVLW   B'00001000'     ; Dither off
+02A7 00A7           00879                 MOVWF   DATAO           ; 
+02A8 22E2           00880                 CALL    WRBYTE_M        ; 
+02A9 0008           00881                 RETURN
+02AA                00882 SET_MAIN8420_20BIT
+02AA 3020           00883                 MOVLW   MN_SRC_ADR      ; I2C Address
+02AB 00A3           00884                 MOVWF   DEV_ADDR                
+02AC 3006           00885                 MOVLW   0X06            ; MAP: Serial Output Data format 
+02AD 00A4           00886                 MOVWF   MAP             ; 
+02AE 3090           00887                 MOVLW   B'10010000'     ; Serial Output in Master mode, 20 bit  
+02AF 00A7           00888                 MOVWF   DATAO           ; 
+02B0 22E2           00889                 CALL    WRBYTE_M        ; 
+02B1 0008           00890                 RETURN
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 18
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+02B2                00891 SET_MAIN8420_24BIT
+02B2 3020           00892                 MOVLW   MN_SRC_ADR      ; I2C Address
+02B3 00A3           00893                 MOVWF   DEV_ADDR                
+02B4 3006           00894                 MOVLW   0X06            ; MAP: Serial Output Data format 
+02B5 00A4           00895                 MOVWF   MAP             ; 
+02B6 3080           00896                 MOVLW   B'10000000'     ; Serial Output in Master mode, 20 bit
+02B7 00A7           00897                 MOVWF   DATAO           ; 
+02B8 22E2           00898                 CALL    WRBYTE_M        ; 
+02B9 0008           00899                 RETURN
+                    00900 
+                    00901 ;*****************************************************************************
+                    00902 ;       BYTE-WRITE, write one byte to I2C (Master Mode) without ack.
+                    00903 ;-----------------------------------------------------------------------------
+                    00904 ;       Input   :       DEV_ADDR        = device address (1010xxx0)
+                    00905 ;                       DATAO           = data to be written
+                    00906 ;       Output  :       Data written to I2C device
+                    00907 ;*****************************************************************************
+02BA                00908 WRBYTE
+02BA 1283           00909                 BCF STATUS,RP0
+02BB 0823           00910                 MOVF    DEV_ADDR,W      ; Send DEV_ADDR 
+02BC 00A9           00911                 MOVWF   TXBUF           ;  to TX buffer
+02BD 1029           00912                 BCF     TXBUF,0         ; make sure that this is write operation
+02BE 2367           00913                 CALL    BSTART          ; Generate START bit
+02BF 22C5           00914                 CALL    TX_WA           ; Output SLAVE data address
+02C0 0827           00915                 MOVF    DATAO,W         ; Move DATAO
+02C1 00A9           00916                 MOVWF   TXBUF           ;  into transmit buffer
+02C2 22C5           00917                 CALL    TX_WA           ; Output DATA and detect acknowledgement
+02C3 2375           00918                 CALL    BSTOP           ; Generate STOP bit
+02C4 0008           00919                 RETURN
+                    00920 
+                    00921 ;-----------------------------------------------------------------------------
+                    00922 ;       TRANSMIT 8 data bits without acknowledge bit check
+                    00923 ;-----------------------------------------------------------------------------
+                    00924 ;       Input   :       TXBUF
+                    00925 ;       Output  :       Data X'mitted to BIT_BUF device
+                    00926 ;-----------------------------------------------------------------------------
+02C5                00927 TX_WA
+02C5 1283           00928                 BCF STATUS,RP0
+02C6 3008           00929                 MOVLW   .8
+02C7 00AB           00930                 MOVWF   COUNT
+02C8                00931 TXLP_WA
+02C8 1321           00932                 BCF     BIT_BUF,DO       ; Shift data bit out.
+02C9 1BA9           00933                 BTFSC   TXBUF,7         ; If shifted bit = 0, data bit = 0
+02CA 1721           00934                 BSF     BIT_BUF,DO       ; Otherwise data bit = 1
+02CB 2346           00935                 CALL    BITOUT          ; Serial data out
+02CC 1283           00936                 BCF STATUS,RP0
+02CD 0DA9           00937                 RLF     TXBUF, F        ; Rotate TXBUF left
+02CE 1C03           00938                 BTFSS   3,0             ; f(6) ---> f(7)
+02CF 1029           00939                 BCF     TXBUF,0         ; f(7) ---> carry
+02D0 1803           00940                 BTFSC   3,0             ; carry ---> f(0)
+02D1 1429           00941                 BSF     TXBUF,0
+02D2 0BAB           00942                 DECFSZ  COUNT, F        ; 8 bits done?
+02D3 2AC8           00943                 GOTO    TXLP_WA         ; No.
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 19
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+02D4 232F           00944                 CALL    BITIN           ; Read acknowledge bit
+02D5 1283           00945                 BCF STATUS,RP0
+02D6 3003           00946                 MOVLW   3
+                    00947 ;               btfsc   BIT_BUF,DI       ; Check for acknowledgement
+                    00948 ;               call    ERR             ; No acknowledge from device
+02D7 1283           00949                 BCF STATUS,RP0
+02D8 3400           00950                 RETLW   0
+                    00951 
+                    00952 ;-----------------------------------------------------------------------------
+                    00953 ;       MODIFY BYTE (READ-WRITE), 
+                    00954 ;-----------------------------------------------------------------------------
+                    00955 ;       Input   :       DEV_ADDR        = device address (1010xxx0)
+                    00956 ;                       MAP             = destination address
+                    00957 ;                       MASK            = mask for modifying bits
+                    00958 ;                       DATAO           = data to be written
+                    00959 ;                       DATAI           = temporary used for read data
+                    00960 ;       Output  :       Modify byte
+                    00961 ;-----------------------------------------------------------------------------
+02D9                00962 MDFBYTE_M
+02D9 22F1           00963                 CALL    RDBYTE_M        ;
+02DA 0925           00964                 COMF    MASK,W
+02DB 05A6           00965                 ANDWF   DATAI,F
+02DC 0825           00966                 MOVF    MASK,W          ; 
+02DD 0527           00967                 ANDWF   DATAO,W
+02DE 0426           00968                 IORWF   DATAI,W
+02DF 00A7           00969                 MOVWF   DATAO
+02E0 22E2           00970                 CALL    WRBYTE_M        ;
+02E1 0008           00971                 RETURN
+                    00972 
+                    00973 ;-----------------------------------------------------------------------------
+                    00974 ;       BYTE-WRITE, write MAP byte and one DATA byte to I2C (Master Mode)
+                    00975 ;-----------------------------------------------------------------------------
+                    00976 ;       Input   :       DEV_ADDR        = device address (1010xxx0)
+                    00977 ;                       MAP             = destination address
+                    00978 ;                       DATAO           = data to be written
+                    00979 ;       Output  :       Data written to I2C device
+                    00980 ;-----------------------------------------------------------------------------
+02E2                00981 WRBYTE_M
+02E2 1283           00982                 BCF STATUS,RP0
+02E3 0823           00983                 MOVF    DEV_ADDR,W      ; Send DEV_ADDR 
+02E4 00A9           00984                 MOVWF   TXBUF           ;  to TX buffer
+02E5 1029           00985                 BCF     TXBUF,0         ; make sure that this is write operation
+02E6 2367           00986                 CALL    BSTART          ; Generate START bit
+02E7 2319           00987                 CALL    TX              ; Output SLAVE data address
+02E8 1283           00988                 BCF     STATUS,RP0
+02E9 0824           00989                 MOVF    MAP,W           ; Move MAP
+02EA 00A9           00990                 MOVWF   TXBUF           ;  into transmit buffer
+02EB 2319           00991                 CALL    TX              ; Output DATA and detect acknowledgement
+02EC 0827           00992                 MOVF    DATAO,W         ; Move DATAO
+02ED 00A9           00993                 MOVWF   TXBUF           ;  into transmit buffer
+02EE 2319           00994                 CALL    TX              ; Output DATA and detect acknowledgement
+02EF 2375           00995                 CALL    BSTOP           ; Generate STOP bit
+02F0 0008           00996                 RETURN
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 20
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00997 
+                    00998 ;-----------------------------------------------------------------------------
+                    00999 ;       BYTE-READ, write MAP byte and read one byte from I2C (Master Mode)
+                    01000 ;-----------------------------------------------------------------------------
+                    01001 ;       Input   :       DEV_ADDR        = device address (1010xxx0)
+                    01002 ;                       MAP             = destination address
+                    01003 ;                       DATAI           = data to be read
+                    01004 ;       Output  :       Data readen from I2C device
+                    01005 ;-----------------------------------------------------------------------------
+02F1                01006 RDBYTE_M
+02F1 1283           01007                 BCF STATUS,RP0
+02F2 0823           01008                 MOVF    DEV_ADDR,W      ; Move SLAVE address
+02F3 00A9           01009                 MOVWF   TXBUF           ;  into buffer (R/W = 0)
+02F4 1029           01010                 BCF     TXBUF,0         ; make sure that next MAP byte will be written
+02F5 2367           01011                 CALL    BSTART          ; Generate START bit
+02F6 2319           01012                 CALL    TX              ; Output SLAVE address. Check ACK.
+02F7 1283           01013                 BCF STATUS,RP0
+02F8 0824           01014                 MOVF    MAP,W           ; Put slave data address into
+02F9 00A9           01015                 MOVWF   TXBUF           ;  Xmit buffer
+02FA 2319           01016                 CALL    TX              ; Output WORD address. Check ACK.
+02FB 2375           01017                 CALL    BSTOP           ; Generate STOP bit
+                    01018 
+02FC 0823           01019                 MOVF    DEV_ADDR,W      ; Move SLAVE address
+02FD 00A9           01020                 MOVWF   TXBUF           ;  into buffer (R/W = 0)
+02FE 1429           01021                 BSF     TXBUF,0         ; make sure that next MAP byte will be written
+02FF 2367           01022                 CALL    BSTART          ; START READ
+0300 2319           01023                 CALL    TX              ; Output SLAVE address
+0301 2307           01024                 CALL    RX              ; READ in data and acknowledge
+0302 2375           01025                 CALL    BSTOP           ; Generate STOP bit
+0303 1283           01026                 BCF STATUS,RP0
+0304 082A           01027                 MOVF    RXBUF,W         ; Save data from buffer
+0305 00A6           01028                 MOVWF   DATAI           ; to DATAI file.
+0306 0008           01029                 RETURN
+                    01030 
+                    01031 ;-----------------------------------------------------------------------------
+                    01032 ;       RECEIVE eight data bits subroutine
+                    01033 ;-----------------------------------------------------------------------------
+                    01034 ;       Input   :       None
+                    01035 ;       Output  :       RXBUF = 8-bit data received
+                    01036 ;-----------------------------------------------------------------------------
+0307                01037 RX
+0307 1283           01038                 BCF STATUS,RP0
+0308 3008           01039                 MOVLW   .8              ; 8 bits of data
+0309 00AB           01040                 MOVWF   COUNT
+030A 01AA           01041                 CLRF    RXBUF
+030B                01042 RXLP
+030B 0DAA           01043                 RLF     RXBUF, F        ; Shift data to buffer
+030C 1C03           01044                 BTFSS   3,0
+030D 102A           01045                 BCF     RXBUF,0         ; carry ---> f(0)
+030E 1803           01046                 BTFSC   3,0
+030F 142A           01047                 BSF     RXBUF,0
+0310 232F           01048                 CALL    BITIN
+0311 1283           01049                 BCF STATUS,RP0
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 21
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0312 1BA1           01050                 BTFSC   BIT_BUF,DI
+0313 142A           01051                 BSF     RXBUF,0         ; Input bit =1
+0314 0BAB           01052                 DECFSZ  COUNT, F        ; 8 bits?
+0315 2B0B           01053                 GOTO    RXLP
+0316 1721           01054                 BSF     BIT_BUF,DO       ; Set acknowledge bit = 1
+0317 2346           01055                 CALL    BITOUT          ; to STOP further input
+0318 3400           01056                 RETLW   0
+                    01057 
+                    01058 ;-----------------------------------------------------------------------------
+                    01059 ;       TRANSMIT 8 data bits subroutine
+                    01060 ;-----------------------------------------------------------------------------
+                    01061 ;       Input   :       TXBUF
+                    01062 ;       Output  :       Data X'mitted to BIT_BUF device
+                    01063 ;-----------------------------------------------------------------------------
+0319                01064 TX
+0319 1283           01065                 BCF STATUS,RP0
+031A 3008           01066                 MOVLW   .8
+031B 00AB           01067                 MOVWF   COUNT
+031C                01068 TXLP
+031C 1321           01069                 BCF     BIT_BUF,DO       ; Shift data bit out.
+031D 1BA9           01070                 BTFSC   TXBUF,7         ; If shifted bit = 0, data bit = 0
+031E 1721           01071                 BSF     BIT_BUF,DO       ; Otherwise data bit = 1
+031F 2346           01072                 CALL    BITOUT          ; Serial data out
+0320 1283           01073                 BCF STATUS,RP0
+0321 0DA9           01074                 RLF     TXBUF, F        ; Rotate TXBUF left
+0322 1C03           01075                 BTFSS   3,0             ; f(6) ---> f(7)
+0323 1029           01076                 BCF     TXBUF,0         ; f(7) ---> carry
+0324 1803           01077                 BTFSC   3,0             ; carry ---> f(0)
+0325 1429           01078                 BSF     TXBUF,0
+0326 0BAB           01079                 DECFSZ  COUNT, F        ; 8 bits done?
+0327 2B1C           01080                 GOTO    TXLP            ; No.
+0328 232F           01081                 CALL    BITIN           ; Read acknowledge bit
+0329 1283           01082                 BCF STATUS,RP0
+032A 3003           01083                 MOVLW   3
+032B 1BA1           01084                 BTFSC   BIT_BUF,DI       ; Check for acknowledgement
+032C 2386           01085                 CALL    ERR             ; No acknowledge from device
+032D 1283           01086                 BCF STATUS,RP0
+032E 3400           01087                 RETLW   0
+                    01088 
+                    01089 ;-----------------------------------------------------------------------------
+                    01090 ;       Single bit receive from I2C to PIC
+                    01091 ;-----------------------------------------------------------------------------
+                    01092 ;       Input   :       None
+                    01093 ;       Output  :       Data bit received
+                    01094 ;-----------------------------------------------------------------------------
+032F                01095 BITIN
+032F 1683           01096                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0330 1607           01097                 BSF     TRISC,SDA       ; Set SDA for input
+0331 1283           01098                 BCF STATUS,RP0
+0332 13A1           01099                 BCF     BIT_BUF,DI
+0333 1683           01100                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 22
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0334 1587           01101                 BSF     TRISC,SCL       ; Clock high
+0335 3001           01102                 MOVLW   1
+0336 1283           01103                 BCF STATUS,RP0
+0337 1987           01104                 BTFSC   PORTC,SCL       ; Skip if SCL  is high
+0338 2B3D           01105                 GOTO    BIT1
+0339 1283           01106                 BCF STATUS,RP0
+033A 1C20           01107                 BTFSS   FLAG,ERR_1      ; Remain as first error encountered
+033B 00A2           01108                 MOVWF   ERCODE          ; Save error code
+033C 1420           01109                 BSF     FLAG,ERR_1      ; Set error flag
+033D                01110 BIT1
+033D 1283           01111                 BCF STATUS,RP0
+033E 1E07           01112                 BTFSS   PORTC,SDA       ; Read SDA pin, for ACK low
+033F 2B42           01113                 GOTO    ACKOK
+0340 1283           01114                 BCF STATUS,RP0
+0341 17A1           01115                 BSF     BIT_BUF,DI       ; DI = 1
+0342                01116 ACKOK
+0342 1683           01117                 BSF STATUS,RP0
+0343 0000           01118                 NOP                     ; Delay
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0344 1187           01119                 BCF     TRISC,SCL       ; Return SCL to low
+0345 3400           01120                 RETLW   0
+                    01121 
+                    01122 ;-----------------------------------------------------------------------------
+                    01123 ;       Single bit data transmit from PIC to I2C
+                    01124 ;-----------------------------------------------------------------------------
+                    01125 ;       Input   :       BIT_BUF register, bit DO
+                    01126 ;       Output  :       Bit transmitted over I2C
+                    01127 ;           Error bits set as necessary
+                    01128 ;-----------------------------------------------------------------------------
+                    01129 
+0346                01130 BITOUT
+0346 1283           01131                 BCF STATUS,RP0
+0347 1F21           01132                 BTFSS   BIT_BUF,DO
+0348 2B53           01133                 GOTO    BIT0
+0349 1683           01134                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+034A 1607           01135                 BSF     TRISC,SDA          ; Output bit 0
+034B 3002           01136                 MOVLW   2
+034C 1283           01137                 BCF STATUS,RP0
+034D 1A07           01138                 BTFSC   PORTC,SDA          ; Check for error code 2
+034E 2B58           01139                 GOTO    CLK1
+034F 1C20           01140                 BTFSS   FLAG,ERR_1      ; Remain as first error encountered
+0350 00A2           01141                 MOVWF   ERCODE          ; Save error code
+0351 1420           01142                 BSF     FLAG,ERR_1      ; Set error flag
+0352 2B58           01143                 GOTO    CLK1            ; SDA locked low by device
+                    01144 ;
+0353                01145 BIT0
+0353 1683           01146                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0354 1207           01147                 BCF     TRISC,SDA       ; Output bit 0
+0355 0000           01148                 NOP                      ; Delay
+0356 0000           01149                 NOP
+0357 0000           01150                 NOP
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 23
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0358                01151 CLK1
+0358 1683           01152                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0359 1587           01153                 BSF     TRISC,SCL
+035A 3001           01154                 MOVLW   1               ; Error code 1
+035B 1283           01155                 BCF STATUS,RP0
+035C 1987           01156                 BTFSC   PORTC,SCL       ; SCL locked low?
+035D 2B62           01157                 GOTO    BIT2            ; No.
+035E 1283           01158                 BCF STATUS,RP0
+035F 1C20           01159                 BTFSS   FLAG,ERR_1      ; Yes.
+0360 00A2           01160                 MOVWF   ERCODE          ; Save error code
+0361 1420           01161                 BSF     FLAG,ERR_1      ; Set error flag
+0362                01162 BIT2
+0362 0000           01163                 NOP
+0363 0000           01164                 NOP
+0364 1683           01165                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0365 1187           01166                 BCF     TRISC,SCL          ; Return SCL to low
+0366 3400           01167                 RETLW   0
+                    01168 
+                    01169 ;-----------------------------------------------------------------------------
+                    01170 ;       START bit generation routine
+                    01171 ;-----------------------------------------------------------------------------
+                    01172 ;       input   : none
+                    01173 ;       output  : initialize bus communication
+                    01174 ;-----------------------------------------------------------------------------
+                    01175 
+                    01176 ;Generate START bit (SCL is high while SDA goes from high to low transition)
+                    01177 ;and check status of the serial clock.
+0367                01178 BSTART
+0367 1683           01179                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0368 1607           01180                 BSF     TRISC,SDA       ; Make sure SDA is high
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0369 1587           01181                 BSF     TRISC,SCL       ; Set clock high
+036A 3001           01182                 MOVLW   1               ; Ready error status code 1
+036B 1283           01183                 BCF STATUS,RP0
+036C 1D87           01184                 BTFSS   PORTC,SCL       ; Locked?
+036D 2386           01185                 CALL    ERR             ; SCL locked low by device, flag error
+036E 1683           01186                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+036F 1207           01187                 BCF     TRISC,SDA       ; SDA goes low during SCL high
+0370 0000           01188                 NOP                     ; Timing adjustment, 1.5uS @2MHz
+0371 0000           01189                 NOP
+0372 0000           01190                 NOP
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0373 1187           01191                 BCF     TRISC,SCL       ; Start clock train
+0374 3400           01192                 RETLW   0
+                    01193 
+                    01194 ;-----------------------------------------------------------------------------
+                    01195 ;       STOP bit generation routine
+                    01196 ;-----------------------------------------------------------------------------
+                    01197 ;       Input   :       None
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 24
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    01198 ;       Output  :       Bus communication, STOP condition
+                    01199 ;-----------------------------------------------------------------------------
+                    01200 
+                    01201 ;Generate STOP bit (SDA goes from low to high during SCL high state)
+                    01202 ;and check bus conditions.
+                    01203 
+0375                01204 BSTOP
+0375 1683           01205                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0376 1207           01206                 BCF     TRISC,SDA       ; Return SDA to low
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0377 1587           01207                 BSF     TRISC,SCL       ; Set SCL high
+0378 0000           01208                 NOP
+0379 0000           01209                 NOP
+037A 0000           01210                 NOP
+037B 3001           01211                 MOVLW   1               ; Ready error code 1
+037C 1283           01212                 BCF STATUS,RP0
+037D 1D87           01213                 BTFSS   PORTC,SCL       ; High?
+037E 2386           01214                 CALL    ERR             ; No, SCL locked low by device
+037F 1683           01215                 BSF STATUS,RP0
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0380 1607           01216                 BSF     TRISC,SDA       ; SDA goes from low to high during SCL high
+0381 3004           01217                 MOVLW   4               ; Ready error code 4
+Message[302]: Register in operand not in bank 0.  Ensure that bank bits are correct.
+0382 1E07           01218                 BTFSS   TRISC,SDA       ; High?
+0383 2386           01219                 CALL    ERR             ; No, SDA bus not release for STOP
+0384 1283           01220                 BCF STATUS,RP0
+0385 3400           01221                 RETLW   0
+                    01222 
+                    01223 ;-----------------------------------------------------------------------------
+                    01224 ;       Two wire/I2C - CPU communication error status table and subroutine
+                    01225 ;-----------------------------------------------------------------------------
+                    01226 ;  input  :     W-reg   = error code
+                    01227 ;  output :     ERCODE  = error code
+                    01228 ;           FLAG(ERR_1) = 1
+                    01229 ;
+                    01230 ;         code          error status mode
+                    01231 ;       -------         ------------------------------------------------------
+                    01232 ;           1   :       SCL locked low by device (bus is still busy)
+                    01233 ;           2   :       SDA locked low by device (bus is still busy)
+                    01234 ;           3   :       No acknowledge from device (no handshake)
+                    01235 ;           4   :       SDA bus not released for master to generate STOP bit
+                    01236 ;-----------------------------------------------------------------------------
+                    01237 ;
+                    01238 ;Subroutine to identify the status of the serial clock (SCL) and serial data
+                    01239 ;(SDA) condition according to the error status table. Codes generated are
+                    01240 ;useful for bus/device diagnosis.
+                    01241 
+0386                01242 ERR
+0386 1283           01243                 BCF STATUS,RP0
+0387 1C20           01244                 BTFSS   FLAG,ERR_1      ; Keep first error reported
+0388 00A2           01245                 MOVWF   ERCODE          ; Save error code
+0389 1420           01246                 BSF     FLAG,ERR_1      ; Set error flag
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 25
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+038A 3400           01247                 RETLW   0
+                    01248 
+                    01249 ;-----------------------------------------------------------------------------
+                    01250 ;       DELAY, Provide a 1.54mS delay
+                    01251 ;-----------------------------------------------------------------------------
+                    01252 ;       Input   :       None
+                    01253 ;       Output  :       None
+                    01254 ;-----------------------------------------------------------------------------
+                    01255 
+038B                01256 DELAY
+038B 1283           01257                 BCF STATUS,RP0
+038C 01AC           01258                 CLRF    TEMP            ;clear last location
+038D                01259 DLY1
+038D 0000           01260                 NOP
+038E 0000           01261                 NOP
+038F 0000           01262                 NOP
+0390 0BAC           01263                 DECFSZ  TEMP, F         ;reduce count
+0391 2B8D           01264                 GOTO    DLY1            ;loop
+0392 3400           01265                 RETLW   0
+                    01266 
+                    01267 
+                    01268 
+                    01269                 END                      ; directive 'end of program'
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 26
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ACKOK                             00000342
+ADCON0                            0000001F
+ADCON1                            0000009F
+ADCS0                             00000006
+ADCS1                             00000007
+ADIE                              00000006
+ADIF                              00000006
+ADON                              00000000
+ADRES                             0000001E
+AES_OUTPUT_CNT_NUM                00000010
+AUX_MODE                          00000002
+B0_REF                            0000003A
+B1_REF                            0000003B
+B2_REF                            0000003C
+B3_REF                            0000003D
+B4_REF                            0000003E
+BCOUNT                            00000037
+BCOUNT_NUM                        00000008
+BCOUNT_REG                        00000038
+BF                                00000000
+BIT0                              00000353
+BIT1                              0000033D
+BIT2                              00000362
+BITIN                             0000032F
+BITOUT                            00000346
+BIT_BUF                           00000021
+BOUNCESET                         00000207
+BOUNCE_REG                        00000039
+BRGH                              00000002
+BSTART                            00000367
+BSTOP                             00000375
+C                                 00000000
+CCP1CON                           00000017
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP1X                             00000005
+CCP1Y                             00000004
+CCP2CON                           0000001D
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCP2X                             00000005
+CCP2Y                             00000004
+CCPR1H                            00000016
+CCPR1L                            00000015
+CCPR2H                            0000001C
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 27
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CCPR2L                            0000001B
+CHS0                              00000003
+CHS1                              00000004
+CHS2                              00000005
+CKP                               00000004
+CLK1                              00000358
+COUNT                             0000002B
+CREN                              00000004
+CSRC                              00000007
+D                                 00000005
+DATAI                             00000026
+DATAO                             00000027
+DATA_ADDRESS                      00000005
+DC                                00000001
+DEBOUNCE_ON                       00000001
+DELAY                             0000038B
+DEV_ADDR                          00000023
+DI                                00000007
+DISPVAL                           00000030
+DLY1                              0000038D
+DO                                00000006
+D_A                               00000005
+ERCODE                            00000022
+ERR                               00000386
+ERR_1                             00000000
+ERR_MN_SRC                        00000004
+ERR_REF_SRC                       00000005
+F                                 00000001
+FERR                              00000002
+FLAG                              00000020
+FSR                               00000004
+GIE                               00000007
+GO                                00000002
+GO_DONE                           00000002
+I2C_DATA                          00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+INDF                              00000000
+INIT                              00000005
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+IRP                               00000007
+JMP_20_24                         00000000
+JMP_48_44                         00000003
+JMP_DITHER                        00000001
+JMP_H1                            00000004
+JMP_SRC                           00000002
+LED_AUDIO_LOCK                    00000006
+LED_ERROR                         00000007
+LED_REF_LOCK                      00000005
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 28
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+LOCKED                            00000002
+MAIN                              00000100
+MAP                               00000024
+MASK                              00000025
+MDFBYTE_M                         000002D9
+MK_REF_FLASH                      000001EB
+MK_REF_FL_ON                      000001F7
+ML6431_ADR                        000000B2
+MN_AES_OUTPUT_OFF                 00000007
+MN_AUD                            00000162
+MN_AUD_CONSUM                     00000167
+MN_CHANNEL_STATUS                 00000139
+MN_DE_YES                         00000005
+MN_DTO                            00000184
+MN_PROF_MODE                      00000153
+MN_SET_32K                        00000179
+MN_SET_44K                        00000181
+MN_SET_48K                        0000017D
+MN_SRC_ADR                        00000020
+MN_WT_EF_INT                      00000197
+MODE                              00000034
+MODE_20_24                        00000000
+MODE_48_44                        00000003
+MODE_DITHER                       00000001
+MODE_H1                           00000004
+MODE_SRC                          00000002
+NEW_KEY                           0000002E
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BO                            00000000
+NOT_BOR                           00000000
+NOT_DONE                          00000002
+NOT_PD                            00000003
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RC8                           00000006
+NOT_T1SYNC                        00000002
+NOT_TO                            00000004
+NOT_TX8                           00000006
+NOT_W                             00000002
+NOT_WRITE                         00000002
+NO_SIGNAL                         00000001
+OERR                              00000001
+OLD_KEY                           0000002F
+OPTION_REG                        00000081
+OUTSIDE                           00000237
+P                                 00000004
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+PCL                               00000002
+PCLATH                            0000000A
+PCON                              0000008E
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 29
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PEIE                              00000006
+PIE1                              0000008C
+PIE2                              0000008D
+PIR1                              0000000C
+PIR2                              0000000D
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+PR2                               00000092
+PRESET_CHIPS                      00000052
+PROCESSING                        0000020D
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+R                                 00000002
+RBIE                              00000003
+RBIF                              00000000
+RC8_9                             00000006
+RC9                               00000006
+RCD8                              00000000
+RCIE                              00000005
+RCIF                              00000005
+RCREG                             0000001A
+RCSTA                             00000018
+RDBYTE_M                          000002F1
+READ_WRITE                        00000002
+REFLED_FLASH_CNT                  00000040
+REF_CHANNEL_STATUS                00000107
+REF_DE_YES                        00000004
+REF_END                           0000012D
+REF_FLASH_TGL                     00000006
+REF_LCK_YES                       000001E6
+REF_LED_FL_DELAY                  00000010
+REF_LOCK_YES                      00000003
+REF_SRC_ADR                       00000022
+RESET_BCOUNT                      0000020A
+ROW                               0000002D
+RP0                               00000005
+RP1                               00000006
+RST_AUX_MODE                      000001E3
+RST_MN_SRC                        00000002
+RST_REF_SRC                       00000003
+RX                                00000307
+RX9                               00000006
+RX9D                              00000000
+RXBUF                             0000002A
+RXLP                              0000030B
+R_W                               00000002
+S                                 00000003
+SCL                               00000003
+SDA                               00000004
+SET_AUX_MODE                      000001E8
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 30
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SET_MAIN8420_20BIT                000002AA
+SET_MAIN8420_24BIT                000002B2
+SET_MAIN8420_AUX_SYNH             00000286
+SET_MAIN8420_BYPASS               00000273
+SET_MAIN8420_DITHER_OFF           000002A2
+SET_MAIN8420_DITHER_ON            0000029A
+SET_ML6431_44                     0000023F
+SET_ML6431_48                     00000239
+SET_REF8420_AUDIO                 00000245
+SET_REF8420_VIDEO                 00000252
+SHUT_OFF_AES_CNT                  00000041
+SHUT_OFF_AES_OUTPUT               0000025F
+SHUT_ON_AES_OUTPUT                00000269
+SLAVE                             00000028
+SPBRG                             00000099
+SPEN                              00000007
+SREN                              00000005
+SSPADD                            00000093
+SSPBUF                            00000013
+SSPCON                            00000014
+SSPEN                             00000005
+SSPIE                             00000003
+SSPIF                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+SSPSTAT                           00000094
+START                             00000000
+STATUS                            00000003
+SW_NEXT0                          0000021F
+SW_NEXT1                          00000225
+SW_NEXT2                          0000022B
+SW_NEXT3                          00000231
+SYNC                              00000004
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000010
+T1INSYNC                          00000002
+T1OSCEN                           00000003
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000012
+TEMP                              0000002C
+TEMP1                             00000031
+TEMP_STAT                         00000033
+TEMP_W                            00000032
+TEST_JMP_STATE                    000001FE
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 31
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+TEST_LOCK_STATE                   000001A6
+TEST_RESULT                       00000035
+TLS_NEXT                          000001CD
+TLS_NO_MN_LCK                     000001C7
+TMP_B_REF                         0000003F
+TMP_JMPTST                        00000036
+TMR0                              00000001
+TMR1CS                            00000001
+TMR1H                             0000000F
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1L                             0000000E
+TMR1ON                            00000000
+TMR2                              00000011
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2ON                            00000002
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRISA                             00000085
+TRISB                             00000086
+TRISC                             00000087
+TRMT                              00000001
+TST_MN_LCK                        000001B2
+TX                                00000319
+TX8_9                             00000006
+TX9                               00000006
+TX9D                              00000000
+TXBUF                             00000029
+TXD8                              00000000
+TXEN                              00000005
+TXIE                              00000004
+TXIF                              00000004
+TXLP                              0000031C
+TXLP_WA                           000002C8
+TXREG                             00000019
+TXSTA                             00000098
+TX_WA                             000002C5
+UA                                00000001
+W                                 00000000
+WCOL                              00000007
+WRBYTE                            000002BA
+WRBYTE_M                          000002E2
+Z                                 00000002
+_BODEN_OFF                        00003FBF
+_BODEN_ON                         00003FFF
+_CP_50                            00002AEF
+_CP_75                            000015DF
+_CP_ALL                           000000CF
+_CP_OFF                           00003FFF
+_HS_OSC                           00003FFE
+MPASM 02.20 Released         D8207_V1.ASM   11-17-1999  10:39:15         PAGE 32
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+_LP_OSC                           00003FFC
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_XT_OSC                           00003FFD
+__16C62B                          00000001
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : XX--XXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+00C0 : XXXXXXXXXXXXXXXX XXXX------------ ---------------- ----------------
+0100 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0140 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0180 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+01C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0200 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0240 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0280 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+02C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0300 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0340 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0380 : XXXXXXXXXXXXXXXX XXX------------- ---------------- ----------------
+
+All other memory blocks unused.
+
+Program Memory Words Used:   869
+Program Memory Words Free:  1179
+
+
+Errors   :     0
+Warnings :     1 reported,     0 suppressed
+Messages :    21 reported,     0 suppressed
+
+

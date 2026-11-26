@@ -1,0 +1,214 @@
+P-CAD Bill of Materials                                 D8202-ISS4.pcb
+
+                              D8202-ISS4
+
+======================================================================
+
+Count  Value           RefDes          PatternName    
+------ --------------- --------------- ---------------
+
+     2 0R              R50             1206           
+                       R83                            
+     1 .068            C16             1206           
+    32 0.1             C2              1206           
+                       C5                             
+                       C6                             
+                       C10                            
+                       C11                            
+                       C12                            
+                       C14                            
+                       C17                            
+                       C18                            
+                       C29                            
+                       C30                            
+                       C35                            
+                       C36                            
+                       C42                            
+                       C43                            
+                       C44                            
+                       C51                            
+                       C52                            
+                       C53                            
+                       C54                            
+                       C55                            
+                       C57                            
+                       C60                            
+                       C61                            
+                       C63                            
+                       C64                            
+                       C65                            
+                       C66                            
+                       C68                            
+                       C69                            
+                       C73                            
+                       C75                            
+     2 1N4003          D3              1N4003SMT      
+                       D4                             
+     2 2N4401          Q1              SOT-23         
+                       Q2                             
+     1 2R2,1/2W        R17             R400           
+     6 3K3             R23             1206           
+                       R25                            
+                       R28                            
+                       R33                            
+                       R35                            
+                       R37                            
+     5 4K7             R15             1206           
+                       R19                            
+                       R39                            
+                       R41                            
+                       R88                            
+     1 7K5             R63             1206           
+     7 10/10           C1              KEMETACASE     
+                       C3                             
+                       C4                             
+                       C21                            
+                       C22                            
+                       C31                            
+                       C32                            
+    16 10K             R20             1206           
+                       R21                            
+                       R22                            
+                       R24                            
+                       R27                            
+                       R29                            
+                       R30                            
+                       R31                            
+                       R32                            
+                       R34                            
+                       R36                            
+                       R38                            
+                       R53                            
+                       R54                            
+                       R84                            
+                       R85                            
+     4 10R             R2              1206           
+                       R18                            
+                       R26                            
+                       R87                            
+    24 15K             R45             1206           
+                       R46                            
+                       R47                            
+                       R48                            
+                       R49                            
+                       R55                            
+                       R56                            
+                       R57                            
+                       R60                            
+                       R61                            
+                       R62                            
+                       R65                            
+                       R66                            
+                       R67                            
+                       R69                            
+                       R70                            
+                       R73                            
+                       R74                            
+                       R77                            
+                       R78                            
+                       R79                            
+                       R80                            
+                       R82                            
+                       R86                            
+    14 27p             C8              1206           
+                       C46                            
+                       C47                            
+                       C48                            
+                       C49                            
+                       C50                            
+                       C56                            
+                       C58                            
+                       C59                            
+                       C62                            
+                       C67                            
+                       C70                            
+                       C71                            
+                       C72                            
+    12 30R             R44             1206           
+                       R51                            
+                       R52                            
+                       R58                            
+                       R59                            
+                       R64                            
+                       R68                            
+                       R71                            
+                       R72                            
+                       R75                            
+                       R76                            
+                       R81                            
+     1 75R             R14             1206           
+     1 100K            R8              1206           
+     5 110R            R7              1206           
+                       R9                             
+                       R11                            
+                       R12                            
+                       R13                            
+     4 220/35          C19             C150R          
+                       C20                            
+                       C23                            
+                       C24                            
+     7 220p            C13             1206           
+                       C26                            
+                       C28                            
+                       C34                            
+                       C38                            
+                       C40                            
+                       C41                            
+     5 330R            R6              1206           
+                       R16                            
+                       R40                            
+                       R42                            
+                       R43                            
+     4 750R            R1              1206           
+                       R3                             
+                       R4                             
+                       R5                             
+     7 1000p           C7              1206           
+                       C25                            
+                       C27                            
+                       C33                            
+                       C37                            
+                       C39                            
+                       C45                            
+     1 6800p           C15             1206           
+     2 AL05-1.0K       L1              R400           
+                       L3                             
+     1 CS4390-KS       U4              20PINSSOP      
+     1 CS8427-CS       U2              S028           
+     2 DNI             C9              1206           
+                       R10                            
+     1 EDAC30\156      P1              EDAC30\156     
+     1 EL5263IS        U1              SO8            
+     1 GRN             SIGNAL          LEDRA          
+     3 H1X3            H1              H1X3           
+                       H3                             
+                       H4                             
+     2 H2X3            H2              H2X3           
+                       H5                             
+     1 LM2596          REG2            TO263S         
+     1 MC79L05ACZ      REG1            TO92           
+     1 MC34164         U6              SO8            
+     2 MMBN4148LT      D1              SOT-23         
+                       D2                             
+     2 NE5532D8        U3              SO8            
+                       U5                             
+     8 OP275           U8              SO8            
+                       U9                             
+                       U10                            
+                       U11                            
+                       U12                            
+                       U13                            
+                       U14                            
+                       U16                            
+     1 PE-53823        L2              LP-37          
+     1 PE-65612        T1              AESPULSE       
+     1 PHA-2UEE        SW1             SW1            
+     1 PIC16C54RC/P    U7              DIP18          
+     2 PT10H-20K       RV1             TRIM3          
+                       RV2                            
+     1 RED             ERROR           LEDRA          
+     2 RXE-050/SM      F1              RXE050SMT      
+                       F2                             
+     1 SK33            D5              SK33           
+     2 YEL             CONF            LEDRA          
+                       EQ                             

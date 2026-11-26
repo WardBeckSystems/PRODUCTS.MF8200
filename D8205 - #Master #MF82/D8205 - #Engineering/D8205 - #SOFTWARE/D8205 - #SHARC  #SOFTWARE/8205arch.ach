@@ -1,0 +1,19 @@
+!---------------------------------------------------------------------
+.SYSTEM         SHARC_EZKIT_Lite;
+.PROCESSOR = ADSP21061;
+
+!   -------------------------------------------------------------
+!   Internal memory Block 0
+!   -------------------------------------------------------------
+.SEGMENT/RAM/BEGIN=0x00020000 /END=0x00020084 /PM/WIDTH=48        seg_rth;
+.SEGMENT/RAM/BEGIN=0x00020085 /END=0x00020fff /PM/WIDTH=48        seg_pmco;
+.SEGMENT/RAM/BEGIN=0x00021000 /END=0x00021fff /PM/WIDTH=48        seg_pmdf;
+.SEGMENT/RAM/BEGIN=0x00023000 /END=0x00023fff /PM/WIDTH=32        seg_pmda;
+
+!   -------------------------------------------------------------
+!   Internal memory Block 1
+!   -------------------------------------------------------------
+.SEGMENT/RAM/BEGIN=0x00024000 /END=0x00025fff /DM/WIDTH=40        seg_dmdf;
+.SEGMENT/RAM/BEGIN=0x00027000 /END=0x00027fff /DM/WIDTH=32        seg_dmda;
+
+.ENDSYS;

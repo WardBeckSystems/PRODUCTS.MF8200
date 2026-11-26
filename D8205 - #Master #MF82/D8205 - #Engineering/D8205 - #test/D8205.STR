@@ -1,0 +1,56 @@
+[AUTOROUTER]
+Autorouter=QuickRoute
+
+[STRATEGY]
+RouteOptions=1 1 1 0
+RouteCptInterval=120
+RouteCopperShare=0
+RouteErrorOutput=2
+RouteOutputFile=J:\D82XX\D8205\test\RD8205.PCB
+RouteReportFile=J:\D82XX\D8205\test\RD8205.LOG
+RouteAutoPass=1
+RoutePassFlags=1 0 0 0 1 1 1 1 1 1 1
+RoutePassCounts=5 2
+RouteForceMfgFlag=0
+RouteAuxiliary=1
+RouteViaGridX=1
+RouteDefaultViaStyle=VIA30X15
+RouteDefaultLineWidth=25400
+GridOriginRel=0app,0app
+GridModeIsAbsolute=True
+GridVisibleStyleIsDot=True
+GridIsVisible=True
+GridPromptForRel=True
+GridAbsolute=63500app
+GridRelative=50800app
+GridSequence0=50800app
+GridSequence1=254app
+GridSequence2=50013app
+GridSequence3=49784app
+GridSequence4=25400app
+GridSequence5=127000app
+GridSequence6=12700app
+GridSequence7=2540app
+GridSequence8=63500app
+GridSequence9=254000app
+
+[STRATEGY2]
+RoutePassFlags=1 1 1 1 1 1 1 0 0 0 0 0
+RouteDefaultLineWidth=25400app
+GridOriginRel=0app,0app
+GridModeIsAbsolute=True
+GridVisibleStyleIsDot=True
+GridIsVisible=True
+GridPromptForRel=True
+GridAbsolute=63500app
+GridRelative=50800app
+GridSequence0=50800app
+GridSequence1=254app
+GridSequence2=50013app
+GridSequence3=49784app
+GridSequence4=25400app
+GridSequence5=127000app
+GridSequence6=12700app
+GridSequence7=2540app
+GridSequence8=63500app
+GridSequence9=254000app

@@ -1,0 +1,138 @@
+-- MAX+plus II Compiler Fit File      
+-- Version 8.1 9/12/97                
+-- Compiled: 06/17/98 14:20:58        
+
+-- Copyright (C) 1991-1997 Altera Corporation
+-- Any megafunction design, and related net list (encrypted or decrypted),
+-- support information, device programming or simulation file, and any other
+-- associated documentation or information provided by Altera or a partner
+-- under Altera's Megafunction Partnership Program may be used only to
+-- program PLD devices (but not masked PLD devices) from Altera.  Any other
+-- use of such megafunction design, net list, support information, device
+-- programming or simulation file, or any other related documentation or
+-- information is prohibited for any other purpose, including, but not
+-- limited to modification, reverse engineering, de-compiling, or use with
+-- any other silicon devices, unless such use is explicitly licensed under
+-- a separate agreement with Altera or a megafunction partner.  Title to
+-- the intellectual property, including patents, copyrights, trademarks,
+-- trade secrets, or maskworks, embodied in any such megafunction design,
+-- net list, support information, device programming or simulation file, or
+-- any other related documentation or information provided by Altera or a
+-- megafunction partner, remains with Altera, the megafunction partner, or
+-- their respective licensors.  No other licenses, including any licenses
+-- needed under any third party's intellectual property, are provided herein.
+
+CHIP "temp_mult"
+BEGIN
+
+    DEVICE = "EPF8452ALC84-3";
+
+    "a0"                           : INPUT_PIN  = 34     ;
+    "a1"                           : INPUT_PIN  = 9      ;
+    "a2"                           : INPUT_PIN  = 73     ;
+    "a3"                           : INPUT_PIN  = 24     ;
+    "b0"                           : INPUT_PIN  = 31     ;
+    "b1"                           : INPUT_PIN  = 12     ;
+    "b2"                           : INPUT_PIN  = 54     ;
+    "b3"                           : INPUT_PIN  = 23     ;
+    "r0"                           : OUTPUT_PIN = 71     ;
+    "r1"                           : OUTPUT_PIN = 69     ;
+    "r2"                           : OUTPUT_PIN = 15     ;
+    "r3"                           : OUTPUT_PIN = 19     ;
+    "r4"                           : OUTPUT_PIN = 67     ;
+    "r5"                           : OUTPUT_PIN = 27     ;
+    "r6"                           : OUTPUT_PIN = 28     ;
+    "r7"                           : OUTPUT_PIN = 25     ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:74" : LOCATION   = LC3_A2 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:84" : LOCATION   = LC1_B7 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:85" : LOCATION   = LC5_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:86" : LOCATION   = LC3_B1 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~86~1" : LOCATION   = LC1_B1 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:92" : LOCATION   = LC2_A2 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:165" : LOCATION   = LC5_B7 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:166" : LOCATION   = LC4_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:167" : LOCATION   = LC2_B8 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~167~1" : LOCATION   = LC1_B8 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~167~2" : LOCATION   = LC3_B8 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:68" : LOCATION   = LC2_A4 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~77~1" : LOCATION   = LC1_A2 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:78" : LOCATION   = LC3_B7 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~78~1" : LOCATION   = LC2_B7 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:79" : LOCATION   = LC6_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:84" : LOCATION   = LC4_A2 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:143" : LOCATION   = LC4_B8 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:149" : LOCATION   = LC7_B7 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~149~1" : LOCATION   = LC4_B7 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~149~2" : LOCATION   = LC6_B7 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:150" : LOCATION   = LC1_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~150~1" : LOCATION   = LC7_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~150~2" : LOCATION   = LC8_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry4" : LOCATION   = LC3_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry5" : LOCATION   = LC4_B1 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry6" : LOCATION   = LC2_B1 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:126" : LOCATION   = LC1_B6 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:127" : LOCATION   = LC2_B3 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:128" : LOCATION   = LC5_B1 ;
+    "|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:129" : LOCATION   = LC6_B1 ;
+    "|LPM_MULT:1|multcore:mult_core|decoder_node0_0" : LOCATION   = LC1_A5 ;
+
+END;
+
+INTERNAL_INFO "temp_mult"
+BEGIN
+	DEVICE = EPF8452ALC84-3;
+    OV3C0P34 : LORAX = "1:V14C0|2:G107R0|3:PA23R0C4->LC1_A5|,3:PA23R0C3->LC2_A4|,3:PA23R0C1->LC1_A2,->LC4_A2||,2:G107R1,PA23R1C6->LC1_B7,->LC5_B7,->LC7_B7||";
+    OV0C1P9 : LORAX = "1:V8C1|2:G16R0|3:PA13R0C1->LC3_A2,->LC2_A2,->LC4_A2|,3:PA13R0C3->LC2_A4||,2:G16R1|3:PA13R1C2->LC5_B3,->LC4_B3,->LC1_B3|,3:PA13R1C6->LC2_B7,->LC4_B7,->LC6_B7|||";
+    OD1P73  : LORAX = "1:->LC1_B1,->LC3_B1,->LC1_B8,->LC1_A2,->LC3_B7,->LC6_B3,->LC4_B8,->LC4_B7,->LC6_B7,->LC7_B3,->LC8_B3|2:FH1R0,PA14R0C1->LC1_A2|,2:FH1R1|3:PA14R1C7->LC1_B8,->LC4_B8|,3:PA14R1C6->LC3_B7,->LC4_B7,->LC6_B7|,3:PA14R1C2->LC6_B3,->LC7_B3,->LC8_B3|,3:PA14R1C0->LC1_B1,->LC3_B1|||";
+    OH4R1P24 : LORAX = "1:G12R1|2:PA16R1C6->LC2_B7|,2:PA16R1C7->LC3_B8,->LC2_B8,->LC4_B8|,2:PA16R1C2->LC6_B3,->LC7_B3,->LC8_B3|,2:PA16R1C0->LC1_B1,->LC2_B1,->LC6_B1||";
+    OD2P31  : LORAX = "1:->LC2_A4,->LC1_A2,->LC2_B7,->LC4_A2,->LC4_B7,->LC6_B7,->LC7_B3,->LC8_B3,->LC1_A5|2:FH2R0|3:PA11R0C4->LC1_A5|,3:PA11R0C1->LC1_A2,->LC4_A2|,3:PA11R0C3->LC2_A4||,2:FH2R1|3:PA11R1C6->LC2_B7,->LC4_B7,->LC6_B7|,3:PA11R1C2->LC7_B3,->LC8_B3|||";
+    OD0P12  : LORAX = "1:->LC3_A2,->LC1_B1,->LC2_A2,->LC1_B8,->LC2_A4,->LC3_B7,->LC6_B3,->LC4_A2,->LC4_B8,->LC4_B7,->LC6_B7,->LC7_B3,->LC8_B3|2:FH0R0|3:PA12R0C3->LC2_A4|,3:PA12R0C1->LC3_A2,->LC2_A2,->LC4_A2||,2:FH0R1|3:PA12R1C6->LC3_B7,->LC4_B7,->LC6_B7|,3:PA12R1C7->LC1_B8,->LC4_B8|,3:PA12R1C2->LC6_B3,->LC7_B3,->LC8_B3|,3:PA12R1C0->LC1_B1|||";
+    OD3P54  : LORAX = "1:->LC1_B1,->LC3_B8,->LC2_B8,->LC1_A2,->LC2_B7,->LC6_B3,->LC4_B8,->LC7_B7,->LC1_B3|2:FH3R0,PA17R0C1->LC1_A2|,2:FH3R1|3:PA17R1C7->LC3_B8,->LC2_B8,->LC4_B8|,3:PA17R1C6->LC2_B7,->LC7_B7|,3:PA17R1C2->LC6_B3,->LC1_B3|,3:PA17R1C0->LC1_B1|||";
+    OH2R1P23 : LORAX = "1:G5R1|2:PA10R1C6->LC1_B7,->LC5_B7|,2:PA10R1C7->LC1_B8,->LC3_B8|,2:PA10R1C2->LC5_B3,->LC4_B3|,2:PA10R1C0->LC3_B1,->LC2_B1,->LC6_B1||";
+    LC3_A2  : LORAX = "1:G50R0->OH4R0P15|";
+    LC1_B7  : LORAX = "1:G18R1|2:PA1R1C2->LC3_B3,->LC2_B3|,2:PA1R1C5->LC1_B6||";
+    LC2_A2  : LORAX = "1:V1C1,G23R1|2:PA22R1C5->LC1_B6|,2:PA22R1C2->LC3_B3,->LC2_B3||";
+    LC5_B7  : LORAX = "1:G164R1,PA21R1C2->LC3_B3,->LC2_B3|";
+    LC4_B3  : LORAX = "1:G73R1,PA7R1C0->LC4_B1,->LC5_B1|";
+    LC2_B8  : LORAX = "1:G32R1,PA5R1C0->LC2_B1,->LC6_B1|";
+    LC2_A4  : LORAX = "1:G28R0->OH7R0P69|";
+    LC3_B3  : LORAX = "1:G53R1,PA18R1C0->LC4_B1,->LC5_B1|";
+    LC2_B1  : LORAX = "1:G39R1->OH6R1P25|";
+    LC1_B6  : LORAX = "1:G10R1->OH10R0P19|";
+    LC2_B3  : LORAX = "1:G41R1->OH9R0P67|";
+    LC5_B1  : LORAX = "1:G156R1->OH8R1P27|";
+    LC6_B1  : LORAX = "1:G127R1->OH10R1P28|";
+    LC1_A5  : LORAX = "1:G12R0->OH3R0P71|";
+	LC3_A2  : LORAX2 = "LC1_A2, LC4_A2, OV0C1P9, OD0P12";
+	LC1_B7  : LORAX2 = "OH2R1P23, OV3C0P34, LC3_B7, LC7_B7";
+	LC5_B3  : LORAX2 = "OH2R1P23, LC6_B3, OV0C1P9, LC1_B3";
+	LC1_B1  : LORAX2 = "OD3P54, OD1P73, OH4R1P24, OD0P12";
+	LC3_B1  : LORAX2 = "X, LC1_B1, OH2R1P23, OD1P73";
+	LC2_A2  : LORAX2 = "LC1_A2, LC4_A2, OV0C1P9, OD0P12";
+	LC5_B7  : LORAX2 = "OH2R1P23, OV3C0P34, LC3_B7, LC7_B7";
+	LC4_B3  : LORAX2 = "OH2R1P23, LC6_B3, OV0C1P9, LC1_B3";
+	LC1_B8  : LORAX2 = "X, OH2R1P23, OD1P73, OD0P12";
+	LC3_B8  : LORAX2 = "LC4_B8, OH2R1P23, OH4R1P24, OD3P54";
+	LC2_B8  : LORAX2 = "LC1_B8, LC3_B8, OH4R1P24, OD3P54";
+	LC2_A4  : LORAX2 = "OV3C0P34, OD2P31, OV0C1P9, OD0P12";
+	LC1_A2  : LORAX2 = "OV3C0P34, OD3P54, OD1P73, OD2P31";
+	LC2_B7  : LORAX2 = "OV0C1P9, OD3P54, OH4R1P24, OD2P31";
+	LC3_B7  : LORAX2 = "X, LC2_B7, OD1P73, OD0P12";
+	LC6_B3  : LORAX2 = "OD3P54, OD1P73, OH4R1P24, OD0P12";
+	LC4_A2  : LORAX2 = "OV3C0P34, OD2P31, OV0C1P9, OD0P12";
+	LC4_B8  : LORAX2 = "OD3P54, OD1P73, OH4R1P24, OD0P12";
+	LC4_B7  : LORAX2 = "OD2P31, OD1P73, OV0C1P9, OD0P12";
+	LC6_B7  : LORAX2 = "OD2P31, OD1P73, OV0C1P9, OD0P12";
+	LC7_B7  : LORAX2 = "OV3C0P34, OD3P54, LC6_B7, LC4_B7";
+	LC7_B3  : LORAX2 = "OD2P31, OH4R1P24, OD1P73, OD0P12";
+	LC8_B3  : LORAX2 = "OD2P31, OH4R1P24, OD1P73, OD0P12";
+	LC1_B3  : LORAX2 = "OD3P54, OV0C1P9, LC8_B3, LC7_B3";
+	LC3_B3  : LORAX2 = "LC2_A2, LC1_B7, LC5_B3, LC5_B7";
+	LC4_B1  : LORAX2 = "X, LC3_B1, LC4_B3, LC3_B3";
+	LC2_B1  : LORAX2 = "LC2_B8, OH2R1P23, OH4R1P24, LC4_B1";
+	LC1_B6  : LORAX2 = "X, X, LC2_A2, LC1_B7";
+	LC2_B3  : LORAX2 = "LC2_A2, LC1_B7, LC5_B3, LC5_B7";
+	LC5_B1  : LORAX2 = "X, LC3_B1, LC4_B3, LC3_B3";
+	LC6_B1  : LORAX2 = "LC2_B8, OH2R1P23, OH4R1P24, LC4_B1";
+	LC1_A5  : LORAX2 = "X, X, OV3C0P34, OD2P31";
+END;

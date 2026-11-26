@@ -1,0 +1,9 @@
+#SPECCTRA Version V8.0.6 made 99/05/20 at 16:39:00
+#Host 
+#ROUTING STATUS <<< .\d8206TMP.DSN >>>
+Start  Time: Tue Feb 08 17:16:46 2000
+Report Time: Tue Feb 08 17:16:48 2000
+
+Nets         =      201   Connections         =      541
+Current Wire =        0   Reroute wires       =        2
+Completion   =   47.32%   Unconnections       =      285

@@ -1,0 +1,8 @@
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8201\d8201iss5.pcb]--Fri Mar 03 11:27:24 2006
+CompAttrModify "D5" "RefDes" "D5" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8201\d8201iss5.pcb]--Thu Mar 23 11:43:27 2006
+CompAttrModify "U1" "Value" "EL5263IS" "" "string" ""
+CompAttrModify "U2" "Value" "EL5263IS" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8201\d8201iss5.pcb]--Thu Mar 23 12:01:36 2006
+CompAttrAdd "R27" "Value" "0R" "" "string" ""
+CompAttrAdd "R9" "Value" "0R" "" "string" ""

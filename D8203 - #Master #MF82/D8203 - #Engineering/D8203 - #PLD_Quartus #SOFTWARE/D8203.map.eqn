@@ -1,0 +1,263 @@
+--A1L81 is 217~0
+A1L81_p1_out = !D0 & !SR1;
+A1L81_or_out = A1L81_p1_out;
+A1L81 = !(A1L81_or_out);
+
+
+--A1L71 is 213~0
+A1L71_p1_out = !D0 & SR1;
+A1L71_or_out = A1L71_p1_out;
+A1L71 = !(A1L71_or_out);
+
+
+--A1L5 is 144~8
+A1L5_p1_out = SDATA1 & D1;
+A1L5_or_out = A1L5_p1_out;
+A1L5 = A1L5_or_out;
+
+
+--A1L32 is D2~4
+A1L32_or_out = D2;
+A1L32 = A1L32_or_out;
+
+
+--A1L82 is LRCK~2
+A1L82_or_out = LRCK;
+A1L82 = A1L82_or_out;
+
+
+--A1L73 is SCLK~2
+A1L73_or_out = !SCLK;
+A1L73 = A1L73_or_out;
+
+
+--A1L42 is D2~6
+A1L42_or_out = D2;
+A1L42 = A1L42_or_out;
+
+
+--149 is 149
+149_reg_input = VCC;
+149 = TFFE(149_reg_input, 25M576, , , );
+
+
+--B1_dffs[0] is lpm_counter:156|dffs[0]
+B1_dffs[0]_p1_out = !B1_dffs[1] & !B1_dffs[0];
+B1_dffs[0]_or_out = B1_dffs[0]_p1_out;
+B1_dffs[0]_reg_input = B1_dffs[0]_or_out;
+B1_dffs[0]_p3_out = A1L7 & A1L8 & A1L9 & A1L01;
+B1_dffs[0] = DFFE(B1_dffs[0]_reg_input, B1_dffs[0]_p3_out, , , );
+
+
+--A1L7 is 157~2
+A1L7 = EXP(!SR1 & !SR0);
+
+
+--A1L8 is 157~3
+A1L8 = EXP(!SR1 & !33M);
+
+
+--A1L9 is 157~4
+A1L9 = EXP(SR1 & SR0);
+
+
+--A1L01 is 157~5
+A1L01 = EXP(SR1 & !25M576);
+
+
+--B1_dffs[1] is lpm_counter:156|dffs[1]
+B1_dffs[1]_p1_out = !B1_dffs[1] & B1_dffs[0];
+B1_dffs[1]_or_out = B1_dffs[1]_p1_out;
+B1_dffs[1]_reg_input = B1_dffs[1]_or_out;
+B1_dffs[1]_p3_out = A1L7 & A1L8 & A1L9 & A1L01;
+B1_dffs[1] = DFFE(B1_dffs[1]_reg_input, B1_dffs[1]_p3_out, , , );
+
+
+--A1L11 is 163~172
+A1L11_p1_out = EXTREF & D0;
+A1L11_p2_out = !D0 & 149 & SR0 & SR1;
+A1L11_p3_out = !D0 & SR0 & !SR1 & B1_dffs[1];
+A1L11_p4_out = !D0 & !SR0 & SR1 & B1_dffs[1];
+A1L11_or_out = A1L11_p1_out # A1L11_p2_out # A1L11_p3_out # A1L11_p4_out;
+A1L11 = A1L11_or_out;
+
+
+--65 is 65
+65_reg_input = VCC;
+65_p3_out = A1L21 & A1L31 & A1L41 & A1L51 & A1L61;
+65 = TFFE(65_reg_input, 65_p3_out, , , );
+
+
+--A1L21 is 163~173
+A1L21 = EXP(!EXTREF & D0);
+
+
+--A1L31 is 163~174
+A1L31 = EXP(!149 & SR0 & SR1 & !D0);
+
+
+--A1L41 is 163~175
+A1L41 = EXP(!B1_dffs[1] & !SR0 & !D0);
+
+
+--A1L51 is 163~176
+A1L51 = EXP(!SR0 & !SR1 & !D0);
+
+
+--A1L61 is 163~177
+A1L61 = EXP(!B1_dffs[1] & !SR1 & !D0);
+
+
+--~GND~0 is ~GND~0
+~GND~0_or_out = GND;
+~GND~0 = ~GND~0_or_out;
+
+
+--~GND~1 is ~GND~1
+~GND~1_or_out = GND;
+~GND~1 = ~GND~1_or_out;
+
+
+--~GND~2 is ~GND~2
+~GND~2_or_out = GND;
+~GND~2 = ~GND~2_or_out;
+
+
+--LRCK is LRCK
+--operation mode is input
+
+LRCK = INPUT();
+
+
+--D0 is D0
+--operation mode is input
+
+D0 = INPUT();
+
+
+--SR1 is SR1
+--operation mode is input
+
+SR1 = INPUT();
+
+
+--SDATA1 is SDATA1
+--operation mode is input
+
+SDATA1 = INPUT();
+
+
+--D1 is D1
+--operation mode is input
+
+D1 = INPUT();
+
+
+--SCLK is SCLK
+--operation mode is input
+
+SCLK = INPUT();
+
+
+--D2 is D2
+--operation mode is input
+
+D2 = INPUT();
+
+
+--SR0 is SR0
+--operation mode is input
+
+SR0 = INPUT();
+
+
+--25M576 is 25M576
+--operation mode is input
+
+25M576 = INPUT();
+
+
+--EXTREF is EXTREF
+--operation mode is input
+
+EXTREF = INPUT();
+
+
+--33M is 33M
+--operation mode is input
+
+33M = INPUT();
+
+
+--S/M is S/M
+--operation mode is output
+
+S/M = OUTPUT(~GND~0);
+
+
+--DFS is DFS
+--operation mode is output
+
+DFS = OUTPUT(~GND~1);
+
+
+--PDN is PDN
+--operation mode is output
+
+PDN = OUTPUT(~GND~2);
+
+
+--Q6 is Q6
+--operation mode is output
+
+Q6 = OUTPUT(A1L82);
+
+
+--osc1 is osc1
+--operation mode is output
+
+osc1 = OUTPUT(A1L81);
+
+
+--osc2 is osc2
+--operation mode is output
+
+osc2 = OUTPUT(A1L71);
+
+
+--SDATA is SDATA
+--operation mode is output
+
+SDATA = OUTPUT(A1L5);
+
+
+--SCLK1 is SCLK1
+--operation mode is output
+
+SCLK1 = OUTPUT(A1L73);
+
+
+--VAL is VAL
+--operation mode is output
+
+VAL = OUTPUT(A1L42);
+
+
+--CAL is CAL
+--operation mode is output
+
+CAL = OUTPUT(A1L32);
+
+
+--MCLK is MCLK
+--operation mode is output
+
+MCLK = OUTPUT(A1L11);
+
+
+--128FS is 128FS
+--operation mode is output
+
+128FS = OUTPUT(65);
+
+

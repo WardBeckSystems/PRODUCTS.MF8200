@@ -1,0 +1,221 @@
+NDB006
+The number of symbol table entries is: 2
+The length of the symbol table is: 30
+
+Index Hierarchy Path
+----- --------------
+!	&null_hpath&
+.	|LPM_COUNTER:39|
+
+The number of name info structs is : 208
+
+InsOrder BitField SymTableIndex NextSyn SynParent Loc ChainType NextChain ChainParent FanOut DirExp ParExp ShareExp NodeName
+-------- -------- ------------- ------- --------- --- --------- --------- ----------- ------ ------ ------ -------- --------
+"	Ky&|	!	2	Z	K	24/33SEL	w
+#	Ky&|	!	2	Z	K	24M576	o
+$	IGdq	!	256FS	"+
+%	Ky&|	!	2	Z	K	33M868	x
+&	IGdW	!	:12	"P
+'	IGdW	!	:14	"O
+(	IGdG	!	:15	"W
+)	IGdW	!	:18	"N
+*	IGdW	!	:19	"F
++	IGdW	!	:20	"G
+,	IGdW	!	:21	"U
+-	IGdW	!	:3	"=
+.	IGdW	!	:4	"H
+/	IGdW	!	:40	"E
+0	IGdW	!	:46	"D
+1	IGdW	!	:55	"M
+2	IGdW	!	:56	"B
+3	IGdW	!	:57	"L
+4	IGdW	!	:58	"C
+5	IGdW	!	:6	"I
+6	IGdW	!	:65	"?
+7	IGdW	!	:66	">
+8	IGdW	!	:67	"S
+9	IGdW	!	:69	"J
+:	IGdW	!	:7	"R
+;	IGdW	!	:72	"A
+<	IGdW	!	:73	"@
+=	IGdW	!	:74	"T
+>	IGdW	!	:75	"K
+?	IGdW	!	:77	"X
+@	IGdW	!	:78	"a
+A	IGdW	!	:79	"b
+B	IVOQ	!	M	:8	"Q
+C	IGdW	!	:80	"`
+D	IGdW	!	:81	"_
+E	IGdW	!	:82	"Y
+F	IGdW	!	:83	"^
+G	IGdW	!	:84	"\
+H	IGdW	!	:85	"]
+I	IGdW	!	:86	"[
+J	IGdW	!	:88	"Z
+K	P}gM	!	17	#-	#/	#0	#1	#2	#3	#4	N	U	V	Y	^	_	`	c	$	K	2	:9	"V
+L	Ky&|	!	15	#-	#/	#0	#1	#2	#3	#4	U	V	Y	^	_	`	c	$	EXT256FS	p
+M	INu}	!	B	LOCAL256FS	"Q
+N	Ky&}	!	1	N	PIC-CLK	",
+O	Ky&|	!	15	#-	#/	#0	#1	#2	#3	#4	U	V	Y	^	_	`	c	$	REFSEL0	v
+P	Ky&|	!	1	T	REFSEL1	q
+Q	IGdq	!	RXDATA1	")
+R	IGdq	!	RXDATA2	"(
+S	IGdq	!	RXDATA3	"&
+T	IGdq	!	RXFS1	"'
+U	V$IO	!	1	U	2	1	2	RXFS2	"$
+V	V$IO	!	1	V	2	1	2	RXFS3	""
+W	IGdq	!	RXSCLK1	~
+X	IGdq	!	RXSCLK2	|
+Y	V$IO	!	1	Y	2	1	2	RXSCLK3	"*
+Z	IGdq	!	SHARC-CLK	y
+[	Ky&|	!	1	S	TXDATA1	t
+\	Ky&|	!	1	S	TXDATA2	s
+]	Ky&|	!	2	Q	R	TXDATA3	r
+^	V$IO	!	1	^	2	1	2	TXFS1	"%
+_	V$IO	!	1	_	2	1	2	TXFS2	"#
+`	V$IO	!	2	T	`	2	1	2	TXFS3	"!
+a	IGdq	!	TXSCLK1	}
+b	IGdq	!	TXSCLK2	{
+c	V$IO	!	16	#/	#0	#1	#2	#3	#4	U	V	W	X	^	_	`	a	b	c	2	1	2	TXSCLK3	z
+d	Ky&|	!	1	T	VIDEOFS	u
+e	IeEA	.	461	48	:102	#\
+f	IeEA	.	461	36	:103	#]
+g	IeEA	.	461	21	:104	#^
+h	IeEA	.	461	21	:105	#_
+i	IeEA	.	464	15	:106	#`
+j	IeEA	.	464	15	:107	#a
+k	IeEA	.	464	15	:108	#b
+l	IeEA	.	464	15	:109	#c
+m	IeEA	.	464	15	:110	#d
+n	IeEA	.	464	15	:111	#e
+o	IeEA	.	464	15	:112	#f
+p	IeEA	.	464	15	:113	#g
+q	IeEA	.	464	15	:114	#h
+r	IeEA	.	473	23	:124	#r
+s	IeEA	.	475	50	:126	#t
+t	IeEA	.	475	50	:128	#v
+u	IeEA	.	475	50	:130	#x
+v	IeEA	.	475	50	:132	#z
+w	IeEA	.	475	50	:134	#|
+x	IeEA	.	475	50	:136	#~
+y	IeEA	.	475	50	:138	$"
+z	IeEA	.	475	50	:140	$$
+{	IeEA	.	482	72	:142	$&
+|	IeEA	.	482	72	:143	$'
+}	IeEA	.	482	72	:144	$(
+~	IeEA	.	482	72	:145	$)
+"!	IeEA	.	482	72	:146	$*
+""	IeEA	.	482	72	:147	$+
+"#	IeEA	.	482	72	:148	$,
+"$	IeEA	.	482	72	:149	$-
+"%	IeEA	.	482	89	:150	$.
+"&	IeEA	.	482	89	:151	$/
+"'	IeEA	.	482	89	:152	$0
+"(	IeEA	.	482	89	:153	$1
+")	IeEA	.	482	89	:154	$2
+"*	IeEA	.	482	89	:155	$3
+"+	IeEA	.	482	89	:156	$4
+",	IeEA	.	482	89	:157	$5
+"-	IeEA	.	482	121	:158	$6
+".	IeEA	.	482	121	:159	$7
+"/	IeEA	.	482	121	:160	$8
+"0	IeEA	.	482	121	:161	$9
+"1	IeEA	.	482	121	:162	$:
+"2	IeEA	.	482	121	:163	$;
+"3	IeEA	.	482	121	:164	$<
+"4	IeEA	.	482	121	:165	$=
+"5	IeEA	.	482	121	:166	$>
+"6	IeEA	.	482	121	:167	$?
+"7	IeEA	.	482	121	:168	$@
+"8	IeEA	.	482	121	:169	$A
+"9	IeEA	.	482	121	:170	$B
+":	IeEA	.	482	121	:171	$C
+";	IeEA	.	482	121	:172	$D
+"<	IeEA	.	482	121	:173	$E
+"=	IeEA	.	482	130	:174	$F
+">	IeEA	.	482	130	:175	$G
+"?	IeEA	.	482	130	:176	$H
+"@	IeEA	.	482	130	:177	$I
+"A	IeEA	.	482	130	:178	$J
+"B	IeEA	.	482	130	:179	$K
+"C	IeEA	.	482	130	:180	$L
+"D	IeEA	.	482	130	:181	$M
+"E	IeEA	.	482	130	:182	$N
+"F	IeEA	.	482	130	:183	$O
+"G	IeEA	.	482	130	:184	$P
+"H	IeEA	.	482	130	:185	$Q
+"I	IeEA	.	482	130	:186	$R
+"J	IeEA	.	482	130	:187	$S
+"K	IeEA	.	482	130	:188	$T
+"L	IeEA	.	482	130	:189	$U
+"M	IeEA	.	482	148	:190	$V
+"N	IeEA	.	482	148	:191	$W
+"O	IeEA	.	482	148	:192	$X
+"P	IeEA	.	482	148	:193	$Y
+"Q	IeEA	.	482	148	:194	$Z
+"R	IeEA	.	482	148	:195	$[
+"S	IeEA	.	482	148	:196	$\
+"T	IeEA	.	482	148	:197	$]
+"U	IeEA	.	482	113	:198	$^
+"V	IeEA	.	482	113	:199	$_
+"W	IeEA	.	482	113	:200	$`
+"X	IeEA	.	482	113	:201	$a
+"Y	IeEA	.	482	113	:202	$b
+"Z	IeEA	.	482	113	:203	$c
+"[	IeEA	.	482	113	:204	$d
+"\	IeEA	.	482	113	:205	$e
+"]	IeEA	.	482	60	:206	$f
+"^	IeEA	.	482	60	:207	$g
+"_	IeEA	.	482	60	:208	$h
+"`	IeEA	.	482	60	:209	$i
+"a	IeEA	.	482	60	:210	$j
+"b	IeEA	.	482	60	:211	$k
+"c	IeEA	.	482	60	:212	$l
+"d	IeEA	.	482	60	:213	$m
+"e	IeEA	.	482	34	:214	$n
+"f	IeEA	.	482	34	:215	$o
+"g	IeEA	.	482	34	:216	$p
+"h	IeEA	.	482	34	:217	$q
+"i	IeEA	.	482	34	:218	$r
+"j	IeEA	.	482	34	:219	$s
+"k	IeEA	.	482	34	:220	$t
+"l	IeEA	.	482	34	:221	$u
+"m	IeEA	.	482	34	:222	$v
+"n	IeEA	.	482	34	:223	$w
+"o	IeEA	.	482	34	:224	$x
+"p	IeEA	.	482	34	:225	$y
+"q	IeEA	.	482	34	:226	$z
+"r	IeEA	.	482	34	:227	${
+"s	IeEA	.	482	34	:228	$|
+"t	IeEA	.	482	34	:229	$}
+"u	IeEA	.	490	31	:230	$~
+"v	IeEA	.	490	66	:231	%!
+"w	IeEA	.	490	66	:232	%"
+"x	IeEA	.	490	43	:233	%#
+"y	IeEA	.	467	23	and_a0	#i
+"z	IeEA	.	469	50	and_a1	#j
+"{	IeEA	.	469	50	and_a2	#k
+"|	IeEA	.	469	50	and_a3	#l
+"}	IeEA	.	469	50	and_a4	#m
+"~	IeEA	.	469	50	and_a5	#n
+#!	IeEA	.	469	50	and_a6	#o
+#"	IeEA	.	469	50	and_a7	#p
+##	IeEA	.	469	50	and_a8	#q
+#$	IeEA	.	473	23	and_b0	#s
+#%	IeEA	.	475	50	and_b1	#u
+#&	IeEA	.	475	50	and_b2	#w
+#'	IeEA	.	475	50	and_b3	#y
+#(	IeEA	.	475	50	and_b4	#{
+#)	IeEA	.	475	50	and_b5	#}
+#*	IeEA	.	475	50	and_b6	$!
+#+	IeEA	.	475	50	and_b7	$#
+#,	IeEA	.	475	50	and_b8	$%
+#-	VB*O	.	220	8	14	#/	#0	#1	#2	#3	#4	U	V	Y	^	_	`	c	#-	2	1	2	dffs0	#[
+#.	IeE1	.	220	8	dffs1	#Z
+#/	VB*O	.	220	8	11	#0	#1	#2	#3	#4	U	V	^	_	`	#/	2	1	2	dffs2	#Y
+#0	VB*O	.	220	8	10	#1	#2	#3	#4	U	V	^	_	`	#0	2	1	2	dffs3	#X
+#1	VB*O	.	220	8	9	#2	#3	#4	U	V	^	_	`	#1	2	1	2	dffs4	#W
+#2	VB*O	.	220	8	8	#3	#4	U	V	^	_	`	#2	2	1	2	dffs5	#V
+#3	VB*O	.	220	8	7	#4	U	V	^	_	`	#3	2	1	2	dffs6	#U
+#4	VB*O	.	220	8	13	Q	R	S	U	V	W	X	^	_	`	a	b	#4	2	1	2	dffs7	#T
+#5	IeE1	.	220	8	dffs8	#S

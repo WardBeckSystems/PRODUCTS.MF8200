@@ -1,0 +1,74 @@
+|D8203
+Q6 <= 143.DB_MAX_OUTPUT_PORT_TYPE
+LRCK => 143.IN0
+LRCK => 143.IN1
+osc1 <= 217.DB_MAX_OUTPUT_PORT_TYPE
+D0 => 217.IN0
+D0 => 213.IN0
+D0 => 155.IN0
+D0 => 179.IN0
+D0 => 154.IN0
+SR1 => 217.IN1
+SR1 => 183.IN0
+SR1 => 166.IN1
+SR1 => 167.IN1
+SR1 => 161.IN2
+osc2 <= 213.DB_MAX_OUTPUT_PORT_TYPE
+SDATA <= 144.DB_MAX_OUTPUT_PORT_TYPE
+SDATA1 => 144.IN0
+D1 => 144.IN1
+SCLK1 <= 142.DB_MAX_OUTPUT_PORT_TYPE
+SCLK => 142.IN0
+VAL <= 184.DB_MAX_OUTPUT_PORT_TYPE
+D2 => 177.IN0
+CAL <= 176.DB_MAX_OUTPUT_PORT_TYPE
+S/M <= <GND>
+DFS <= <GND>
+PDN <= 191.DB_MAX_OUTPUT_PORT_TYPE
+MCLK <= 188.DB_MAX_OUTPUT_PORT_TYPE
+SR0 => 166.IN0
+SR0 => 167.IN0
+SR0 => 181.IN0
+SR0 => 162.IN2
+25M576 => 149.CLK
+25M576 => 173.IN0
+EXTREF => 154.IN1
+33M => 172.IN0
+128FS <= 64.DB_MAX_OUTPUT_PORT_TYPE
+
+
+|D8203|LPM_COUNTER:156
+clock => dffs[1].CLK
+clock => dffs[0].CLK
+clk_en => dffs[1].ENA
+clk_en => dffs[0].ENA
+aset => ~NO_FANOUT~
+aconst => ~NO_FANOUT~
+aload => ~NO_FANOUT~
+sset => ~NO_FANOUT~
+sconst => ~NO_FANOUT~
+sload => ~NO_FANOUT~
+data[0] => ~NO_FANOUT~
+data[1] => ~NO_FANOUT~
+cin => and_a[0].IN1
+cin => and_b[0].IN1
+q[0] <= dffs[0].DB_MAX_OUTPUT_PORT_TYPE
+q[1] <= dffs[1].DB_MAX_OUTPUT_PORT_TYPE
+eq[0] <= <GND>
+eq[1] <= <GND>
+eq[2] <= <GND>
+eq[3] <= <GND>
+eq[4] <= <GND>
+eq[5] <= <GND>
+eq[6] <= <GND>
+eq[7] <= <GND>
+eq[8] <= <GND>
+eq[9] <= <GND>
+eq[10] <= <GND>
+eq[11] <= <GND>
+eq[12] <= <GND>
+eq[13] <= <GND>
+eq[14] <= <GND>
+eq[15] <= <GND>
+
+

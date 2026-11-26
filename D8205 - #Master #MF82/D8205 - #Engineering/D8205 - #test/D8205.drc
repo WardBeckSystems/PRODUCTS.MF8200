@@ -1,0 +1,288 @@
+D8205.drc:
+
+
+Design Clearances (in mils):
+-------------------------------
+Silk Screen Clearance:  12.0mil
+Hole-Hole Clearance:    13.0mil
+Board Edge Clearance:   Not Defined
+
+
+Layer Clearances (in mils):
+-------------------------------
+
+Layer Name          Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+Top                     9.0       8.0       8.0      10.0       8.0      10.0
+GROUND                 10.0      10.0      10.0      10.0      10.0      10.0
+POWER                  10.0      10.0      10.0      10.0      10.0      10.0
+Bottom                  8.0       8.0       8.0      10.0       8.0      10.0
+
+
+Net Class Clearances (in mils):
+-------------------------------
+Net Class Name      Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+
+Net Clearances (In mils):
+-------------------------
+Net Name            Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+Net Class To Net Class Clearances (in mils):
+--------------------------------------------
+Net Class Names     Pad-Pad  Pad-Line Line-Line   Pad-Via  Via-Line   Via-Via
+
+
+
+Area Checked:
+-------------
+
+DRC Extents:            Entire Workspace
+
+
+DRC Report Options:
+-------------------
+
+Net List Compare:       Off
+Clearance Violations:   On
+Text Violations:        Off
+Net List Violations:    On
+Unrouted Nets:          On
+Unconnected Pins:       Off
+Net Length Violations:  Off
+Silk Violations:        Off
+Copper Pour Violations: On
+Plane Violations:       Off
+Component Violations:   Off
+Drill Violations:       Off
+
+DRC Errors:
+-----------
+
+
+NETLIST VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+CLEARANCE VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+UNROUTED NETS:
+
+Error 1 -- Net GNDD not routed.
+   * Net GNDD partition 1 contains:
+   * Pad U6-8 at (5775.0,6275.0) mils
+   * Pad U6-19 at (5975.0,6575.0) mils
+   * Pad U5-14 at (7275.0,7200.0) mils
+   * Pad H8-3 at (5675.0,6825.0) mils
+   * Pad H5-3 at (5375.0,6825.0) mils
+   * Pad U4-12 at (7941.6,5900.0) mils
+   * Pad U4-19 at (8079.4,5900.0) mils
+   * Pad U4-27 at (8236.9,5900.0) mils
+   * Pad U4-233 at (7624.9,6138.0) mils
+   * Pad U4-232 at (7624.9,6157.7) mils
+   * Pad U4-231 at (7624.9,6177.4) mils
+   * Pad U4-230 at (7624.9,6197.0) mils
+   * Pad U4-229 at (7624.9,6216.7) mils
+   * Pad U4-228 at (7624.9,6236.4) mils
+   * Pad U4-220 at (7624.9,6393.9) mils
+   * Pad U4-212 at (7624.9,6551.5) mils
+   * Pad U4-196 at (7624.9,6866.5) mils
+   * Pad U4-195 at (7624.9,6886.2) mils
+   * Pad U4-181 at (7624.9,7161.9) mils
+   * Pad U4-34 at (8374.8,5900.0) mils
+   * Pad U4-43 at (8552.0,5900.0) mils
+   * Pad U4-53 at (8748.9,5900.0) mils
+   * Pad U4-61 at (8986.9,6000.1) mils
+   * Pad U4-67 at (8986.9,6118.3) mils
+   * Pad U4-78 at (8986.9,6334.9) mils
+   * Pad U4-95 at (8986.9,6669.6) mils
+   * Pad U4-110 at (8986.9,6965.0) mils
+   * Pad U4-120 at (8986.9,7161.9) mils
+   * Pad U4-128 at (8748.9,7262.0) mils
+   * Pad U4-135 at (8611.1,7262.0) mils
+   * Pad U4-139 at (8532.3,7262.0) mils
+   * Pad U4-148 at (8355.1,7262.0) mils
+   * Pad U4-180 at (7725.0,7262.0) mils
+   * Pad U4-172 at (7882.5,7262.0) mils
+   * Pad U4-164 at (8040.0,7262.0) mils
+   * Pad U4-156 at (8197.6,7262.0) mils
+   * Pad H6-3 at (5475.0,6825.0) mils
+   * Pad H7-3 at (5575.0,6825.0) mils
+   * Pad H4-3 at (5275.0,6825.0) mils
+   * Pad TRS1-7 at (4650.0,5230.0) mils
+   * Pad C19-2 at (6475.0,5900.0) mils
+   * Pad L1-2 at (4400.0,7550.0) mils
+   * Pad C25-2 at (5975.0,6675.0) mils
+   * Pad C26-2 at (5775.0,5750.0) mils
+   * Pad C27-2 at (5775.0,5850.0) mils
+   * Pad RV1-ccw at (4975.0,7025.0) mils
+   * Pad RV2-ccw at (4975.0,6825.0) mils
+   * Pad L4-2 at (4400.0,7250.0) mils
+   * Pad L3-2 at (4400.0,7350.0) mils
+   * Pad L2-2 at (4400.0,7450.0) mils
+   * Pad T1-2 at (6025.0,5225.0) mils
+   * Pad C35-2 at (7716.0,7350.0) mils
+   * Pad C34-2 at (7775.0,5641.0) mils
+   * Pad C21-2 at (8650.0,5666.0) mils
+   * Pad C23-2 at (9100.0,5841.0) mils
+   * Pad C24-2 at (9234.0,6500.0) mils
+   * Pad R8-2 at (11625.0,7125.0) mils
+   * Pad C30-2 at (9950.0,5300.0) mils
+   * Pad REG1-1 at (11225.0,5800.0) mils
+   * Pad REG1-2 at (11125.0,5800.0) mils
+   * Pad REG1-23 at (11125.0,5200.0) mils
+   * Pad REG1-11 at (10225.0,5800.0) mils
+   * Pad REG1-12 at (10125.0,5800.0) mils
+   * Pad C20-2 at (9450.0,6500.0) mils
+   * Pad OSC1-4 at (9150.0,7025.0) mils
+   * Pad C29-2 at (11425.0,5300.0) mils
+   * Pad C28-1 at (11675.0,5350.0) mils
+   * Pad C33-2 at (11425.0,5800.0) mils
+   * Pad C15-2 at (10250.0,7350.0) mils
+   * Pad U3-24 at (10100.0,7255.0) mils
+   * Pad U3-22 at (10200.0,7255.0) mils
+   * Pad C13-2 at (10250.0,7475.0) mils
+   * Pad C6-2 at (11175.0,7350.0) mils
+   * Pad C2-2 at (11175.0,7475.0) mils
+   * Pad U1-24 at (11025.0,7255.0) mils
+   * Pad U1-22 at (11125.0,7255.0) mils
+   * Pad C22-2 at (8516.0,7375.0) mils
+   * Pad T11-2 at (13775.0,6025.0) mils
+   * Pad T8-2 at (13775.0,6400.0) mils
+   * Pad T6-2 at (13200.0,6400.0) mils
+   * Pad T5-2 at (13200.0,6775.0) mils
+   * Pad T4-2 at (13775.0,6775.0) mils
+   * Pad T10-2 at (13200.0,6025.0) mils
+   * Pad T3-2 at (13200.0,7150.0) mils
+   * Pad R7-2 at (12500.0,7125.0) mils
+   * Pad C32-1 at (12950.0,5400.0) mils
+   * Pad C31-1 at (13050.0,5600.0) mils
+   * Pad C9-1 at (12300.0,6425.0) mils
+   * Pad C8-1 at (12300.0,6300.0) mils
+   * Pad C4-2 at (12400.0,6300.0) mils
+   * Pad C3-2 at (12400.0,6425.0) mils
+   * Pad P1-27 at (14725.0,5347.0) mils
+   * Pad P1-28 at (14725.0,5347.0) mils
+   * Pad REG2-1 at (13200.0,5600.0) mils
+   * Net GNDD partition 2 contains:
+   * Pad U4-48 at (8650.4,5900.0) mils
+   * Net GNDD partition 3 contains:
+   * Pad U4-88 at (8986.9,6531.8) mils
+   * Net GNDD partition 4 contains:
+   * Pad U4-97 at (8986.9,6709.0) mils
+   * Net GNDD partition 5 contains:
+   * Pad U4-112 at (8986.9,7004.3) mils
+Error 2 -- Net +5 not routed.
+   * Net +5 partition 1 contains:
+   * Pad U6-1 at (5075.0,6275.0) mils
+   * Pad U6-20 at (5875.0,6575.0) mils
+   * Pad U5-28 at (6675.0,5900.0) mils
+   * Pad U4-3 at (7764.4,5900.0) mils
+   * Pad U4-15 at (8000.7,5900.0) mils
+   * Pad U4-23 at (8158.2,5900.0) mils
+   * Pad U4-235 at (7624.9,6098.6) mils
+   * Pad U4-221 at (7624.9,6374.3) mils
+   * Pad U4-219 at (7624.9,6413.6) mils
+   * Pad U4-205 at (7624.9,6689.3) mils
+   * Pad U4-197 at (7624.9,6846.8) mils
+   * Pad U4-188 at (7624.9,7024.0) mils
+   * Pad U4-39 at (8473.2,5900.0) mils
+   * Pad U4-47 at (8630.7,5900.0) mils
+   * Pad U4-62 at (8986.9,6019.8) mils
+   * Pad U4-63 at (8986.9,6039.5) mils
+   * Pad U4-86 at (8986.9,6492.4) mils
+   * Pad U4-87 at (8986.9,6512.1) mils
+   * Pad U4-96 at (8986.9,6689.3) mils
+   * Pad U4-103 at (8986.9,6827.1) mils
+   * Pad U4-111 at (8986.9,6984.7) mils
+   * Pad U4-124 at (8827.6,7262.0) mils
+   * Pad U4-133 at (8650.4,7262.0) mils
+   * Pad U4-144 at (8433.8,7262.0) mils
+   * Pad U4-143 at (8453.5,7262.0) mils
+   * Pad U4-176 at (7803.8,7262.0) mils
+   * Pad U4-168 at (7961.3,7262.0) mils
+   * Pad U4-160 at (8118.8,7262.0) mils
+   * Pad U4-152 at (8276.3,7262.0) mils
+   * Pad C19-1 at (6575.0,5900.0) mils
+   * Pad RN1-1 at (4975.0,6700.0) mils
+   * Pad C25-1 at (5875.0,6675.0) mils
+   * Pad RV1-CW at (4475.0,7025.0) mils
+   * Pad RV2-CW at (4475.0,6825.0) mils
+   * Pad C35-1 at (7850.0,7350.0) mils
+   * Pad C34-1 at (7775.0,5775.0) mils
+   * Pad C21-1 at (8650.0,5800.0) mils
+   * Pad C23-1 at (9100.0,5975.0) mils
+   * Pad C24-1 at (9100.0,6500.0) mils
+   * Pad R17-1 at (10450.0,6400.0) mils
+   * Pad R1-1 at (10675.0,6500.0) mils
+   * Pad R30-1 at (11225.0,5900.0) mils
+   * Pad C20-1 at (9450.0,6600.0) mils
+   * Pad OSC1-8 at (9450.0,6725.0) mils
+   * Pad C33-1 at (11425.0,5900.0) mils
+   * Pad C15-1 at (10150.0,7350.0) mils
+   * Pad U3-23 at (10150.0,7255.0) mils
+   * Pad C13-1 at (10150.0,7475.0) mils
+   * Pad C6-1 at (11075.0,7350.0) mils
+   * Pad C2-1 at (11075.0,7475.0) mils
+   * Pad U2-1 at (12500.0,6581.0) mils
+   * Pad U1-23 at (11075.0,7255.0) mils
+   * Pad C22-1 at (8650.0,7375.0) mils
+   * Pad C4-1 at (12500.0,6300.0) mils
+   * Pad C3-1 at (12500.0,6425.0) mils
+   * Pad R4-1 at (9375.0,6200.0) mils
+   * Pad R14-1 at (9375.0,6100.0) mils
+   * Net +5 partition 2 contains:
+   * Pad U4-31 at (8315.7,5900.0) mils
+   * Net +5 partition 3 contains:
+   * Pad U4-38 at (8453.5,5900.0) mils
+   * Net +5 partition 4 contains:
+   * Pad U4-49 at (8670.1,5900.0) mils
+   * Net +5 partition 5 contains:
+   * Pad U4-116 at (8986.9,7083.1) mils
+   * Net +5 partition 6 contains:
+   * Pad U4-134 at (8630.7,7262.0) mils
+Error 3 -- Net SCK not routed.
+   * Net SCK partition 1 contains:
+   * Pad U6-14 at (6375.0,6275.0) mils
+   * Pad U4-76 at (8986.9,6295.5) mils
+   * Pad U3-28 at (9900.0,7255.0) mils
+   * Pad U1-28 at (10825.0,7255.0) mils
+   * Net SCK partition 2 contains:
+   * Pad U4-73 at (8986.9,6236.4) mils
+
+0 warning(s) detected.
+3 error(s) detected.
+
+COPPER POUR VIOLATIONS:
+
+
+0 warning(s) detected.
+0 error(s) detected.
+
+DRC Summary:
+------------
+
+Netlist:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Clearance:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0
+Unrouted Nets:
+	Errors:         3
+	Warnings:       0
+	Ignored Errors: 0
+Copper Pour:
+	Errors:         0
+	Warnings:       0
+	Ignored Errors: 0

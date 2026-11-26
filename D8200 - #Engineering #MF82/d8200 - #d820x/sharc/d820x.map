@@ -1,0 +1,251 @@
+
+
+PROCESSOR PROJECT: .\D820X.DXE
+
+
+
+
+Memory Map of LinkProject  "p0"
+
+Name            Start Address  End Address   Type  Qualifier       Width  Memory-Words-Used   Memory-Words-Unused
+seg_rth         0x20000        0x200ff       PM    RAM             0x30   0x80                0x80               
+seg_pmco        0x20100        0x20fff       PM    RAM             0x30   0x32d               0xbd3              
+seg_pmdf        0x21000        0x21fff       PM    RAM             0x30   0x433               0xbcd              
+seg_pmda        0x23000        0x23fff       PM    RAM             0x20   0x0                 0x1000             
+seg_dmdf        0x24000        0x25fff       DM    RAM             0x28   0x0                 0x2000             
+seg_dmda        0x27000        0x27fff       DM    RAM             0x20   0x7c                0xf84              
+
+
+Memory usage information 
+
+The following output sections have been located in the following memory 'seg_rth'
+Output Section           Type           StartAddress   Size in words  
+seg_rth                  SHT_PROGBITS   0x20000          0x80             
+Total free space available in memory 'seg_rth' is 0x80 words 
+
+The following output sections have been located in the following memory 'seg_pmco'
+Output Section           Type           StartAddress   Size in words  
+seg_pmco                 SHT_PROGBITS   0x20100          0x32d            
+Total free space available in memory 'seg_pmco' is 0xbd3 words 
+
+The following output sections have been located in the following memory 'seg_pmdf'
+Output Section           Type           StartAddress   Size in words  
+seg_pmdf                 SHT_PROGBITS   0x21000          0x433            
+Total free space available in memory 'seg_pmdf' is 0xbcd words 
+
+The following output sections have been located in the following memory 'seg_pmda'
+Output Section           Type           StartAddress   Size in words  
+seg_pmda                 SHT_NULL       0x0              0x0              
+Total free space available in memory 'seg_pmda' is 0x1000 words 
+
+The following output sections have been located in the following memory 'seg_dmdf'
+Output Section           Type           StartAddress   Size in words  
+seg_dmdf                 SHT_NULL       0x0              0x0              
+Total free space available in memory 'seg_dmdf' is 0x2000 words 
+
+The following output sections have been located in the following memory 'seg_dmda'
+Output Section           Type           StartAddress   Size in words  
+seg_dmda                 SHT_PROGBITS   0x27000          0x7c             
+Total free space available in memory 'seg_dmda' is 0xf84 words 
+
+
+
+
+Input objects used to create the executable image are
+	Input file H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ
+	Input file H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ
+
+
+Name                          Demangled Name                 Address      Size        Binding     Filename                                                    Section        
+ASTAT_R_save_sport0                                          0x2706e      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+ASTAT_R_save_sport1                                          0x27075      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+D8205_ap_ms_1                                                0x202bf      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ap_ms_2                                                0x202c7      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_beg                                                    0x2014f      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_case_0                                                 0x20293      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_case_1                                                 0x20298      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_case_2                                                 0x2029d      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_case_3                                                 0x202a2      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_case_next                                              0x202a7      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_1_case_0                                            0x202cf      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_1_case_1                                            0x202d2      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_1_case_2                                            0x202d5      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_1_case_3                                            0x202d8      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_1_case_next                                         0x202da      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_2_case_0                                            0x202e1      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_2_case_1                                            0x202e4      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_2_case_2                                            0x202e7      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_2_case_3                                            0x202ea      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_ch_2_case_next                                         0x202ec      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_float_samples                                          0x202b3      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_main                                                   0x20150      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_mono_control                                           0x202af      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8205_trm_lktb                                               0x21128      0x100       STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+D8205_vol_lktb                                               0x21028      0x100       STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+D8206_beg                                                    0x20167      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8206_frq_lktb                                               0x21228      0x100       STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+D8206_main                                                   0x20168      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8206_vol_lktb                                               0x21328      0x100       STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+D8208_beg                                                    0x2015b      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_case_0                                                 0x20333      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_case_1                                                 0x20338      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_case_2                                                 0x2033d      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_case_3                                                 0x20342      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_case_next                                              0x20347      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_main                                                   0x2015c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_sp_end                                                 0x2034d      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_sp_skip_invert                                         0x20323      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_sp_skip_mono                                           0x20329      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+D8208_sp_skip_tstn                                           0x2031c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+MODE1_R_save_sport0                                          0x2706f      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+MODE1_R_save_sport1                                          0x27076      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+R0_R_save_sport0                                             0x27072      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+R0_R_save_sport1                                             0x27079      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+R1_R_save_sport0                                             0x27073      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+R1_R_save_sport1                                             0x2707a      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+R4_R_save_sport0                                             0x27074      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+R4_R_save_sport1                                             0x2707b      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT0_DMA_rx_buf                                            0x27008      0x8         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT0_DMA_tx_buf                                            0x27000      0x8         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT0_rx_tcb                                                0x27020      0x9         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT0_tx_tcb                                                0x27029      0x9         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT1_DMA_rx_buf                                            0x27018      0x8         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT1_DMA_tx_buf                                            0x27010      0x8         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT1_rx_tcb                                                0x27032      0x9         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+SPORT1_tx_tcb                                                0x2703b      0x9         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+USTAT1_R_save_sport0                                         0x27070      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+USTAT1_R_save_sport1                                         0x27077      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+USTAT2_R_save_sport0                                         0x27071      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+USTAT2_R_save_sport1                                         0x27078      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+___sin_path                                                  0x203f8      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+_cosf                                                        0x203eb      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+_float_divide                                                0x203e2      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+_set_SPORT0                                                  0x20218      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+_set_SPORT1                                                  0x20239      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+_sinf                                                        0x203ee      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+compute_R                                                    0x20408      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+compute_f                                                    0x20402      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+compute_modulo                                               0x203fc      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+compute_poly                                                 0x2040b      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+compute_sign                                                 0x2040f      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+cpr_end                                                      0x20215      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+ctrl_proc                                                    0x201c6      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+delay                                                        0x20172      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+delay_cnt                                                    0x2704e      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+dl                                                           0x20173      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+form_testtone_sampl                                          0x203d2      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+ftt_1                                                        0x203dc      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+gtt_1                                                        0x203bd      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+gtt_2                                                        0x203c1      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+init_D8205                                                   0x2025a      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+init_D8206                                                   0x20350      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+init_D8208                                                   0x202f2      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+jumpers_analize_D8205                                        0x2025d      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+jumpers_analize_D8206                                        0x20353      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+jumpers_analize_D8208                                        0x202f5      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+reg_save                                                     0x203f0      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+regs                                                         0x27050      0x1e        STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+regs_flt                                                     0x2100a      0x1e        STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+rx_buf_CH1                                                   0x27044      0x2         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+rx_buf_CH2                                                   0x27048      0x2         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+rx_buf_silence                                               0x2704c      0x2         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+sample_proc_D8205                                            0x20289      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+sample_proc_D8206                                            0x20390      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+sample_proc_D8208                                            0x20314      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+seg_dmda                                                     0x27000      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+seg_pmco                                                     0x20100      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+seg_pmdf                                                     0x21000      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+sine_data                                                    0x21428      0xb         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+sp_stp_0                                                     0x2039a      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+sp_stp_1                                                     0x2039c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+sp_stp_2                                                     0x203ad      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+sp_stp_3                                                     0x203af      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+sp_stp_4                                                     0x203b8      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+testtone_init                                                0x203c4      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+timeout                                                      0x2704f      0x1         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+tt_att_val                                                   0x21002      0x8         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+tt_freq_val                                                  0x21000      0x2         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              5              
+tx_buf_CH1                                                   0x27046      0x2         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+tx_buf_CH2                                                   0x2704a      0x2         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              7              
+wait_for_FRAMECODE                                           0x20124      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+wait_for_FRAMECODE_1                                         0x20136      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+SPORT0_r_asserted                                            0x2017c      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+SPORT0_t_asserted                                            0x201a3      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+SPORT1_r_asserted                                            0x201a4      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+SPORT1_t_asserted                                            0x201c5      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+start                                                        0x20100      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ              4              
+___lib_CB15I                                                 0x20058      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_CB7I                                                  0x20054      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_EP0I                                                  0x20040      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_EP1I                                                  0x20044      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_EP2I                                                  0x20048      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_EP3I                                                  0x2004c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_FPINV                                                 0x2006c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_FPOVF                                                 0x20064      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_FPUNF                                                 0x20068      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_FXOVF                                                 0x20060      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_IRQ0I                                                 0x20020      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_LP2I                                                  0x20038      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_LP3I                                                  0x2003c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_LSRQ                                                  0x20050      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_RSRV1                                                 0x20008      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_RSRV2                                                 0x20024      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_SPR1I                                                 0x2002c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_SPT1I                                                 0x20034      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_USW0                                                  0x20070      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_USW1                                                  0x20074      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_USW2                                                  0x20078      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_USW3                                                  0x2007c      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_VIRPTI                                                0x20014      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+end_setup                                                    0x20429      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              4              
+seg_pmco                                                     0x20412      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              4              
+seg_rth                                                      0x20000      0x0         STB_LOCAL   H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_IRQ1I                                                 0x2001c      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_IRQ2I                                                 0x20018      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_RSRV0                                                 0x20000      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_RSTI                                                  0x20004      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_SOVFI                                                 0x2000c      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_SPR0I                                                 0x20028      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_SPT0I                                                 0x20030      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_TMZHI                                                 0x20010      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+___lib_TMZLI                                                 0x2005c      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              3              
+init_proc_registers                                          0x20412      0x0         STB_GLOBAL  H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ              4              
+
+
+Input sections that map into the given output sections
+(Note that an Address of zero usually implies that the section could not be mapped)
+
+Output Section seg_rth
+Input section                  Address      Size        Input file                                        
+seg_rth                        0x20000      0x80        H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ    
+
+Output Section seg_pmco
+Input section                  Address      Size        Input file                                        
+seg_pmco                       0x20100      0x312       H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ    
+seg_pmco                       0x20412      0x1b        H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XINIT.DOJ    
+
+Output Section seg_pmdf
+Input section                  Address      Size        Input file                                        
+seg_pmdf                       0x21000      0x433       H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ    
+
+Output Section seg_pmda
+No input section mapped 
+
+Output Section seg_dmda
+Input section                  Address      Size        Input file                                        
+seg_dmda                       0x27000      0x7c        H:\D82XX\D8200\D820X\SHARC\DEBUG\D820XCORE.DOJ    
+
+Output Section seg_dmdf
+No input section mapped 
+
+Output Section .coff.stringstab
+No input section mapped 
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,31 @@
+NDB006
+The number of symbol table entries is: 1
+The length of the symbol table is: 13
+
+Index Hierarchy Path
+----- --------------
+!	&null_hpath&
+
+The number of name info structs is : 19
+
+InsOrder BitField SymTableIndex NextSyn SynParent Loc ChainType NextChain ChainParent FanOut DirExp ParExp ShareExp NodeName
+-------- -------- ------------- ------- --------- --- --------- --------- ----------- ------ ------ ------ -------- --------
+"	IGdW	!	:1	"#
+#	IGdG	!	:12	"!
+$	IGdG	!	:13	~
+%	Ky'5	!	2	2	%	:14	}
+&	IGdW	!	:15	z
+'	IGdW	!	:16	y
+(	IGdW	!	:17	x
+)	IGdG	!	:4	""
+*	IGdG	!	:5	|
++	IGdW	!	:6	{
+,	IGdW	!	:7	w
+-	IGdW	!	:8	v
+.	(@>U^	!	5	0	4	/	2	%	clk	o
+/	Ky&}	!	2	3	/	clk12	q
+0	IGdq	!	clk24	s
+1	Ky&}	!	1	1	clk4	r
+2	Ky&}	!	2	1	%	clk8	t
+3	Ky&}	!	1	3	PIC-CLK	p
+4	IGdq	!	SHARC-CLK	u

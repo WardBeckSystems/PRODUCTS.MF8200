@@ -1,0 +1,301 @@
+
+
+    Aperture Information                                          14-212.PCB
+
+                                    WARD-BECK
+
+                         Aperture and Tool Descriptions
+    ========================================================================
+
+    Code   Shape    X    Y     Hole  Type   Comment
+    ------------------------------------------------------------------------
+    D10    Ellipse  004  004   000   Draw   4 Mil Round Line Draw
+    D11    Ellipse  008  008   000   Draw   8 Mil Round Line Draw
+    D12    Ellipse  010  010   000   Draw   10 Mil Round Line Draw
+    D13    Ellipse  012  012   000   Draw   12 Mil Round Line Draw
+    D14    Ellipse  014  014   000   Draw   14 Mil Round Line Draw
+    D15    Ellipse  020  020   000   Draw   20 Mil Round Line Draw
+    D16    Ellipse  024  024   000   Draw   24 Mil Round Line Draw
+    D17    Ellipse  040  040   000   Draw   40 Mil Round Line Draw
+    D18    Ellipse  050  050   000   Draw   50 Mil Round Line Draw
+    D19    Ellipse  060  060   000   Draw   60 Mil Round Line Draw
+    D20    Ellipse  080  080   000   Draw   80 Mil Round Line Draw
+    D21    Ellipse  050  050   000   Flash  50 Mil Round Pad
+    D22    Ellipse  060  060   000   Flash  60 Mil Round Pad
+    D23    Ellipse  060  070   000   Flash  60x70 Mil Ellipse Pad
+    D24    Ellipse  070  070   000   Flash  70 Mil Round Pad
+    D25    Ellipse  074  074   000   Flash  74 Mil Round Pad
+    D26    Ellipse  074  100   000   Flash  74x100 Mil Ellipse Pad
+    D27    Ellipse  080  060   000   Flash  80x60 Mil Ellipse Pad
+    D28    Ellipse  084  084   000   Flash  84 Mil Mt. Hole (Cross-Hair)
+    D29    Ellipse  110  110   000   Flash  110 Mil Mt. Hole (Cross-Hair)
+    D30    Ellipse  200  200   000   Flash  200 Mil Mt. Hole (Cross-Hair)
+    D31    Ellipse  220  220   000   Flash  220 Mil Mt. Hole (Cross-Hair)
+    D32    Ellipse  250  250   000   Flash  250 Mil Mt. Hole (Cross-Hair)
+    D33    Oval     060  060   000   Flash  60 Mil Oval Pad
+    D34    Oval     060  070   000   Flash  60x70 Mil Oval Pad
+    D35    Oval     070  060   000   Flash  70x60 Mil Oval Pad
+    D36    Rd Rect  500  062   000   Flash  500x62 Mil RdRect Pad
+    D37    Sq Rect  026  094   000   Flash  26x94 Mil SqRect Pad
+    D38    Sq Rect  060  060   000   Flash  60 Mil Square Pad
+    D39    Sq Rect  070  070   000   Flash  70 Mil Square Pad
+    D40    Sq Rect  080  060   000   Flash  80x60 Mil SqRect Pad
+    D41    Ellipse  040  040   000   Flash  40 Mil Round Via
+    D42    Ellipse  070  080   000   Flash  70x80 Mil Ellipse Solder Mask
+    D43    Ellipse  080  080   000   Flash  80 Mil Round Solder Mask
+    D44    Ellipse  084  084   000   Flash  84 Mil Round Solder Mask
+    D45    Ellipse  084  110   000   Flash  84x110 Mil Ellipse Solder Mask
+    D46    Ellipse  090  070   000   Flash  90x70 Mil Ellipse Solder Mask
+    D47    Oval     070  070   000   Flash  70 Mil Oval Solder Mask
+    D48    Oval     070  080   000   Flash  70x80 Mil Oval Solder Mask
+    D49    Oval     080  070   000   Flash  80x70 Mil Oval Solder Mask
+    D50    Rd Rect  510  072   000   Flash  510x72 Mil RdRect Solder Mask
+    D51    Sq Rect  036  104   000   Flash  36x104 Mil SqRect Solder Mask
+    D52    Sq Rect  080  080   000   Flash  80 Mil Square Solder Mask
+    D53    Sq Rect  090  070   000   Flash  90x70 Mil SqRect Solder Mask
+    
+
+
+    Code   Hole Diameter
+    --------------------
+    T01    024
+    T02    030
+    T03    036
+    T04    038
+    T05    040
+    T06    045
+    T07    050
+    T08    084
+    T09    110
+    T10    124
+    T11    250
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    WARD-BECK
+
+    20-Jul-00  10:51                                                 Page  1
+
+    Aperture Information                                          14-212.PCB
+
+                                    WARD-BECK
+
+                          Aperture and Tool Assignments
+    ========================================================================
+
+    Item                     Normal  S Mask   Plane   Thermal  Drl Sym  Tool
+    ------------------------------------------------------------------------
+    DRAW APERTURE            D10      -        -       -        -        -
+    LINE_008                 D11      -        -       -        -        -
+    LINE_010                 D12      -        -       -        -        -
+    LINE_012                 D13      -        -       -        -        -
+    LINE_014                 D14      -        -       -        -        -
+    LINE_016                  *       -        -       -        -        -
+    LINE_020                 D15      -        -       -        -        -
+    LINE_024                 D16      -        -       -        -        -
+    LINE_040                 D17      -        -       -        -        -
+    LINE_050                 D18      -        -       -        -        -
+    LINE_060                 D19      -        -       -        -        -
+    LINE_066                  *       -        -       -        -        -
+    LINE_070                  *       -        -       -        -        -
+    LINE_080                 D20      -        -       -        -        -
+    P_EL_0044_0044_030_AL     *       *        *       *        -        -
+    P_EL_0060_0060_038_AL    D22     D24       *       *        -        -
+    P_EL_0064_0064_038_AL     *       *        *       *        -        -
+    P_EL_0070_0050_038_AL     *       *        *       *        -        -
+    P_EL_0070_0070_050_AL    D24     D43       *       *        -        -
+    P_EL_0074_0060_036_AL     *       *        *       *        -        -
+    P_EL_0074_0100_040_AL    D26     D45       *       *        -        -
+    P_EL_0080_0080_050_AL     *       *        *       *        -        -
+    P_EL_0094_0094_050_AL     *       *        *       *        -        -
+    P_EL_0100_0100_050_AL     *       *        *       *        -        -
+    P_EL_0124_0100_050_AL     *       *        *       *        -        -
+    P_MH_0200_0200_124_AL    D30      -        *       -        -        -
+    P_MH_0220_0220_110_AL    D31      -        *       -        -        -
+    P_OV_0050_0060_038_AL     *       *        *       *        -        -
+    P_OV_0050_0100_036_AL     *       *        *       *        -        -
+    P_OV_0070_0060_038_AL    D35     D49       *       *        -        -
+    P_OV_0100_0050_036_AL     *       *        *       *        -        -
+    P_RR_0500_0092_000_BL     *       *        -       -        -        -
+    P_RR_0500_0092_000_TL     *       *        -       -        -        -
+    P_SQ_0050_0060_038_AL     *       *        *       *        -        -
+    P_SQ_0050_0100_036_AL     *       *        *       *        -        -
+    P_SQ_0060_0060_036_AL     *       *        *       *        -        -
+    P_SQ_0060_0060_038_AL    D38     D39       *       *        -        -
+    P_SQ_0070_0070_050_AL     *       *        *       *        -        -
+    P_SQ_0080_0080_050_AL     *       *        *       *        -        -
+    V_CR_040_024             D41     D21       *       *        -        -
+    V_CR_050_024              *       *        *       *        -        -
+    HOLE_024                  -       -        -       -        *       T01
+    HOLE_030                  -       -        -       -        *       T02
+    HOLE_036                  -       -        -       -        *       T03
+    HOLE_038                  -       -        -       -        *       T04
+    HOLE_040                  -       -        -       -        *       T05
+    HOLE_050                  -       -        -       -        *       T07
+    HOLE_110                  -       -        -       -        *       T09
+    HOLE_124                  -       -        -       -        *       T10
+    
+
+    - : Not applicable.                   * : Aperture/tool is not assigned.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    WARD-BECK
+
+    20-Jul-00  10:51                                                 Page  2

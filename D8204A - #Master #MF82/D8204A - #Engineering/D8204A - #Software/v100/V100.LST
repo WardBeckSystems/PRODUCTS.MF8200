@@ -1,0 +1,1480 @@
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00001         ERRORLEVEL -302
+                      00002 ;********************************************************
+                      00003 ;       D8204A AES\EBU DA 
+                      00004 ;       VERSION V1.00
+                      00005 ;       June 13, 2005
+                      00006 ;********************************************************
+                      00007 
+                      00008 ;************ CPU CONTROL MACROS **********
+                      00009 
+                      00010 BANK0   MACRO
+                      00011         BCF STATUS,5
+                      00012         BCF STATUS,6
+                      00013         ENDM
+                      00014 
+                      00015 BANK1   MACRO
+                      00016         BSF STATUS,5
+                      00017         BCF STATUS,6
+                      00018         ENDM
+                      00019 
+                      00020 BANK2   MACRO
+                      00021         BCF STATUS,5
+                      00022         BSF STATUS,6
+                      00023         ENDM
+                      00024 
+                      00025 BANK3   MACRO
+                      00026         BSF STATUS,5
+                      00027         BSF STATUS,6
+                      00028         ENDM
+                      00029 
+                      00030 PBCLOCK MACRO
+                      00031         BSF PORTC,1
+                      00032         BCF PORTC,1
+                      00033         ENDM
+                      00034 
+                      00035 CLOCK4392       MACRO
+                      00036         BSF PORTD,1
+                      00037         BCF PORTD,1
+                      00038         ENDM
+                      00039 
+                      00040 ;************ PROGRAM CONSTANTS*************
+                      00041 
+                      00042         #INCLUDE "P16f874.INC"
+                      00001         LIST
+                      00002 ; P16F874.INC  Standard Header File, Version 1.00    Microchip Technology, Inc.
+                      00374         LIST
+                      00043 
+  00000005            00044 PCONSTANT       EQU     5
+                      00045                                                                                                         
+                                                                                                                            
+                      00046 ;default cs8420 settings
+                      00047 
+  00000000            00048 CS8420REG1DEF   EQU B'00000000' ; Miscellaneous Control 1 (1)
+  00000000            00049 CS8420REG2DEF   EQU B'00000000' ; Miscellaneous Control 2 (2)
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+  00000095            00050 CS8420REG3DEF   EQU B'10010101' ; Data Flow Control (3)
+  00000049            00051 CS8420REG4DEF   EQU B'01001001' ; Clock Flow Control (4)
+  00000000            00052 CS8420REG5DEF   EQU B'00000000' ; Serial Audio Input Port Data Format (5)
+  00000082            00053 CS8420REG6DEF   EQU B'10000010' ; Serial Audio Output Port Data Format (6)
+  00000000            00054 CS8420REG9DEF   EQU B'00000000' ; Interupt 1 Register Mask (9) 0=masked-
+  00000010            00055 CS8420REG17DEF  EQU B'00010000' ; Receive Error Mask (17)
+                      00056 
+  000000D5            00057 CS8420REG3OFF   EQU B'11010101'
+                      00058 
+  00000080            00059 CS4392REG1DEF   EQU B'10000000' ; Mode Control 1 (1)
+  00000069            00060 CS4392REG2DEF   EQU B'01101001' ; Volume and Mixing Control (2)
+  00000000            00061 CS4392REG3DEF   EQU B'00000000' ; Channel A Volume Control (3)
+  00000000            00062 CS4392REG4DEF   EQU B'00000000' ; Channel B Volume Control (4)
+  00000020            00063 CS4392REG5DEF   EQU B'00100000' ; Mode Control 2 (5)
+  00000010            00064 CS4392REG6DEF   EQU B'00010000' ; Mode Control 3 (6)
+                      00065 
+  00000030            00066 CS4392REG5START EQU B'00110000' ; Mode Control 2 (5)
+                      00067 
+  00000069            00068 CS4392REG2_LEFT_RIGHT   EQU B'01101001' ; Volume and Mixing Control (2)
+  00000065            00069 CS4392REG2_RIGHT_RIGHT  EQU B'01100101' ; Volume and Mixing Control (2)
+  0000006D            00070 CS4392REG2_MONO_RIGHT   EQU B'01101101' ; Volume and Mixing Control (2)
+  00000061            00071 CS4392REG2_MUTE_RIGHT   EQU B'01100001' ; Volume and Mixing Control (2)
+  0000006A            00072 CS4392REG2_LEFT_LEFT    EQU B'01101010' ; Volume and Mixing Control (2)
+  00000066            00073 CS4392REG2_RIGHT_LEFT   EQU B'01100110' ; Volume and Mixing Control (2)
+  0000006E            00074 CS4392REG2_MONO_LEFT    EQU B'01101110' ; Volume and Mixing Control (2)
+  00000072            00075 CS4392REG2_MUTE_LEFT    EQU B'01110010' ; Volume and Mixing Control (2)
+  0000006B            00076 CS4392REG2_LEFT_MONO    EQU B'01101011' ; Volume and Mixing Control (2) 
+  00000067            00077 CS4392REG2_RIGHT_MONO   EQU B'01100111' ; Volume and Mixing Control (2)
+  0000006F            00078 CS4392REG2_MONO_MONO    EQU B'01101111' ; Volume and Mixing Control (2)
+  00000063            00079 CS4392REG2_MUTE_MONO    EQU B'01100011' ; Volume and Mixing Control (2)
+  00000068            00080 CS4392REG2_LEFT_MUTE    EQU B'01101000' ; Volume and Mixing Control (2)
+  00000064            00081 CS4392REG2_RIGHT_MUTE   EQU B'01100100' ; Volume and Mixing Control (2)
+  0000006C            00082 CS4392REG2_MONO_MUTE    EQU B'01101100' ; Volume and Mixing Control (2)
+  00000060            00083 CS4392REG2_MUTE_MUTE    EQU B'01100000' ; Volume and Mixing Control (2)
+                      00084 
+  00000000            00085 CS4392REG3_20   EQU B'00000000' ; Channel A Volume Control (3)
+  00000000            00086 CS4392REG4_20   EQU B'00000000' ; Channel B Volume Control (4)
+  00000002            00087 CS4392REG3_18   EQU B'00000010' ; Channel A Volume Control (3)
+  00000002            00088 CS4392REG4_18   EQU B'00000010' ; Channel B Volume Control (4)
+  00000004            00089 CS4392REG3_16   EQU B'00000100' ; Channel A Volume Control (3)
+  00000004            00090 CS4392REG4_16   EQU B'00000100' ; Channel B Volume Control (4)
+  00000006            00091 CS4392REG3_14   EQU B'00000110' ; Channel A Volume Control (3)
+  00000006            00092 CS4392REG4_14   EQU B'00000110' ; Channel B Volume Control (4)
+  00000008            00093 CS4392REG3_12   EQU B'00001000' ; Channel A Volume Control (3)
+  00000008            00094 CS4392REG4_12   EQU B'00001000' ; Channel B Volume Control (4)
+  0000000A            00095 CS4392REG3_10   EQU B'00001010' ; Channel A Volume Control (3)
+  0000000A            00096 CS4392REG4_10   EQU B'00001010' ; Channel B Volume Control (4)
+  0000007F            00097 CS4392REG3_MUTE EQU B'01111111' ; Channel A Volume Control (3)
+  0000007F            00098 CS4392REG4_MUTE EQU B'01111111' ; Channel B Volume Control (4)
+                      00099         
+                      00100 ;********************************************************
+0020                  00101                 ORG 20H         ;BANK0 MEMORY 
+                      00102 
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0020                  00103 DELAY1          RES 1           ;TEMP REG FOR DELAY ROUTINES
+0021                  00104 DELAY2          RES 1           ;TEMP REG FOR DELAY ROUTINES
+0022                  00105 TEMP0           RES 1           ;
+0023                  00106 TEMP1           RES 1           ;
+0024                  00107 TEMP2           RES 1
+                      00108 
+0025                  00109 LOCK_8420       RES 1
+0026                  00110 DIP_SWITCH      RES 1
+                      00111 
+                      00112 ; cs8420 setup registers
+                      00113 
+0027                  00114 CS8420REG11             RES     1               ; Miscellaneous Control 1 (1)
+0028                  00115 CS8420REG12             RES     1               ; Miscellaneous Control 2 (2)
+0029                  00116 CS8420REG13             RES     1               ; Data Flow Control (3)
+002A                  00117 CS8420REG14             RES     1               ; Clock Flow Control (4)
+002B                  00118 CS8420REG15             RES     1               ; Serial Audio Input Port Data Format (5)
+002C                  00119 CS8420REG16             RES     1               ; Serial Audio Output Port Data Format (6)
+002D                  00120 CS8420REG19             RES     1               ; Interupt 1 Register Mask (9)
+002E                  00121 CS8420REG117            RES     1               ; Receive Error Mask (17)
+                      00122 
+002F                  00123 CS8420REG21             RES     1               ; Miscellaneous Control 1 (1)
+0030                  00124 CS8420REG22             RES     1               ; Miscellaneous Control 2 (2)
+0031                  00125 CS8420REG23             RES     1               ; Data Flow Control (3)
+0032                  00126 CS8420REG24             RES     1               ; Clock Flow Control (4)
+0033                  00127 CS8420REG25             RES     1               ; Serial Audio Input Port Data Format (5)
+0034                  00128 CS8420REG26             RES     1               ; Serial Audio Output Port Data Format (6)
+0035                  00129 CS8420REG29             RES     1               ; Interupt 1 Register Mask (9)
+0036                  00130 CS8420REG217            RES     1               ; Receive Error Mask (17)
+                      00131 
+0037                  00132 CS4392REG1              RES     1               ; Mode Control 1 (1)
+0038                  00133 CS4392REG2              RES     1               ; Volume and Mixing Control (2)
+0039                  00134 CS4392REG3              RES     1               ; Channel A Volume Control (3)
+003A                  00135 CS4392REG4              RES     1               ; Channel B Volume Control (4)
+003B                  00136 CS4392REG5              RES     1               ; Mode Control 2 (5)
+003C                  00137 CS4392REG6              RES     1               ; Mode Control 3 (6)
+                      00138 
+003D                  00139 CS8420_16               RES     1               ;status for lock detect
+003E                  00140 CS8420_6                RES     1
+                      00141 ;***************  RESET  ****************************
+0000                  00142         ORG 0
+0000   2805           00143 RESET   GOTO INIT
+                      00144 
+                      00145 ;*************  INTERRUPTS  *************************
+0004                  00146         ORG 4H
+0004   0009           00147         RETFIE
+                      00148 
+                      00149         
+                      00150 ;************** INIT  ******************************
+0005                  00151 INIT
+                      00152         BANK0
+0005   1283               M         BCF STATUS,5
+0006   1303               M         BCF STATUS,6
+                      00153 
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0007   3000           00154         MOVLW B'00000000'       ;
+0008   0085           00155         MOVWF PORTA
+                      00156 
+0009   30FF           00157         MOVLW B'11111111'       ;
+000A   0086           00158         MOVWF PORTB
+                      00159 
+000B   3000           00160         MOVLW B'00000000'       ;
+000C   0087           00161         MOVWF PORTC
+                      00162 
+000D   30E6           00163         MOVLW B'11100110'       ;
+000E   0088           00164         MOVWF PORTD
+                      00165 
+000F   30E6           00166         MOVLW B'11100110'       ;
+0010   0089           00167         MOVWF PORTE
+                      00168 
+                      00169         BANK1
+0011   1683               M         BSF STATUS,5
+0012   1303               M         BCF STATUS,6
+                      00170 
+0013   303F           00171         MOVLW B'00111111'       ;
+0014   0085           00172         MOVWF TRISA
+                      00173 
+0015   30F8           00174         MOVLW B'11111000'       ;
+0016   0086           00175         MOVWF TRISB
+                      00176                 
+0017   1381           00177         BCF OPTION_REG,7        ;ENABLE PORT B WEAK PULL-UPS
+                      00178         
+0018   3008           00179         MOVLW B'00001000'       ;C6=CD LED
+0019   0087           00180         MOVWF TRISC
+                      00181 
+001A   3070           00182         MOVLW B'01110000'       ;
+001B   0088           00183         MOVWF TRISD
+                      00184 
+001C   30EB           00185         MOVLW B'11101011'       ;E2=AUD1 LED,E1=AUD2 LED,E0=ERROR LED
+001D   0089           00186         MOVWF TRISE
+                      00187 
+001E   119F           00188         BCF ADCON1,PCFG3        ;porta/e is digital i/o
+001F   151F           00189         BSF ADCON1,PCFG2
+0020   149F           00190         BSF ADCON1,PCFG1
+0021   141F           00191         BSF ADCON1,PCFG0
+                      00192 
+                      00193         BANK0
+0022   1283               M         BCF STATUS,5
+0023   1303               M         BCF STATUS,6
+                      00194                         
+0024   1106           00195         BCF     PORTB,2         ;lock
+0025   1788           00196         BSF     PORTD,7         ;error
+                      00197 
+0026   01A2           00198                         CLRF TEMP0
+0027   0BA2           00199 POWERUPDELAY            DECFSZ TEMP0,F
+0028   2827           00200                         GOTO POWERUPDELAY
+                      00201 
+                      00202 ;------------ setup cs4392 part1  ------------------------------------------------
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00203         
+0029   3030           00204                 MOVLW CS4392REG5START   ;set files registers to default settings
+002A   00BB           00205                 MOVWF CS4392REG5
+                      00206                 
+                      00207 ;------------ setup cs8420  ------------------------------------------------
+                      00208 
+002B   3000           00209                 MOVLW CS8420REG1DEF     ;set files registers to default settings
+002C   00A7           00210                 MOVWF CS8420REG11
+002D   3000           00211                 MOVLW CS8420REG2DEF
+002E   00A8           00212                 MOVWF CS8420REG12
+002F   3095           00213                 MOVLW CS8420REG3DEF
+0030   00A9           00214                 MOVWF CS8420REG13
+0031   3049           00215                 MOVLW CS8420REG4DEF
+0032   00AA           00216                 MOVWF CS8420REG14
+0033   3000           00217                 MOVLW CS8420REG5DEF
+0034   00AB           00218                 MOVWF CS8420REG15
+0035   3082           00219                 MOVLW CS8420REG6DEF
+0036   00AC           00220                 MOVWF CS8420REG16
+0037   3000           00221                 MOVLW CS8420REG9DEF
+0038   00AD           00222                 MOVWF CS8420REG19
+0039   3010           00223                 MOVLW CS8420REG17DEF
+003A   00AE           00224                 MOVWF CS8420REG117
+                      00225                 
+003B   3000           00226                 MOVLW CS8420REG1DEF     ;set files registers to default settings
+003C   00AF           00227                 MOVWF CS8420REG21
+003D   3000           00228                 MOVLW CS8420REG2DEF
+003E   00B0           00229                 MOVWF CS8420REG22
+003F   3095           00230                 MOVLW CS8420REG3DEF
+0040   00B1           00231                 MOVWF CS8420REG23
+0041   3049           00232                 MOVLW CS8420REG4DEF
+0042   00B2           00233                 MOVWF CS8420REG24
+0043   3000           00234                 MOVLW CS8420REG5DEF
+0044   00B3           00235                 MOVWF CS8420REG25
+0045   3082           00236                 MOVLW CS8420REG6DEF
+0046   00B4           00237                 MOVWF CS8420REG26
+0047   3000           00238                 MOVLW CS8420REG9DEF
+0048   00B5           00239                 MOVWF CS8420REG29
+0049   3010           00240                 MOVLW CS8420REG17DEF
+004A   00B6           00241                 MOVWF CS8420REG217
+                      00242                 
+004B   1787           00243                 BSF PORTC,7             ;take 8420 out of reset
+004C   2109           00244                 CALL REFRESH4392
+004D   214D           00245                 CALL REFRESH8420_1
+004E   2178           00246                 CALL REFRESH8420_2
+                      00247 
+                      00248 ;------------ setup cs4392 part2  ------------------------------------------------
+                      00249         
+004F   3080           00250                 MOVLW CS4392REG1DEF     ;set files registers to default settings
+0050   00B7           00251                 MOVWF CS4392REG1
+0051   3069           00252                 MOVLW CS4392REG2DEF     
+0052   00B8           00253                 MOVWF CS4392REG2
+0053   3000           00254                 MOVLW CS4392REG3DEF     
+0054   00B9           00255                 MOVWF CS4392REG3
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  6
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0055   3000           00256                 MOVLW CS4392REG4DEF     
+0056   00BA           00257                 MOVWF CS4392REG4
+0057   3020           00258                 MOVLW CS4392REG5DEF     
+0058   00BB           00259                 MOVWF CS4392REG5
+0059   3010           00260                 MOVLW CS4392REG6DEF     
+005A   00BC           00261                 MOVWF CS4392REG6
+005B   2109           00262                 CALL REFRESH4392
+                      00263                 
+                      00264                 
+                      00265 ;**************  MAIN  ******************************
+                      00266 ;
+                      00267 ;****************************************************
+                      00268 
+005C                  00269 MAIN
+005C   0064           00270         CLRWDT
+                      00271         
+005D   206C           00272         CALL READ_SWITCHES
+005E   207E           00273         CALL PROCESS_SWITCHES
+005F   214D           00274         CALL REFRESH8420_1
+0060   2178           00275         CALL REFRESH8420_2
+0061   21CC           00276         CALL READ8420S
+0062   20F7           00277         CALL REFRESHSTATUS
+0063   2109           00278         CALL REFRESH4392
+                      00279         
+0064   3005           00280         MOVLW PCONSTANT
+0065   00A3           00281         MOVWF TEMP1
+0066   01A2           00282         CLRF TEMP0
+0067   0BA2           00283 PDELAY  DECFSZ TEMP0,F
+0068   2867           00284         GOTO PDELAY
+0069   0BA3           00285         DECFSZ TEMP1,F
+006A   2867           00286         GOTO PDELAY
+                      00287 
+006B   285C           00288         GOTO MAIN
+                      00289 
+                      00290 
+                      00291 ;**************** READ DIP SWITCHES *************************
+006C                  00292 READ_SWITCHES
+006C   01A6           00293         CLRF    DIP_SWITCH
+                      00294 
+006D   1D05           00295         BTFSS   PORTA,2         ;switch #6
+006E   1426           00296         BSF     DIP_SWITCH,0
+006F   1C85           00297         BTFSS   PORTA,1         ;switch #7
+0070   14A6           00298         BSF     DIP_SWITCH,1
+0071   1C05           00299         BTFSS   PORTA,0         ;switch #8
+0072   1526           00300         BSF     DIP_SWITCH,2
+                      00301         
+0073   1E05           00302         BTFSS   PORTA,4         ;switch #4
+0074   15A6           00303         BSF     DIP_SWITCH,3
+0075   1D85           00304         BTFSS   PORTA,3         ;switch #5
+0076   1626           00305         BSF     DIP_SWITCH,4
+                      00306         
+0077   1C09           00307         BTFSS   PORTE,0         ;switch #2
+0078   16A6           00308         BSF     DIP_SWITCH,5
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  7
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0079   1E85           00309         BTFSS   PORTA,5         ;switch #3
+007A   1726           00310         BSF     DIP_SWITCH,6
+                      00311         
+007B   1C89           00312         BTFSS   PORTE,1         ;switch #1
+007C   17A6           00313         BSF     DIP_SWITCH,7
+007D   0008           00314         RETURN
+                      00315 
+                      00316 ;**************** PROCESS SWITCHES **************************
+                      00317 ;switch 2,1,0 indicates reference level output
+                      00318 ;switch 4,3 indicates analog left output type
+                      00319 ;switch 6,5 indicates analog right output type
+                      00320 ;switch 7 reserved
+                      00321 
+007E                  00322 PROCESS_SWITCHES
+007E   0826           00323         MOVF DIP_SWITCH,W
+007F   3907           00324         ANDLW 0X07      ;isolate the reference level information
+0080   2089           00325         CALL REFERENCE_LEVEL_TABLE
+                      00326         
+0081   0826           00327         MOVF DIP_SWITCH,W
+0082   3978           00328         ANDLW 0X78      
+0083   00A2           00329         MOVWF TEMP0
+0084   0CA2           00330         RRF TEMP0,F
+0085   0CA2           00331         RRF TEMP0,F
+0086   0CA2           00332         RRF TEMP0,F
+0087   20B5           00333         CALL ANALOG_TYPE_TABLE
+                      00334         
+0088   0008           00335         RETURN
+                      00336 
+0089                  00337 REFERENCE_LEVEL_TABLE
+0089   0782           00338         ADDWF PCL,F
+008A   2892           00339         GOTO REFERENCE_20DBFS
+008B   2897           00340         GOTO REFERENCE_18DBFS
+008C   289C           00341         GOTO REFERENCE_16DBFS
+008D   28A1           00342         GOTO REFERENCE_14DBFS
+008E   28A6           00343         GOTO REFERENCE_12DBFS
+008F   28AB           00344         GOTO REFERENCE_10DBFS
+0090   28B0           00345         GOTO REFERENCE_MUTE
+0091   28B0           00346         GOTO REFERENCE_MUTE
+                      00347         
+0092                  00348 REFERENCE_20DBFS
+0092   3000           00349         MOVLW CS4392REG3_20
+0093   00B9           00350         MOVWF CS4392REG3
+0094   3000           00351         MOVLW CS4392REG4_20     
+0095   00BA           00352         MOVWF CS4392REG4
+0096   0008           00353         RETURN
+                      00354 
+0097                  00355 REFERENCE_18DBFS
+0097   3002           00356         MOVLW CS4392REG3_18
+0098   00B9           00357         MOVWF CS4392REG3
+0099   3002           00358         MOVLW CS4392REG4_18     
+009A   00BA           00359         MOVWF CS4392REG4
+009B   0008           00360         RETURN
+                      00361 
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  8
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+009C                  00362 REFERENCE_16DBFS
+009C   3004           00363         MOVLW CS4392REG3_16
+009D   00B9           00364         MOVWF CS4392REG3
+009E   3004           00365         MOVLW CS4392REG4_16     
+009F   00BA           00366         MOVWF CS4392REG4
+00A0   0008           00367         RETURN
+                      00368 
+00A1                  00369 REFERENCE_14DBFS
+00A1   3006           00370         MOVLW CS4392REG3_14
+00A2   00B9           00371         MOVWF CS4392REG3
+00A3   3006           00372         MOVLW CS4392REG4_14     
+00A4   00BA           00373         MOVWF CS4392REG4
+00A5   0008           00374         RETURN
+                      00375                 
+00A6                  00376 REFERENCE_12DBFS
+00A6   3008           00377         MOVLW CS4392REG3_12
+00A7   00B9           00378         MOVWF CS4392REG3
+00A8   3008           00379         MOVLW CS4392REG4_12     
+00A9   00BA           00380         MOVWF CS4392REG4
+00AA   0008           00381         RETURN
+                      00382 
+00AB                  00383 REFERENCE_10DBFS
+00AB   300A           00384         MOVLW CS4392REG3_10
+00AC   00B9           00385         MOVWF CS4392REG3
+00AD   300A           00386         MOVLW CS4392REG4_10     
+00AE   00BA           00387         MOVWF CS4392REG4
+00AF   0008           00388         RETURN
+                      00389 
+00B0                  00390 REFERENCE_MUTE
+00B0   307F           00391         MOVLW CS4392REG3_MUTE
+00B1   00B9           00392         MOVWF CS4392REG3
+00B2   307F           00393         MOVLW CS4392REG4_MUTE   
+00B3   00BA           00394         MOVWF CS4392REG4
+00B4   0008           00395         RETURN
+                      00396 
+00B5                  00397 ANALOG_TYPE_TABLE
+00B5   0822           00398         MOVF TEMP0,W
+00B6   0782           00399         ADDWF PCL,F
+00B7   28C7           00400         GOTO LEFT_RIGHT
+00B8   28CA           00401         GOTO RIGHT_RIGHT
+00B9   28CD           00402         GOTO MONO_RIGHT
+00BA   28D0           00403         GOTO MUTE_RIGHT
+00BB   28D3           00404         GOTO LEFT_LEFT
+00BC   28D6           00405         GOTO RIGHT_LEFT
+00BD   28D9           00406         GOTO MONO_LEFT
+00BE   28DC           00407         GOTO MUTE_LEFT
+00BF   28DF           00408         GOTO LEFT_MONO
+00C0   28E2           00409         GOTO RIGHT_MONO
+00C1   28E5           00410         GOTO MONO_MONO
+00C2   28E8           00411         GOTO MUTE_MONO
+00C3   28EB           00412         GOTO LEFT_MUTE
+00C4   28EE           00413         GOTO RIGHT_MUTE
+00C5   28F1           00414         GOTO MONO_MUTE
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE  9
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00C6   28F4           00415         GOTO MUTE_MUTE
+                      00416 
+00C7                  00417 LEFT_RIGHT
+00C7   3069           00418         MOVLW CS4392REG2_LEFT_RIGHT
+00C8   00B8           00419         MOVWF CS4392REG2
+00C9   0008           00420         RETURN
+00CA                  00421 RIGHT_RIGHT
+00CA   3065           00422         MOVLW CS4392REG2_RIGHT_RIGHT
+00CB   00B8           00423         MOVWF CS4392REG2
+00CC   0008           00424         RETURN
+00CD                  00425 MONO_RIGHT
+00CD   306D           00426         MOVLW CS4392REG2_MONO_RIGHT
+00CE   00B8           00427         MOVWF CS4392REG2
+00CF   0008           00428         RETURN
+00D0                  00429 MUTE_RIGHT
+00D0   3061           00430         MOVLW CS4392REG2_MUTE_RIGHT
+00D1   00B8           00431         MOVWF CS4392REG2
+00D2   0008           00432         RETURN
+00D3                  00433 LEFT_LEFT
+00D3   306A           00434         MOVLW CS4392REG2_LEFT_LEFT
+00D4   00B8           00435         MOVWF CS4392REG2
+00D5   0008           00436         RETURN
+00D6                  00437 RIGHT_LEFT
+00D6   3066           00438         MOVLW CS4392REG2_RIGHT_LEFT
+00D7   00B8           00439         MOVWF CS4392REG2
+00D8   0008           00440         RETURN
+00D9                  00441 MONO_LEFT
+00D9   306E           00442         MOVLW CS4392REG2_MONO_LEFT
+00DA   00B8           00443         MOVWF CS4392REG2
+00DB   0008           00444         RETURN
+00DC                  00445 MUTE_LEFT
+00DC   3072           00446         MOVLW CS4392REG2_MUTE_LEFT
+00DD   00B8           00447         MOVWF CS4392REG2
+00DE   0008           00448         RETURN
+00DF                  00449 LEFT_MONO
+00DF   306B           00450         MOVLW CS4392REG2_LEFT_MONO
+00E0   00B8           00451         MOVWF CS4392REG2
+00E1   0008           00452         RETURN
+00E2                  00453 RIGHT_MONO
+00E2   3067           00454         MOVLW CS4392REG2_RIGHT_MONO
+00E3   00B8           00455         MOVWF CS4392REG2
+00E4   0008           00456         RETURN
+00E5                  00457 MONO_MONO
+00E5   306F           00458         MOVLW CS4392REG2_MONO_MONO
+00E6   00B8           00459         MOVWF CS4392REG2
+00E7   0008           00460         RETURN
+00E8                  00461 MUTE_MONO
+00E8   3063           00462         MOVLW CS4392REG2_MUTE_MONO
+00E9   00B8           00463         MOVWF CS4392REG2
+00EA   0008           00464         RETURN
+00EB                  00465 LEFT_MUTE
+00EB   3068           00466         MOVLW CS4392REG2_LEFT_MUTE
+00EC   00B8           00467         MOVWF CS4392REG2
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 10
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+00ED   0008           00468         RETURN
+00EE                  00469 RIGHT_MUTE
+00EE   3064           00470         MOVLW CS4392REG2_RIGHT_MUTE
+00EF   00B8           00471         MOVWF CS4392REG2
+00F0   0008           00472         RETURN
+00F1                  00473 MONO_MUTE
+00F1   306C           00474         MOVLW CS4392REG2_MONO_MUTE
+00F2   00B8           00475         MOVWF CS4392REG2
+00F3   0008           00476         RETURN
+00F4                  00477 MUTE_MUTE
+00F4   3060           00478         MOVLW CS4392REG2_MUTE_MUTE
+00F5   00B8           00479         MOVWF CS4392REG2
+00F6   0008           00480         RETURN
+                      00481 
+                      00482 ;**************** REFRESHSTATUS *****************************
+00F7                  00483 REFRESHSTATUS
+                      00484         
+00F7   1C25           00485         BTFSS   LOCK_8420,0
+00F8   1388           00486         BCF     PORTD,7                 ;signal1 lock
+00F9   1825           00487         BTFSC   LOCK_8420,0
+00FA   1788           00488         BSF     PORTD,7                 ;signal1 lock
+                      00489 
+00FB   1C25           00490         BTFSS   LOCK_8420,0
+00FC   1406           00491         BSF     PORTB,0                 ;signal1 error
+00FD   1825           00492         BTFSC   LOCK_8420,0
+00FE   1006           00493         BCF     PORTB,0                 ;signal1 error
+                      00494 
+                      00495         ;btfss  lock_8420,0
+                      00496         ;bsf    portb,2                 ;signal1 error
+                      00497         ;btfsc  lock_8420,0
+                      00498         ;bcf    portb,2                 ;signal1 error
+                      00499 
+00FF   1C25           00500         BTFSS   LOCK_8420,0
+0100   1707           00501         BSF     PORTC,6                 ;signal1 error open collector
+0101   1825           00502         BTFSC   LOCK_8420,0
+0102   1307           00503         BCF     PORTC,6                 ;signal1 error open collector
+                      00504 
+0103   1C25           00505         BTFSS   LOCK_8420,0
+0104   30D5           00506         MOVLW   CS8420REG3OFF           ;signal1 error tx off
+0105   1825           00507         BTFSC   LOCK_8420,0
+0106   3095           00508         MOVLW   CS8420REG3DEF           ;signal1 lock normal operation
+0107   00A9           00509         MOVWF   CS8420REG13
+                      00510 
+0108   0008           00511         RETURN
+                      00512 ;****************  refresh cs8420 control registers ***************************
+                      00513 ;this routine will refresh control registers 1-6,9 and 17
+                      00514 ;values are stored in file registers 'cs8420regxx'
+                      00515 ;using spi port on 8420
+                      00516 
+0109                  00517 REFRESH4392
+0109   1008           00518                 BCF PORTD,0             ;volume cs
+                      00519 
+010A   3020           00520                 MOVLW B'00100000'       ;address + write bit (bit0=0 for write)
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 11
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+010B   00A2           00521                 MOVWF TEMP0
+010C   2124           00522                 CALL SHIFTOUT4392
+                      00523 
+010D   3081           00524                 MOVLW 1+128             ;address + 128 for auto increment
+010E   00A2           00525                 MOVWF TEMP0
+010F   2124           00526                 CALL SHIFTOUT4392
+                      00527 
+0110   0837           00528                 MOVF CS4392REG1,W       ;data1
+0111   00A2           00529                 MOVWF TEMP0
+0112   2124           00530                 CALL SHIFTOUT4392
+                      00531 
+0113   0838           00532                 MOVF CS4392REG2,W       ;data2
+0114   00A2           00533                 MOVWF TEMP0
+0115   2124           00534                 CALL SHIFTOUT4392
+                      00535 
+0116   0839           00536                 MOVF CS4392REG3,W       ;data3
+0117   00A2           00537                 MOVWF TEMP0
+0118   2124           00538                 CALL SHIFTOUT4392
+                      00539 
+0119   083A           00540                 MOVF CS4392REG4,W       ;data4
+011A   00A2           00541                 MOVWF TEMP0
+011B   2124           00542                 CALL SHIFTOUT4392
+                      00543 
+011C   083B           00544                 MOVF CS4392REG5,W       ;data5
+011D   00A2           00545                 MOVWF TEMP0
+011E   2124           00546                 CALL SHIFTOUT4392
+                      00547 
+011F   083C           00548                 MOVF CS4392REG6,W       ;data6
+0120   00A2           00549                 MOVWF TEMP0
+0121   2124           00550                 CALL SHIFTOUT4392
+                      00551 
+0122   1408           00552                 BSF PORTD,0             ;volume cs
+0123   0008           00553                 RETURN
+                      00554 
+0124                  00555 SHIFTOUT4392    ;shift 8 bits in temp0 to cs8420
+                      00556 
+0124   1108           00557                 BCF PORTD,2     ;data out
+0125   1BA2           00558                 BTFSC TEMP0,7   ;msb first
+0126   1508           00559                 BSF PORTD,2
+                      00560 
+                      00561                 CLOCK4392
+0127   1488               M         BSF PORTD,1
+0128   1088               M         BCF PORTD,1
+                      00562 
+0129   1108           00563                 BCF PORTD,2     ;data out
+012A   1B22           00564                 BTFSC TEMP0,6   ;msb first
+012B   1508           00565                 BSF PORTD,2
+                      00566                 
+                      00567                 CLOCK4392
+012C   1488               M         BSF PORTD,1
+012D   1088               M         BCF PORTD,1
+                      00568 
+012E   1108           00569                 BCF PORTD,2     ;data out
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 12
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+012F   1AA2           00570                 BTFSC TEMP0,5   ;msb first
+0130   1508           00571                 BSF PORTD,2
+                      00572 
+                      00573                 CLOCK4392
+0131   1488               M         BSF PORTD,1
+0132   1088               M         BCF PORTD,1
+                      00574 
+0133   1108           00575                 BCF PORTD,2     ;data out
+0134   1A22           00576                 BTFSC TEMP0,4   ;msb first
+0135   1508           00577                 BSF PORTD,2
+                      00578                 
+                      00579                 CLOCK4392
+0136   1488               M         BSF PORTD,1
+0137   1088               M         BCF PORTD,1
+                      00580 
+0138   1108           00581                 BCF PORTD,2     ;data out
+0139   19A2           00582                 BTFSC TEMP0,3   ;msb first
+013A   1508           00583                 BSF PORTD,2
+                      00584                 
+                      00585                 CLOCK4392
+013B   1488               M         BSF PORTD,1
+013C   1088               M         BCF PORTD,1
+                      00586 
+013D   1108           00587                 BCF PORTD,2     ;data out
+013E   1922           00588                 BTFSC TEMP0,2   ;msb first
+013F   1508           00589                 BSF PORTD,2
+                      00590                 
+                      00591                 CLOCK4392
+0140   1488               M         BSF PORTD,1
+0141   1088               M         BCF PORTD,1
+                      00592 
+0142   1108           00593                 BCF PORTD,2     ;data out
+0143   18A2           00594                 BTFSC TEMP0,1   ;msb first
+0144   1508           00595                 BSF PORTD,2
+                      00596                 
+                      00597                 CLOCK4392
+0145   1488               M         BSF PORTD,1
+0146   1088               M         BCF PORTD,1
+                      00598 
+0147   1108           00599                 BCF PORTD,2     ;data out
+0148   1822           00600                 BTFSC TEMP0,0   ;msb first
+0149   1508           00601                 BSF PORTD,2
+                      00602                 
+                      00603                 CLOCK4392
+014A   1488               M         BSF PORTD,1
+014B   1088               M         BCF PORTD,1
+                      00604 
+014C   0008           00605                 RETURN
+                      00606 ;****************  refresh cs8420 control registers ***************************
+                      00607 ;this routine will refresh control registers 1-6,9 and 17
+                      00608 ;values are stored in file registers 'cs8420regxx'
+                      00609 ;using spi port on 8420
+                      00610 
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 13
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+014D                  00611 REFRESH8420_1
+014D   1107           00612                 BCF PORTC,2             ;aes1 cs
+                      00613 
+014E   3020           00614                 MOVLW B'00100000'       ;address + write bit (bit0=0 for write)
+014F   00A2           00615                 MOVWF TEMP0
+0150   21A3           00616                 CALL SHIFTOUT
+                      00617 
+0151   3081           00618                 MOVLW 1+128             ;address + 128 for auto increment
+0152   00A2           00619                 MOVWF TEMP0
+0153   21A3           00620                 CALL SHIFTOUT
+                      00621 
+0154   0827           00622                 MOVF CS8420REG11,W      ;data1
+0155   00A2           00623                 MOVWF TEMP0
+0156   21A3           00624                 CALL SHIFTOUT
+                      00625 
+0157   0828           00626                 MOVF CS8420REG12,W      ;data
+0158   00A2           00627                 MOVWF TEMP0
+0159   21A3           00628                 CALL SHIFTOUT
+                      00629 
+015A   0829           00630                 MOVF CS8420REG13,W      ;data
+015B   00A2           00631                 MOVWF TEMP0
+015C   21A3           00632                 CALL SHIFTOUT
+                      00633 
+015D   082A           00634                 MOVF CS8420REG14,W      ;data
+015E   00A2           00635                 MOVWF TEMP0
+015F   21A3           00636                 CALL SHIFTOUT
+                      00637 
+0160   082B           00638                 MOVF CS8420REG15,W      ;data
+0161   00A2           00639                 MOVWF TEMP0
+0162   21A3           00640                 CALL SHIFTOUT
+                      00641 
+0163   082C           00642                 MOVF CS8420REG16,W      ;data
+0164   00A2           00643                 MOVWF TEMP0
+0165   21A3           00644                 CALL SHIFTOUT
+                      00645 
+0166   01A2           00646                 CLRF TEMP0
+0167   21A3           00647                 CALL SHIFTOUT           ;read 7,8 are read only, shift to auto increment
+0168   21A3           00648                 CALL SHIFTOUT
+                      00649 
+0169   082D           00650                 MOVF CS8420REG19,W      ;data
+016A   00A2           00651                 MOVWF TEMP0
+016B   21A3           00652                 CALL SHIFTOUT
+                      00653         
+016C   21A3           00654                 CALL SHIFTOUT           ;reg10 int mode 
+016D   21A3           00655                 CALL SHIFTOUT           ;reg 11
+016E   21A3           00656                 CALL SHIFTOUT           ;reg 12
+016F   21A3           00657                 CALL SHIFTOUT           ;reg 13
+0170   21A3           00658                 CALL SHIFTOUT           ;reg 14
+0171   21A3           00659                 CALL SHIFTOUT           ;reg 15
+0172   21A3           00660                 CALL SHIFTOUT           ;reg 16
+                      00661 
+0173   082E           00662                 MOVF CS8420REG117,W     ;data
+0174   00A2           00663                 MOVWF TEMP0
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 14
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0175   21A3           00664                 CALL SHIFTOUT
+                      00665 
+0176   1507           00666                 BSF PORTC,2             ;aes1 cs
+0177   0008           00667                 RETURN
+                      00668 
+                      00669 
+                      00670 ;****************  refresh cs8420 control registers ***************************
+                      00671 ;this routine will refresh control registers 1-6,9 and 17
+                      00672 ;values are stored in file registers 'cs8420regxx'
+                      00673 ;using spi port on 8420
+                      00674 
+0178                  00675 REFRESH8420_2
+0178   1207           00676                 BCF PORTC,4             ;aes2 cs
+                      00677 
+0179   3020           00678                 MOVLW B'00100000'       ;address + write bit (bit0=0 for write)
+017A   00A2           00679                 MOVWF TEMP0
+017B   21A3           00680                 CALL SHIFTOUT
+                      00681 
+017C   3081           00682                 MOVLW 1+128             ;address + 128 for auto increment
+017D   00A2           00683                 MOVWF TEMP0
+017E   21A3           00684                 CALL SHIFTOUT
+                      00685 
+017F   082F           00686                 MOVF CS8420REG21,W      ;data1
+0180   00A2           00687                 MOVWF TEMP0
+0181   21A3           00688                 CALL SHIFTOUT
+                      00689 
+0182   0830           00690                 MOVF CS8420REG22,W      ;data
+0183   00A2           00691                 MOVWF TEMP0
+0184   21A3           00692                 CALL SHIFTOUT
+                      00693 
+0185   0831           00694                 MOVF CS8420REG23,W      ;data
+0186   00A2           00695                 MOVWF TEMP0
+0187   21A3           00696                 CALL SHIFTOUT
+                      00697 
+0188   0832           00698                 MOVF CS8420REG24,W      ;data
+0189   00A2           00699                 MOVWF TEMP0
+018A   21A3           00700                 CALL SHIFTOUT
+                      00701 
+018B   0833           00702                 MOVF CS8420REG25,W      ;data
+018C   00A2           00703                 MOVWF TEMP0
+018D   21A3           00704                 CALL SHIFTOUT
+                      00705 
+018E   0834           00706                 MOVF CS8420REG26,W      ;data
+018F   00A2           00707                 MOVWF TEMP0
+0190   21A3           00708                 CALL SHIFTOUT
+                      00709 
+0191   01A2           00710                 CLRF TEMP0
+0192   21A3           00711                 CALL SHIFTOUT           ;read 7,8 are read only, shift to auto increment
+0193   21A3           00712                 CALL SHIFTOUT
+                      00713 
+0194   0835           00714                 MOVF CS8420REG29,W      ;data
+0195   00A2           00715                 MOVWF TEMP0
+0196   21A3           00716                 CALL SHIFTOUT
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 15
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00717         
+0197   21A3           00718                 CALL SHIFTOUT           ;reg10 int mode 
+0198   21A3           00719                 CALL SHIFTOUT           ;reg 11
+0199   21A3           00720                 CALL SHIFTOUT           ;reg 12
+019A   21A3           00721                 CALL SHIFTOUT           ;reg 13
+019B   21A3           00722                 CALL SHIFTOUT           ;reg 14
+019C   21A3           00723                 CALL SHIFTOUT           ;reg 15
+019D   21A3           00724                 CALL SHIFTOUT           ;reg 16
+                      00725 
+019E   0836           00726                 MOVF CS8420REG217,W     ;data
+019F   00A2           00727                 MOVWF TEMP0
+01A0   21A3           00728                 CALL SHIFTOUT
+                      00729 
+01A1   1607           00730                 BSF PORTC,4             ;aes2 cs
+01A2   0008           00731                 RETURN
+                      00732 
+01A3                  00733 SHIFTOUT        ;shift 8 bits in temp0 to cs8420
+                      00734 
+01A3   1007           00735                 BCF PORTC,0     ;data out
+01A4   1BA2           00736                 BTFSC TEMP0,7   ;msb first
+01A5   1407           00737                 BSF PORTC,0
+                      00738 
+                      00739                 PBCLOCK
+01A6   1487               M         BSF PORTC,1
+01A7   1087               M         BCF PORTC,1
+                      00740 
+01A8   1007           00741                 BCF PORTC,0     ;data out
+01A9   1B22           00742                 BTFSC TEMP0,6   ;msb first
+01AA   1407           00743                 BSF PORTC,0
+                      00744                 
+                      00745                 PBCLOCK
+01AB   1487               M         BSF PORTC,1
+01AC   1087               M         BCF PORTC,1
+                      00746 
+01AD   1007           00747                 BCF PORTC,0     ;data out
+01AE   1AA2           00748                 BTFSC TEMP0,5   ;msb first
+01AF   1407           00749                 BSF PORTC,0
+                      00750 
+                      00751                 PBCLOCK
+01B0   1487               M         BSF PORTC,1
+01B1   1087               M         BCF PORTC,1
+                      00752 
+01B2   1007           00753                 BCF PORTC,0     ;data out
+01B3   1A22           00754                 BTFSC TEMP0,4   ;msb first
+01B4   1407           00755                 BSF PORTC,0
+                      00756                 
+                      00757                 PBCLOCK
+01B5   1487               M         BSF PORTC,1
+01B6   1087               M         BCF PORTC,1
+                      00758 
+01B7   1007           00759                 BCF PORTC,0     ;data out
+01B8   19A2           00760                 BTFSC TEMP0,3   ;msb first
+01B9   1407           00761                 BSF PORTC,0
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 16
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00762                 
+                      00763                 PBCLOCK
+01BA   1487               M         BSF PORTC,1
+01BB   1087               M         BCF PORTC,1
+                      00764 
+01BC   1007           00765                 BCF PORTC,0     ;data out
+01BD   1922           00766                 BTFSC TEMP0,2   ;msb first
+01BE   1407           00767                 BSF PORTC,0
+                      00768                 
+                      00769                 PBCLOCK
+01BF   1487               M         BSF PORTC,1
+01C0   1087               M         BCF PORTC,1
+                      00770 
+01C1   1007           00771                 BCF PORTC,0     ;data out
+01C2   18A2           00772                 BTFSC TEMP0,1   ;msb first
+01C3   1407           00773                 BSF PORTC,0
+                      00774                 
+                      00775                 PBCLOCK
+01C4   1487               M         BSF PORTC,1
+01C5   1087               M         BCF PORTC,1
+                      00776 
+01C6   1007           00777                 BCF PORTC,0     ;data out
+01C7   1822           00778                 BTFSC TEMP0,0   ;msb first
+01C8   1407           00779                 BSF PORTC,0
+                      00780                 
+                      00781                 PBCLOCK
+01C9   1487               M         BSF PORTC,1
+01CA   1087               M         BCF PORTC,1
+                      00782 
+01CB   0008           00783                 RETURN
+                      00784 
+                      00785 ;****************  read cs8420 *****************************
+                      00786 ;lock_8420      lock flags x,x,x,x,aud4,aud3,aud2,aud1
+                      00787 ;test for lock
+                      00788 
+01CC                  00789 READ8420S
+01CC   01A5           00790                 CLRF LOCK_8420
+                      00791 
+                      00792 ;first do global write for to set map byte
+                      00793 
+01CD   1207           00794                 BCF PORTC,4             ;aes2 cs
+01CE   1107           00795                 BCF PORTC,2             ;aes1 cs
+                      00796 
+01CF   3020           00797                 MOVLW B'00100000'       ;chip address + write bit (bit0=0 for write)
+01D0   00A2           00798                 MOVWF TEMP0
+01D1   21A3           00799                 CALL SHIFTOUT
+                      00800 
+01D2   3010           00801                 MOVLW 16        ;address=16 for error register
+01D3   00A2           00802                 MOVWF TEMP0
+01D4   21A3           00803                 CALL SHIFTOUT
+                      00804         
+01D5   1607           00805                 BSF PORTC,4             ;aes2 cs
+01D6   1507           00806                 BSF PORTC,2             ;aes1 cs
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 17
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00807 
+                      00808 
+                      00809 ;second do individual reads of register16 checking for lock
+                      00810 
+                      00811 ;aes1 first
+01D7   1107           00812                 BCF PORTC,2             ;aes1 cs
+                      00813 
+01D8   3021           00814                 MOVLW B'00100001'       ;chip address + write bit (bit0=1 for read)
+01D9   00A2           00815                 MOVWF TEMP0
+01DA   21A3           00816                 CALL SHIFTOUT
+01DB   21E8           00817                 CALL SHIFTIN
+01DC   1507           00818                 BSF PORTC,2             ;aes1 cs
+01DD   1E24           00819                 BTFSS TEMP2,4           ;1=no lock
+01DE   1425           00820                 BSF LOCK_8420,0         ;indicate lock(0 in reg16 =lock / 1 in lock_8420 = lock)
+                      00821 
+                      00822 ;aes2 
+01DF   1207           00823                 BCF PORTC,4             ;aes2 cs
+                      00824 
+01E0   3021           00825                 MOVLW B'00100001'       ;chip address + write bit (bit0=1 for read)
+01E1   00A2           00826                 MOVWF TEMP0
+01E2   21A3           00827                 CALL SHIFTOUT
+01E3   21E8           00828                 CALL SHIFTIN
+01E4   1607           00829                 BSF PORTC,4             ;aes2 cs
+01E5   1E24           00830                 BTFSS TEMP2,4
+01E6   14A5           00831                 BSF LOCK_8420,1         ;indicate lock
+                      00832 
+01E7   0008           00833                 RETURN
+                      00834                 
+                      00835 
+                      00836 
+                      00837 
+01E8                  00838 SHIFTIN 
+                      00839 ;shift 8 bits into temp2
+                      00840 
+01E8   01A4           00841                 CLRF TEMP2
+                      00842 
+01E9   1987           00843                 BTFSC PORTC,3   ;msb first
+01EA   17A4           00844                 BSF TEMP2,7     ;data out 
+                      00845         
+                      00846                 PBCLOCK
+01EB   1487               M         BSF PORTC,1
+01EC   1087               M         BCF PORTC,1
+                      00847 
+01ED   1987           00848                 BTFSC PORTC,3   ;qcrc
+01EE   1724           00849                 BSF TEMP2,6     ;data out
+                      00850 
+                      00851                 PBCLOCK
+01EF   1487               M         BSF PORTC,1
+01F0   1087               M         BCF PORTC,1
+                      00852 
+01F1   1987           00853                 BTFSC PORTC,3   ;crc
+01F2   16A4           00854                 BSF TEMP2,5     ;data out
+                      00855                                 
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 18
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                      00856                 PBCLOCK
+01F3   1487               M         BSF PORTC,1
+01F4   1087               M         BCF PORTC,1
+                      00857 
+01F5   1987           00858                 BTFSC PORTC,3   ;lock
+01F6   1624           00859                 BSF TEMP2,4     ;data out (out of lock)
+                      00860         
+                      00861                 PBCLOCK
+01F7   1487               M         BSF PORTC,1
+01F8   1087               M         BCF PORTC,1
+                      00862 
+01F9   1987           00863                 BTFSC PORTC,3   ;validity
+01FA   15A4           00864                 BSF TEMP2,3     ;data out
+                      00865         
+                      00866                 PBCLOCK
+01FB   1487               M         BSF PORTC,1
+01FC   1087               M         BCF PORTC,1
+                      00867 
+01FD   1987           00868                 BTFSC PORTC,3   ;conf
+01FE   1524           00869                 BSF TEMP2,2     ;data out
+                      00870         
+                      00871                 PBCLOCK
+01FF   1487               M         BSF PORTC,1
+0200   1087               M         BCF PORTC,1
+                      00872 
+0201   1987           00873                 BTFSC PORTC,3   ;biphase
+0202   14A4           00874                 BSF TEMP2,1     ;data out
+                      00875         
+                      00876                 PBCLOCK
+0203   1487               M         BSF PORTC,1
+0204   1087               M         BCF PORTC,1
+                      00877 
+0205   1987           00878                 BTFSC PORTC,3   ;lsb last=par
+0206   1424           00879                 BSF TEMP2,0     ;data out
+                      00880                 
+0207   0008           00881                 RETURN
+                      00882 
+                      00883                 END
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 19
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+ACKDT                             00000005
+ACKEN                             00000004
+ACKSTAT                           00000006
+ADCON0                            0000001F
+ADCON1                            0000009F
+ADCS0                             00000006
+ADCS1                             00000007
+ADDEN                             00000003
+ADFM                              00000007
+ADIE                              00000006
+ADIF                              00000006
+ADON                              00000000
+ADRESH                            0000001E
+ADRESL                            0000009E
+ANALOG_TYPE_TABLE                 000000B5
+BANK0                             
+BANK1                             
+BANK2                             
+BANK3                             
+BCLIE                             00000003
+BCLIF                             00000003
+BF                                00000000
+BRGH                              00000002
+C                                 00000000
+CCP1CON                           00000017
+CCP1IE                            00000002
+CCP1IF                            00000002
+CCP1M0                            00000000
+CCP1M1                            00000001
+CCP1M2                            00000002
+CCP1M3                            00000003
+CCP1X                             00000005
+CCP1Y                             00000004
+CCP2CON                           0000001D
+CCP2IE                            00000000
+CCP2IF                            00000000
+CCP2M0                            00000000
+CCP2M1                            00000001
+CCP2M2                            00000002
+CCP2M3                            00000003
+CCP2X                             00000005
+CCP2Y                             00000004
+CCPR1H                            00000016
+CCPR1L                            00000015
+CCPR2H                            0000001C
+CCPR2L                            0000001B
+CHS0                              00000003
+CHS1                              00000004
+CHS2                              00000005
+CKE                               00000006
+CKP                               00000004
+CLOCK4392                         
+CREN                              00000004
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 20
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CS4392REG1                        00000037
+CS4392REG1DEF                     00000080
+CS4392REG2                        00000038
+CS4392REG2DEF                     00000069
+CS4392REG2_LEFT_LEFT              0000006A
+CS4392REG2_LEFT_MONO              0000006B
+CS4392REG2_LEFT_MUTE              00000068
+CS4392REG2_LEFT_RIGHT             00000069
+CS4392REG2_MONO_LEFT              0000006E
+CS4392REG2_MONO_MONO              0000006F
+CS4392REG2_MONO_MUTE              0000006C
+CS4392REG2_MONO_RIGHT             0000006D
+CS4392REG2_MUTE_LEFT              00000072
+CS4392REG2_MUTE_MONO              00000063
+CS4392REG2_MUTE_MUTE              00000060
+CS4392REG2_MUTE_RIGHT             00000061
+CS4392REG2_RIGHT_LEFT             00000066
+CS4392REG2_RIGHT_MONO             00000067
+CS4392REG2_RIGHT_MUTE             00000064
+CS4392REG2_RIGHT_RIGHT            00000065
+CS4392REG3                        00000039
+CS4392REG3DEF                     00000000
+CS4392REG3_10                     0000000A
+CS4392REG3_12                     00000008
+CS4392REG3_14                     00000006
+CS4392REG3_16                     00000004
+CS4392REG3_18                     00000002
+CS4392REG3_20                     00000000
+CS4392REG3_MUTE                   0000007F
+CS4392REG4                        0000003A
+CS4392REG4DEF                     00000000
+CS4392REG4_10                     0000000A
+CS4392REG4_12                     00000008
+CS4392REG4_14                     00000006
+CS4392REG4_16                     00000004
+CS4392REG4_18                     00000002
+CS4392REG4_20                     00000000
+CS4392REG4_MUTE                   0000007F
+CS4392REG5                        0000003B
+CS4392REG5DEF                     00000020
+CS4392REG5START                   00000030
+CS4392REG6                        0000003C
+CS4392REG6DEF                     00000010
+CS8420REG11                       00000027
+CS8420REG117                      0000002E
+CS8420REG12                       00000028
+CS8420REG13                       00000029
+CS8420REG14                       0000002A
+CS8420REG15                       0000002B
+CS8420REG16                       0000002C
+CS8420REG17DEF                    00000010
+CS8420REG19                       0000002D
+CS8420REG1DEF                     00000000
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 21
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+CS8420REG21                       0000002F
+CS8420REG217                      00000036
+CS8420REG22                       00000030
+CS8420REG23                       00000031
+CS8420REG24                       00000032
+CS8420REG25                       00000033
+CS8420REG26                       00000034
+CS8420REG29                       00000035
+CS8420REG2DEF                     00000000
+CS8420REG3DEF                     00000095
+CS8420REG3OFF                     000000D5
+CS8420REG4DEF                     00000049
+CS8420REG5DEF                     00000000
+CS8420REG6DEF                     00000082
+CS8420REG9DEF                     00000000
+CS8420_16                         0000003D
+CS8420_6                          0000003E
+CSRC                              00000007
+D                                 00000005
+DATA_ADDRESS                      00000005
+DC                                00000001
+DELAY1                            00000020
+DELAY2                            00000021
+DIP_SWITCH                        00000026
+D_A                               00000005
+EEADR                             0000010D
+EEADRH                            0000010F
+EECON1                            0000018C
+EECON2                            0000018D
+EEDATA                            0000010C
+EEDATH                            0000010E
+EEIE                              00000004
+EEIF                              00000004
+EEPGD                             00000007
+F                                 00000001
+FERR                              00000002
+FSR                               00000004
+GCEN                              00000007
+GIE                               00000007
+GO                                00000002
+GO_DONE                           00000002
+I2C_DATA                          00000005
+I2C_READ                          00000002
+I2C_START                         00000003
+I2C_STOP                          00000004
+IBF                               00000007
+IBOV                              00000005
+INDF                              00000000
+INIT                              00000005
+INTCON                            0000000B
+INTE                              00000004
+INTEDG                            00000006
+INTF                              00000001
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 22
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+IRP                               00000007
+LEFT_LEFT                         000000D3
+LEFT_MONO                         000000DF
+LEFT_MUTE                         000000EB
+LEFT_RIGHT                        000000C7
+LOCK_8420                         00000025
+MAIN                              0000005C
+MONO_LEFT                         000000D9
+MONO_MONO                         000000E5
+MONO_MUTE                         000000F1
+MONO_RIGHT                        000000CD
+MUTE_LEFT                         000000DC
+MUTE_MONO                         000000E8
+MUTE_MUTE                         000000F4
+MUTE_RIGHT                        000000D0
+NOT_A                             00000005
+NOT_ADDRESS                       00000005
+NOT_BO                            00000000
+NOT_BOR                           00000000
+NOT_DONE                          00000002
+NOT_PD                            00000003
+NOT_POR                           00000001
+NOT_RBPU                          00000007
+NOT_RC8                           00000006
+NOT_T1SYNC                        00000002
+NOT_TO                            00000004
+NOT_TX8                           00000006
+NOT_W                             00000002
+NOT_WRITE                         00000002
+OBF                               00000006
+OERR                              00000001
+OPTION_REG                        00000081
+P                                 00000004
+PBCLOCK                           
+PCFG0                             00000000
+PCFG1                             00000001
+PCFG2                             00000002
+PCFG3                             00000003
+PCL                               00000002
+PCLATH                            0000000A
+PCON                              0000008E
+PCONSTANT                         00000005
+PDELAY                            00000067
+PEIE                              00000006
+PEN                               00000002
+PIE1                              0000008C
+PIE2                              0000008D
+PIR1                              0000000C
+PIR2                              0000000D
+PORTA                             00000005
+PORTB                             00000006
+PORTC                             00000007
+PORTD                             00000008
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 23
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+PORTE                             00000009
+POWERUPDELAY                      00000027
+PR2                               00000092
+PROCESS_SWITCHES                  0000007E
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+PSPIE                             00000007
+PSPIF                             00000007
+PSPMODE                           00000004
+R                                 00000002
+RBIE                              00000003
+RBIF                              00000000
+RC8_9                             00000006
+RC9                               00000006
+RCD8                              00000000
+RCEN                              00000003
+RCIE                              00000005
+RCIF                              00000005
+RCREG                             0000001A
+RCSTA                             00000018
+RD                                00000000
+READ8420S                         000001CC
+READ_SWITCHES                     0000006C
+READ_WRITE                        00000002
+REFERENCE_10DBFS                  000000AB
+REFERENCE_12DBFS                  000000A6
+REFERENCE_14DBFS                  000000A1
+REFERENCE_16DBFS                  0000009C
+REFERENCE_18DBFS                  00000097
+REFERENCE_20DBFS                  00000092
+REFERENCE_LEVEL_TABLE             00000089
+REFERENCE_MUTE                    000000B0
+REFRESH4392                       00000109
+REFRESH8420_1                     0000014D
+REFRESH8420_2                     00000178
+REFRESHSTATUS                     000000F7
+RESET                             00000000
+RIGHT_LEFT                        000000D6
+RIGHT_MONO                        000000E2
+RIGHT_MUTE                        000000EE
+RIGHT_RIGHT                       000000CA
+RP0                               00000005
+RP1                               00000006
+RSEN                              00000001
+RX9                               00000006
+RX9D                              00000000
+R_W                               00000002
+S                                 00000003
+SEN                               00000000
+SHIFTIN                           000001E8
+SHIFTOUT                          000001A3
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 24
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+SHIFTOUT4392                      00000124
+SMP                               00000007
+SPBRG                             00000099
+SPEN                              00000007
+SREN                              00000005
+SSPADD                            00000093
+SSPBUF                            00000013
+SSPCON                            00000014
+SSPCON2                           00000091
+SSPEN                             00000005
+SSPIE                             00000003
+SSPIF                             00000003
+SSPM0                             00000000
+SSPM1                             00000001
+SSPM2                             00000002
+SSPM3                             00000003
+SSPOV                             00000006
+SSPSTAT                           00000094
+STATUS                            00000003
+SYNC                              00000004
+T0CS                              00000005
+T0IE                              00000005
+T0IF                              00000002
+T0SE                              00000004
+T1CKPS0                           00000004
+T1CKPS1                           00000005
+T1CON                             00000010
+T1INSYNC                          00000002
+T1OSCEN                           00000003
+T1SYNC                            00000002
+T2CKPS0                           00000000
+T2CKPS1                           00000001
+T2CON                             00000012
+TEMP0                             00000022
+TEMP1                             00000023
+TEMP2                             00000024
+TMR0                              00000001
+TMR1CS                            00000001
+TMR1H                             0000000F
+TMR1IE                            00000000
+TMR1IF                            00000000
+TMR1L                             0000000E
+TMR1ON                            00000000
+TMR2                              00000011
+TMR2IE                            00000001
+TMR2IF                            00000001
+TMR2ON                            00000002
+TOUTPS0                           00000003
+TOUTPS1                           00000004
+TOUTPS2                           00000005
+TOUTPS3                           00000006
+TRISA                             00000085
+TRISB                             00000086
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 25
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+TRISC                             00000087
+TRISD                             00000088
+TRISE                             00000089
+TRISE0                            00000000
+TRISE1                            00000001
+TRISE2                            00000002
+TRMT                              00000001
+TX8_9                             00000006
+TX9                               00000006
+TX9D                              00000000
+TXD8                              00000000
+TXEN                              00000005
+TXIE                              00000004
+TXIF                              00000004
+TXREG                             00000019
+TXSTA                             00000098
+UA                                00000001
+W                                 00000000
+WCOL                              00000007
+WR                                00000001
+WREN                              00000002
+WRERR                             00000003
+Z                                 00000002
+_BODEN_OFF                        00003FBF
+_BODEN_ON                         00003FFF
+_CPD_OFF                          00003FFF
+_CPD_ON                           00003EFF
+_CP_ALL                           00000FCF
+_CP_HALF                          00001FDF
+_CP_OFF                           00003FFF
+_CP_UPPER_256                     00002FEF
+_DEBUG_OFF                        00003FFF
+_DEBUG_ON                         000037FF
+_HS_OSC                           00003FFE
+_LP_OSC                           00003FFC
+_LVP_OFF                          00003F7F
+_LVP_ON                           00003FFF
+_PWRTE_OFF                        00003FFF
+_PWRTE_ON                         00003FF7
+_RC_OSC                           00003FFF
+_WDT_OFF                          00003FFB
+_WDT_ON                           00003FFF
+_WRT_ENABLE_OFF                   00003DFF
+_WRT_ENABLE_ON                    00003FFF
+_XT_OSC                           00003FFD
+__16F874                          00000001
+MPASM 03.20 Released             V100.ASM   6-15-2005  11:00:51         PAGE 26
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+
+0000 : X---XXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+00C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0100 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0140 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0180 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+01C0 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0200 : XXXXXXXX-------- ---------------- ---------------- ----------------
+
+All other memory blocks unused.
+
+Program Memory Words Used:   517
+Program Memory Words Free:  3579
+
+
+Errors   :     0
+Warnings :     0 reported,     0 suppressed
+Messages :     0 reported,    10 suppressed
+
+

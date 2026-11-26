@@ -1,0 +1,4 @@
+Warning[215] H:\D82XX\D8200\D820X\PIC\V1.102\D820X.ASM 70 : Processor superceded by command line.  Verify processor symbol.
+Message[301] F:\PROGRA~1\MPLAB\P16C73A.INC 37 : MESSAGE: (Processor-header file mismatch.  Verify selected processor.)
+Message[306] H:\D82XX\D8200\D820X\PIC\V1.102\D820X.ASM 96 : Crossing page boundary -- ensure page bits are set.
+Message[306] H:\D82XX\D8200\D820X\PIC\V1.102\D820X.ASM 99 : Crossing page boundary -- ensure page bits are set.

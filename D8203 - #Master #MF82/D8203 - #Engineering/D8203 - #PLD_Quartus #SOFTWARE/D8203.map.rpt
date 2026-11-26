@@ -1,0 +1,187 @@
+Analysis & Synthesis report for D8203
+Tue Mar 15 09:26:15 2005
+Version 4.2 Build 178 01/19/2005 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Hierarchy
+  5. Analysis & Synthesis Resource Utilization by Entity
+  6. Analysis & Synthesis Equations
+  7. Analysis & Synthesis Source Files Read
+  8. Analysis & Synthesis Resource Usage Summary
+  9. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++----------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                               ;
++-----------------------------+----------------------------------------------+
+; Analysis & Synthesis Status ; Successful - Tue Mar 15 09:26:15 2005        ;
+; Quartus II Version          ; 4.2 Build 178 01/19/2005 SP 1 SJ Web Edition ;
+; Revision Name               ; D8203                                        ;
+; Top-level Entity Name       ; D8203                                        ;
+; Family                      ; MAX7000S                                     ;
+; Total macrocells            ; 15                                           ;
+; Total pins                  ; 23                                           ;
++-----------------------------+----------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                          ;
++----------------------------------------------------------------------+-----------------+---------------+
+; Option                                                               ; Setting         ; Default Value ;
++----------------------------------------------------------------------+-----------------+---------------+
+; Device                                                               ; EPM7064SLC44-10 ;               ;
+; Family name                                                          ; MAX7000S        ; Stratix       ;
+; Use smart compilation                                                ; Normal          ; Normal        ;
+; Create Debugging Nodes for IP Cores                                  ; off             ; off           ;
+; Preserve fewer node names                                            ; On              ; On            ;
+; Disable OpenCore Plus hardware evaluation                            ; Off             ; Off           ;
+; Verilog Version                                                      ; Verilog_2001    ; Verilog_2001  ;
+; VHDL Version                                                         ; VHDL93          ; VHDL93        ;
+; Top-level entity name                                                ; D8203           ; D8203         ;
+; State Machine Processing                                             ; Auto            ; Auto          ;
+; Extract Verilog State Machines                                       ; On              ; On            ;
+; Extract VHDL State Machines                                          ; On              ; On            ;
+; NOT Gate Push-Back                                                   ; On              ; On            ;
+; Power-Up Don't Care                                                  ; On              ; On            ;
+; Remove Redundant Logic Cells                                         ; Off             ; Off           ;
+; Remove Duplicate Registers                                           ; On              ; On            ;
+; Ignore CARRY Buffers                                                 ; Off             ; Off           ;
+; Ignore CASCADE Buffers                                               ; Off             ; Off           ;
+; Ignore GLOBAL Buffers                                                ; Off             ; Off           ;
+; Ignore ROW GLOBAL Buffers                                            ; Off             ; Off           ;
+; Ignore LCELL Buffers -- MAX 7000B/7000AE/3000A/7000S/7000A           ; Auto            ; Auto          ;
+; Ignore SOFT Buffers -- MAX 7000B/7000AE/3000A/7000S/7000A            ; Off             ; Off           ;
+; Limit AHDL Integers to 32 Bits                                       ; Off             ; Off           ;
+; Optimization Technique -- MAX 7000B/7000AE/3000A/7000S/7000A         ; Speed           ; Speed         ;
+; Allow XOR Gate Usage                                                 ; On              ; On            ;
+; Auto Logic Cell Insertion                                            ; On              ; On            ;
+; Parallel Expander Chain Length -- MAX 7000B/7000AE/3000A/7000S/7000A ; 4               ; 4             ;
+; Auto Parallel Expanders                                              ; On              ; On            ;
+; Auto Open-Drain Pins                                                 ; On              ; On            ;
+; Remove Duplicate Logic                                               ; On              ; On            ;
+; Auto Resource Sharing                                                ; Off             ; Off           ;
+; Maximum Fan-in Per Macrocell -- MAX 7000B/7000AE/3000A/7000S/7000A   ; 100             ; 100           ;
++----------------------------------------------------------------------+-----------------+---------------+
+
+
++-----------+
+; Hierarchy ;
++-----------+
+D8203
+ |-- lpm_counter:156
+
+
++-------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                     ;
++----------------------------+------------+------+------------------------+
+; Compilation Hierarchy Node ; Macrocells ; Pins ; Full Hierarchy Name    ;
++----------------------------+------------+------+------------------------+
+; |D8203                     ; 15         ; 23   ; |D8203                 ;
+;    |lpm_counter:156|       ; 2          ; 0    ; |D8203|lpm_counter:156 ;
++----------------------------+------------+------+------------------------+
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in H:/D82XX/D8203/PLD_Quartus/D8203.map.eqn.
+
+
++-----------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                      ;
++----------------------------------+-----------------+------------------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Name with Absolute Path                                           ;
++----------------------------------+-----------------+------------------------------------------------------------------------+
+; D8203.GDF                        ; yes             ; H:/D82XX/D8203/PLD_Quartus/D8203.GDF                                   ;
+; LPM_COUNTER.tdf                  ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/LPM_COUNTER.tdf         ;
+; lpm_constant.inc                 ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/lpm_constant.inc        ;
+; lpm_decode.inc                   ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/lpm_decode.inc          ;
+; lpm_add_sub.inc                  ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/lpm_add_sub.inc         ;
+; cmpconst.inc                     ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/cmpconst.inc            ;
+; lpm_compare.inc                  ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/lpm_compare.inc         ;
+; lpm_counter.inc                  ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/lpm_counter.inc         ;
+; dffeea.inc                       ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/dffeea.inc              ;
+; alt_synch_counter.inc            ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/alt_synch_counter.inc   ;
+; alt_synch_counter_f.inc          ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/alt_synch_counter_f.inc ;
+; alt_counter_f10ke.inc            ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/alt_counter_f10ke.inc   ;
+; alt_counter_stratix.inc          ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/alt_counter_stratix.inc ;
+; aglobal42.inc                    ; yes             ; f:/altera/quartus42sp1/libraries/megafunctions/aglobal42.inc           ;
++----------------------------------+-----------------+------------------------------------------------------------------------+
+
+
++---------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary ;
++----------------------+----------------------+
+; Resource             ; Usage                ;
++----------------------+----------------------+
+; Logic cells          ; 15                   ;
+; Total registers      ; 4                    ;
+; I/O pins             ; 23                   ;
+; Shareable expanders  ; 9                    ;
+; Maximum fan-out node ; SR1                  ;
+; Maximum fan-out      ; 10                   ;
+; Total fan-out        ; 69                   ;
+; Average fan-out      ; 1.47                 ;
++----------------------+----------------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 4.2 Build 178 01/19/2005 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Mar 15 09:26:06 2005
+Info: Command: quartus_map --import_settings_files=on --export_settings_files=off D8203 -c D8203
+Info: Found 1 design units, including 1 entities, in source file D8203.GDF
+    Info: Found entity 1: D8203
+Info: Found 1 design units, including 1 entities, in source file d8203-1.gdf
+    Info: Found entity 1: d8203-1
+Info: Found 1 design units, including 1 entities, in source file f:/altera/quartus42sp1/libraries/megafunctions/LPM_COUNTER.tdf
+    Info: Found entity 1: lpm_counter
+Warning: Output pins are stuck at VCC or GND
+    Warning: Pin "S/M" stuck at GND
+    Warning: Pin "DFS" stuck at GND
+    Warning: Pin "PDN" stuck at GND
+Info: Implemented 47 device resources after synthesis - the final resource count might be different
+    Info: Implemented 11 input pins
+    Info: Implemented 12 output pins
+    Info: Implemented 15 macrocells
+    Info: Implemented 9 shareable expanders
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 4 warnings
+    Info: Processing ended: Tue Mar 15 09:26:14 2005
+    Info: Elapsed time: 00:00:08
+
+

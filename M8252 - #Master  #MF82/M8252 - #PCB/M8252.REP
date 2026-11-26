@@ -1,0 +1,151 @@
+
+
+    Design Rule Check Report                                       M8252.PCB
+
+                                    WARD-BECK
+
+    ========================================================================
+
+    DRC Clearances (in mils)
+    ------------------------
+
+                   Top   Bot  Mid1  Mid2  Mid3  Mid4  Mid5  Mid6  Mid7  Mid8
+
+      Pad-to-Pad     8     8     8     8     8     8     8     8     8     8
+     Pad-to-Line     8     8     8     8     8     8     8     8     8     8
+    Line-to-Line     8     8     8     8     8     8     8     8     8     8
+    
+    Hole-to-Hole    10
+    
+
+    DRC Report Options
+    ------------------
+
+    Clearance Violations:             enabled
+    Text Violations:                  disabled
+    Net List Violations:              disabled
+    Single Node Routes:               enabled
+    Unconnected Pins:                 disabled
+    Unplaced Nodes:                   disabled
+    
+
+    DRC Errors
+    ----------
+
+    
+    DRC Summary
+    -----------
+
+            0 errors detected
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+                                    WARD-BECK
+
+    13-Nov-97  14:06                                                 Page  1

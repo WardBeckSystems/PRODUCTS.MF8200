@@ -1,0 +1,55 @@
+P-CAD Bill of Materials                                 D8203-ISS5.pcb
+
+                              D8203-iss5
+
+======================================================================
+
+Count  Value           PatternName     ComponentName  
+------ --------------- --------------- ---------------
+
+     1 .068            1206            CAP1206        
+    25 0.1             1206            CAP1206        
+     2 1.0             1206            CAP1206        
+     2 1N4003          1N4003SMT       S1D            
+     3 2R2,1/2W        R400            R400           
+    11 4K7             1206            R1206          
+     3 10/10           KEMETACASE      CAP-ACASEPOL   
+    10 10K0            1206            R1206          
+     3 10R             1206            R1206          
+     9 10\10           KEMETACASE      CAP-ACASEPOL   
+     2 20K             TRIM1           TRIM1          
+     1 27MEG           XTAL2           XTAL2          
+    11 27p             1206            CAP1206        
+     2 68R1            1206            R1206          
+     5 75R             1206            R1206          
+     1 79L05           TO92            79L05          
+     1 110R            1206            R1206          
+     4 150R            1206            R1206          
+     4 220\35          C150R           C150RAD        
+     5 330R            1206            R1206          
+     2 470\10          C150R           C150RAD        
+     2 750R            1206            R1206          
+     1 4401sot-23      SOT-23          NPN-SOT-23     
+     4 6800p           1206            CAP1206        
+     1 75176SO8        SO8             75176SO8       
+     2 AL05-1.0-K      R400            R400           
+     1 CS5394          S028            CS5394         
+     1 CS8427          S028            CS8420         
+     1 EDAC30\156      EDAC30\156      EDAC30\156     
+     1 EL2280C         SO8             EL2280C        
+     1 GREEN           LEDRA           LEDRA1         
+     3 H1X3            H1X3            H1X3           
+     1 H2X3            H2X3            H2X3           
+     1 LM1117-3.3      SOT223          LM1117SOT223   
+     1 LM2596          TO263S          LM2596         
+     1 MC34164         SO8             MC34164S08     
+     2 NE5532SO8       SO8             NE5532SO8      
+     1 PE-53823        LP-37           PE-LP37        
+     5 PE-65612        AESPULSE        AESPULSE       
+     1 PIC16C54        DIP18           PIC16C54       
+     1 PLL1700E        SSOP20          PLL1700E       
+     1 RED             LEDRA           LEDRA1         
+     2 RXE050SMT       RXE050SMT       RXE050SMT      
+     1 SK33            SK33            SK33           
+     4 SOT             KEMETACASE      CAP-ACASEPOL   
+     1 YELLOW          LEDRA           LEDRA1         

@@ -1,0 +1,116 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 28.000 ns
+From           : 65
+To             : 128FS
+From Clock     : 25M576
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 10.000 ns
+From           : LRCK
+To             : Q6
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SR0'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 43.48 MHz ( period = 23.000 ns )
+From           : 65
+To             : 65
+From Clock     : SR0
+To Clock       : SR0
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SR1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 43.48 MHz ( period = 23.000 ns )
+From           : 65
+To             : 65
+From Clock     : SR1
+To Clock       : SR1
+Failed Paths   : 0
+
+Type           : Clock Setup: '25M576'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 66.67 MHz ( period = 15.000 ns )
+From           : 65
+To             : 65
+From Clock     : 25M576
+To Clock       : 25M576
+Failed Paths   : 0
+
+Type           : Clock Setup: 'D0'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 100.00 MHz ( period = 10.000 ns )
+From           : 65
+To             : 65
+From Clock     : D0
+To Clock       : D0
+Failed Paths   : 0
+
+Type           : Clock Setup: 'EXTREF'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 100.00 MHz ( period = 10.000 ns )
+From           : 65
+To             : 65
+From Clock     : EXTREF
+To Clock       : EXTREF
+Failed Paths   : 0
+
+Type           : Clock Setup: '33M'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 100.00 MHz ( period = 10.000 ns )
+From           : lpm_counter:156|dffs[1]
+To             : lpm_counter:156|dffs[0]
+From Clock     : 33M
+To Clock       : 33M
+Failed Paths   : 0
+
+Type           : Clock Hold: 'SR1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : 65
+To             : 65
+From Clock     : SR1
+To Clock       : SR1
+Failed Paths   : 1
+
+Type           : Clock Hold: 'SR0'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : 65
+To             : 65
+From Clock     : SR0
+To Clock       : SR0
+Failed Paths   : 1
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 2
+
+--------------------------------------------------------------------------------------
+

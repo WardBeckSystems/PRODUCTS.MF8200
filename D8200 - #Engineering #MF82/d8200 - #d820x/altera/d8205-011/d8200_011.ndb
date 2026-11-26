@@ -1,0 +1,50 @@
+NDB006
+The number of symbol table entries is: 2
+The length of the symbol table is: 36
+
+Index Hierarchy Path
+----- --------------
+!	&null_hpath&
+.	|LPM_MUX:11|muxlut:45|
+
+The number of name info structs is : 37
+
+InsOrder BitField SymTableIndex NextSyn SynParent Loc ChainType NextChain ChainParent FanOut DirExp ParExp ShareExp NodeName
+-------- -------- ------------- ------- --------- --- --------- --------- ----------- ------ ------ ------ -------- --------
+"	IVOQ	!	9	:10	"$
+#	IVOQ	!	1	:12	"'
+$	IVOQ	!	0	:13	"(
+%	IVOQ	!	/	:14	"*
+&	IVOQ	!	:	:15	")
+'	IGdW	!	:16	"+
+(	IGdW	!	:19	"%
+)	IGdW	!	:21	",
+*	IGdW	!	:22	".
++	IGdW	!	:23	"/
+,	IGdW	!	:24	"-
+-	IVOQ	!	.	:9	"&
+.	INu}	!	-	D0	"&
+/	INu}	!	%	D1	"*
+0	INu}	!	$	D2	"(
+1	INu}	!	#	D3	"'
+2	IGdp	!	DATA1IN	s
+3	IGdq	!	DATA1OUT	u
+4	IGdp	!	DATA2IN	q
+5	IGdp	!	FSYNC	o
+6	IGdp	!	H14	r
+7	IGdp	!	H5	t
+8	IGdp	!	H8	p
+9	INu}	!	"	SEL0	"$
+:	INu}	!	&	SEL1	")
+;	IeEA	.	173	46	:41	#-
+<	IeEA	.	173	34	:42	#.
+=	IeEA	.	173	34	:43	#/
+>	IeEA	.	173	69	:44	#0
+?	IeEA	.	173	69	:45	#1
+@	IeEA	.	173	56	:46	#2
+A	IeEA	.	174	40	:47	#3
+B	IeEA	.	174	28	:48	#4
+C	IeEA	.	174	63	:49	#5
+D	IeEA	.	174	63	:50	#6
+E	IeEA	.	174	50	:51	#7
+F	IeEA	.	173	80	result_node	#8

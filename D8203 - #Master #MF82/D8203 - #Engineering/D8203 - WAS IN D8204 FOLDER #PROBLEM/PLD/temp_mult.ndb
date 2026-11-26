@@ -1,0 +1,347 @@
+NDB006
+The number of symbol table entries is: 8
+The length of the symbol table is: 457
+
+Index Hierarchy Path
+----- --------------
+!	&null_hpath&
+.	|LPM_MULT:1|multcore:mult_core|
+N	|LPM_MULT:1|multcore:mult_core|csa_add:padder|
+}	|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|
+"^	|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|
+#C	|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|
+$8	|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|
+$}	|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|
+
+The number of name info structs is : 328
+
+InsOrder BitField SymTableIndex NextSyn SynParent Loc ChainType NextChain ChainParent FanOut DirExp ParExp ShareExp NodeName
+-------- -------- ------------- ------- --------- --- --------- --------- ----------- ------ ------ ------ -------- --------
+"	Ky&|	!	7	":	"(	#0	#T	#@	#)	$@	a0	u
+#	Ky&|	!	10	"0	";	"B	")	#0	#U	#@	#P	#Q	#*	a1	t
+$	Ky&|	!	11	"L	"<	"J	#T	#:	#;	##	#P	#Q	#R	#S	a2	s
+%	Ky&|	!	10	"L	"K	"*	#U	#;	##	#R	#S	$3	#q	a3	r
+&	Ky&|	!	9	#0	#T	#U	#@	#P	#Q	#R	#S	$@	b0	q
+'	Ky&|	!	13	"0	"L	"B	"J	#0	#:	#;	#@	##	#P	#Q	#R	#S	b1	p
+(	Ky&|	!	9	"L	"K	"*	#T	#U	#;	##	#)	#*	b2	o
+)	Ky&|	!	9	":	";	"<	"(	")	"J	"K	$3	#q	b3	n
+*	IGdp	!	clk	m
++	IGdq	!	r0	}
+,	IGdq	!	r1	|
+-	IGdq	!	r2	{
+.	IGdq	!	r3	z
+/	IGdq	!	r4	y
+0	IGdq	!	r5	x
+1	IGdq	!	r6	w
+2	IGdq	!	r7	v
+3	IeEA	N	59	19	carry_out_nodes0	&W
+4	IeEA	N	59	19	carry_out_nodes1	&V
+5	IeEA	N	59	19	carry_out_nodes2	&U
+6	IeEA	N	59	19	carry_out_nodes3	&T
+7	IeEA	N	59	19	carry_out_nodes4	&S
+8	IeEA	N	59	19	carry_out_nodes5	&R
+9	IeEA	N	59	19	carry_out_nodes6	&Q
+:	IeEA	N	59	19	carry_out_nodes7	&P
+;	IeEA	N	59	19	carry_out_nodes8	&O
+<	IeEA	"^	59	19	carry_out_nodes0	)C
+=	IeEA	"^	59	19	carry_out_nodes1	)B
+>	IeEA	"^	59	19	carry_out_nodes2	)A
+?	IeEA	"^	59	19	carry_out_nodes3	)@
+@	IeEA	"^	59	19	carry_out_nodes4	)?
+A	IeEA	"^	59	19	carry_out_nodes5	)>
+B	IeEA	"^	59	19	carry_out_nodes6	)=
+C	IeEA	"^	59	19	carry_out_nodes7	)<
+D	IeEA	"^	59	19	carry_out_nodes8	);
+E	IeEA	#C	24	18	:100	*<
+F	IeEA	#C	24	18	:101	*=
+G	IeEA	#C	24	18	:102	*>
+H	IeEA	#C	24	18	:103	*?
+I	IeEA	#C	24	18	:104	*@
+J	IeEA	#C	24	18	:105	*A
+K	IeEA	#C	24	18	:106	*B
+L	IeEA	#C	24	18	:107	*C
+M	IeEA	#C	24	18	:108	*D
+N	IeEA	#C	24	18	:109	*E
+O	IeEA	#C	24	18	:110	*F
+P	IeEA	#C	24	18	:111	*G
+Q	IeEA	#C	24	18	:112	*H
+R	IeEA	#C	24	18	:113	*I
+S	IeEA	#C	24	18	:114	*J
+T	IeEA	#C	24	18	:115	*K
+U	IeEA	#C	24	18	:116	*L
+V	IeEA	#C	24	31	:117	*M
+W	IeEA	#C	24	31	:118	*N
+X	IeEA	#C	24	31	:119	*O
+Y	IeEA	#C	24	31	:120	*P
+Z	IeEA	#C	24	31	:121	*Q
+[	IeEA	#C	24	31	:122	*R
+\	IeEA	#C	24	31	:123	*S
+]	IeEA	#C	24	31	:124	*T
+^	IeEA	#C	24	31	:125	*U
+_	IeEA	#C	23	40	:126	*V
+`	IeEA	#C	23	40	:127	*W
+a	IeEA	#C	23	40	:128	*X
+b	IeEA	#C	23	40	:129	*Y
+c	IeEA	#C	23	40	:130	*Z
+d	IeEA	#C	23	40	:131	*[
+e	IeEA	#C	23	40	:132	*\
+f	IeEA	#C	23	40	:133	*]
+g	IeEA	#C	23	40	:134	*^
+h	IeEA	#C	25	19	:135	*_
+i	IeEA	#C	25	19	:136	*`
+j	IeEA	#C	25	19	:137	*a
+k	IeEA	#C	25	19	:138	*b
+l	IeEA	#C	25	19	:139	*c
+m	IeEA	#C	25	19	:140	*d
+n	IeEA	#C	25	19	:141	*e
+o	IeEA	#C	25	19	:142	*f
+p	IeEA	#C	25	19	:143	*g
+q	IeEA	#C	25	19	:144	*h
+r	IeEA	#C	25	19	:145	*i
+s	IeEA	#C	25	19	:146	*j
+t	IeEA	#C	25	19	:147	*k
+u	IeEA	#C	25	19	:148	*l
+v	IeEA	#C	25	19	:149	*m
+w	IeEA	#C	25	19	:150	*n
+x	IeEA	#C	25	19	:151	*o
+y	IeEA	#C	25	19	:152	*p
+z	IeEA	#C	25	31	:153	*q
+{	IeEA	#C	25	31	:154	*r
+|	IeEA	#C	25	31	:155	*s
+}	IeEA	#C	25	31	:156	*t
+~	IeEA	#C	25	31	:157	*u
+"!	IeEA	#C	25	31	:158	*v
+""	IeEA	#C	25	31	:159	*w
+"#	IeEA	#C	25	31	:160	*x
+"$	IeEA	#C	25	31	:161	*y
+"%	IeEA	#C	24	44	:162	*z
+"&	IeEA	#C	24	44	:163	*{
+"'	IeEA	#C	24	44	:164	*|
+"(	L8f/	#C	24	44	2	$1	#o	:165	*}
+")	L8f/	#C	24	44	2	$2	#p	:166	*~
+"*	L8f/	#C	24	44	2	$3	#q	:167	+!
+"+	IeEA	#C	24	44	:168	+"
+",	IeEA	#C	24	44	:169	+#
+"-	IeEA	#C	24	44	:170	+$
+".	IeEA	#C	22	26	:72	)~
+"/	IeEA	#C	22	26	:73	*!
+"0	L8f/	#C	22	26	1	-	:74	*"
+"1	IeEA	#C	22	26	:75	*#
+"2	IeEA	#C	22	26	:76	*$
+"3	IeEA	#C	22	26	:77	*%
+"4	IeEA	#C	22	26	:78	*&
+"5	IeEA	#C	22	26	:79	*'
+"6	IeEA	#C	22	26	:80	*(
+"7	IeEA	#C	22	38	:81	*)
+"8	IeEA	#C	22	38	:82	**
+"9	IeEA	#C	22	38	:83	*+
+":	L8f/	#C	22	38	3	$1	#n	#o	:84	*,
+";	L8f/	#C	22	38	2	$1	#o	:85	*-
+"<	L8f/	#C	22	38	2	$2	#p	:86	*.
+"=	IeEA	#C	22	38	:87	*/
+">	IeEA	#C	22	38	:88	*0
+"?	IeEA	#C	22	38	:89	*1
+"@	IeEA	#C	23	27	:90	*2
+"A	IeEA	#C	23	27	:91	*3
+"B	L8f/	#C	23	27	3	$1	#n	#o	:92	*4
+"C	IeEA	#C	23	27	:93	*5
+"D	IeEA	#C	23	27	:94	*6
+"E	IeEA	#C	23	27	:95	*7
+"F	IeEA	#C	23	27	:96	*8
+"G	IeEA	#C	23	27	:97	*9
+"H	IeEA	#C	23	27	:98	*:
+"I	IeEA	#C	24	18	:99	*;
+"J	L7gU	#C	24	44	1	"*	~167~1	2X
+"K	L7gU	#C	24	44	1	"*	~167~2	2Z
+"L	L7gU	#C	22	38	1	"<	~86~1	2R
+"M	IeEA	"^	58	17	sum_out_nodes0	):
+"N	IeEA	"^	58	17	sum_out_nodes1	)9
+"O	IeEA	"^	58	17	sum_out_nodes2	)8
+"P	IeEA	"^	58	17	sum_out_nodes3	)7
+"Q	IeEA	"^	58	17	sum_out_nodes4	)6
+"R	IeEA	"^	58	17	sum_out_nodes5	)5
+"S	IeEA	"^	58	17	sum_out_nodes6	)4
+"T	IeEA	"^	58	17	sum_out_nodes7	)3
+"U	IeEA	"^	58	17	sum_out_nodes8	)2
+"V	IeEA	}	24	18	:100	'Q
+"W	IeEA	}	24	18	:101	'R
+"X	IeEA	}	24	18	:102	'S
+"Y	IeEA	}	24	18	:103	'T
+"Z	IeEA	}	24	18	:104	'U
+"[	IeEA	}	24	18	:105	'V
+"\	IeEA	}	24	18	:106	'W
+"]	IeEA	}	24	31	:107	'X
+"^	IeEA	}	24	31	:108	'Y
+"_	IeEA	}	24	31	:109	'Z
+"`	IeEA	}	24	31	:110	'[
+"a	IeEA	}	24	31	:111	'\
+"b	IeEA	}	24	31	:112	']
+"c	IeEA	}	24	31	:113	'^
+"d	IeEA	}	24	31	:114	'_
+"e	IeEA	}	23	40	:115	'`
+"f	IeEA	}	23	40	:116	'a
+"g	IeEA	}	23	40	:117	'b
+"h	IeEA	}	23	40	:118	'c
+"i	IeEA	}	23	40	:119	'd
+"j	IeEA	}	23	40	:120	'e
+"k	IeEA	}	23	40	:121	'f
+"l	IeEA	}	23	40	:122	'g
+"m	IeEA	}	25	19	:123	'h
+"n	IeEA	}	25	19	:124	'i
+"o	IeEA	}	25	19	:125	'j
+"p	IeEA	}	25	19	:126	'k
+"q	IeEA	}	25	19	:127	'l
+"r	IeEA	}	25	19	:128	'm
+"s	IeEA	}	25	19	:129	'n
+"t	IeEA	}	25	19	:130	'o
+"u	IeEA	}	25	19	:131	'p
+"v	IeEA	}	25	19	:132	'q
+"w	IeEA	}	25	19	:133	'r
+"x	IeEA	}	25	19	:134	's
+"y	IeEA	}	25	19	:135	't
+"z	IeEA	}	25	19	:136	'u
+"{	IeEA	}	25	19	:137	'v
+"|	IeEA	}	25	19	:138	'w
+"}	IeEA	}	25	31	:139	'x
+"~	IeEA	}	25	31	:140	'y
+#!	IeEA	}	25	31	:141	'z
+#"	IeEA	}	25	31	:142	'{
+##	L8f/	}	25	31	1	"K	:143	'|
+#$	IeEA	}	25	31	:144	'}
+#%	IeEA	}	25	31	:145	'~
+#&	IeEA	}	25	31	:146	(!
+#'	IeEA	}	24	44	:147	("
+#(	IeEA	}	24	44	:148	(#
+#)	L8f/	}	24	44	2	":	"(	:149	($
+#*	L8f/	}	24	44	2	";	")	:150	(%
+#+	IeEA	}	24	44	:151	(&
+#,	IeEA	}	24	44	:152	('
+#-	IeEA	}	24	44	:153	((
+#.	IeEA	}	24	44	:154	()
+#/	IeEA	}	22	26	:67	'0
+#0	L8f/	}	22	26	1	,	:68	'1
+#1	IeEA	}	22	26	:69	'2
+#2	IeEA	}	22	26	:70	'3
+#3	IeEA	}	22	26	:71	'4
+#4	IeEA	}	22	26	:72	'5
+#5	IeEA	}	22	26	:73	'6
+#6	IeEA	}	22	26	:74	'7
+#7	IeEA	}	22	38	:75	'8
+#8	IeEA	}	22	38	:76	'9
+#9	IeEA	}	22	38	:77	':
+#:	L8f/	}	22	38	2	":	"(	:78	';
+#;	L8f/	}	22	38	2	";	")	:79	'<
+#<	IeEA	}	22	38	:80	'=
+#=	IeEA	}	22	38	:81	'>
+#>	IeEA	}	22	38	:82	'?
+#?	IeEA	}	23	27	:83	'@
+#@	L8f/	}	23	27	2	"0	"B	:84	'A
+#A	IeEA	}	23	27	:85	'B
+#B	IeEA	}	23	27	:86	'C
+#C	IeEA	}	23	27	:87	'D
+#D	IeEA	}	23	27	:88	'E
+#E	IeEA	}	23	27	:89	'F
+#F	IeEA	}	23	27	:90	'G
+#G	IeEA	}	24	18	:91	'H
+#H	IeEA	}	24	18	:92	'I
+#I	IeEA	}	24	18	:93	'J
+#J	IeEA	}	24	18	:94	'K
+#K	IeEA	}	24	18	:95	'L
+#L	IeEA	}	24	18	:96	'M
+#M	IeEA	}	24	18	:97	'N
+#N	IeEA	}	24	18	:98	'O
+#O	IeEA	}	24	18	:99	'P
+#P	L7gU	}	24	44	1	#)	~149~1	2B
+#Q	L7gU	}	24	44	1	#)	~149~2	2C
+#R	L7gU	}	24	44	1	#*	~150~1	2I
+#S	L7gU	}	24	44	1	#*	~150~2	2J
+#T	L7gU	}	22	38	2	"0	"B	~77~1	2:
+#U	L7gU	}	22	38	1	#:	~78~1	2@
+#V	IeEA	$8	661	44	:161	,W
+#W	IeEA	$8	661	44	:162	,X
+#X	IeEA	$}	352	28	:101	-O
+#Y	IeEA	$}	352	52	:102	-P
+#Z	IeEA	$}	352	64	:103	-Q
+#[	IeEA	$}	352	28	:105	-S
+#\	IeEA	$}	352	52	:106	-T
+#]	IeEA	$}	352	64	:107	-U
+#^	IeEA	$}	352	28	:109	-W
+#_	IeEA	$}	352	52	:110	-X
+#`	IeEA	$}	352	64	:111	-Y
+#a	IeEA	$}	355	26	:113	-[
+#b	IeEA	$}	355	37	:114	-\
+#c	IeEA	$}	356	45	:115	-]
+#d	IeEA	$}	356	45	:116	-^
+#e	IeEA	$}	356	45	:117	-_
+#f	IeEA	$}	356	45	:118	-`
+#g	IeEA	$}	356	45	:119	-a
+#h	IeEA	$}	356	45	:120	-b
+#i	IeEA	$}	356	45	:121	-c
+#j	IeEA	$}	356	45	:122	-d
+#k	IeEA	$}	356	45	:123	-e
+#l	IeEA	$}	356	67	:124	-f
+#m	IeEA	$}	356	67	:125	-g
+#n	L8f/	$}	356	67	1	.	:126	-h
+#o	L8f/	$}	356	67	1	/	:127	-i
+#p	L8f/	$}	356	67	1	0	:128	-j
+#q	L8f/	$}	356	67	1	1	:129	-k
+#r	IeEA	$}	356	67	:130	-l
+#s	IeEA	$}	356	67	:131	-m
+#t	IeEA	$}	356	67	:132	-n
+#u	IeEA	$}	348	28	:72	-2
+#v	IeEA	$}	348	52	:73	-3
+#w	IeEA	$}	348	40	:74	-4
+#x	IeEA	$}	349	18	:75	-5
+#y	IeEA	$}	352	28	:77	-7
+#z	IeEA	$}	352	52	:78	-8
+#{	IeEA	$}	352	64	:79	-9
+#|	IeEA	$}	352	28	:81	-;
+#}	IeEA	$}	352	52	:82	-<
+#~	IeEA	$}	352	64	:83	-=
+$!	IeEA	$}	352	28	:85	-?
+$"	IeEA	$}	352	52	:86	-@
+$#	IeEA	$}	352	64	:87	-A
+$$	IeEA	$}	352	28	:89	-C
+$%	IeEA	$}	352	52	:90	-D
+$&	IeEA	$}	352	64	:91	-E
+$'	IeEA	$}	352	28	:93	-G
+$(	IeEA	$}	352	52	:94	-H
+$)	IeEA	$}	352	64	:95	-I
+$*	IeEA	$}	352	28	:97	-K
+$+	IeEA	$}	352	52	:98	-L
+$,	IeEA	$}	352	64	:99	-M
+$-	IeEA	$}	348	65	pcarry0	-6
+$.	IeEA	$}	352	40	pcarry1	-:
+$/	IeEA	$}	352	40	pcarry2	->
+$0	IeEA	$}	352	40	pcarry3	-B
+$1	L8f/	$}	352	40	2	$2	#p	pcarry4	-F
+$2	L8f/	$}	352	40	2	$3	#q	pcarry5	-J
+$3	L8f/	$}	352	40	1	2	pcarry6	-N
+$4	IeEA	$}	352	40	pcarry7	-R
+$5	IeEA	$}	352	40	pcarry8	-V
+$6	IeEA	$}	352	40	pcarry9	-Z
+$7	IeEA	N	58	17	sum_out_nodes0	&N
+$8	IeEA	N	58	17	sum_out_nodes1	&M
+$9	IeEA	N	58	17	sum_out_nodes2	&L
+$:	IeEA	N	58	17	sum_out_nodes3	&K
+$;	IeEA	N	58	17	sum_out_nodes4	&J
+$<	IeEA	N	58	17	sum_out_nodes5	&I
+$=	IeEA	N	58	17	sum_out_nodes6	&H
+$>	IeEA	N	58	17	sum_out_nodes7	&G
+$?	IeEA	N	58	17	sum_out_nodes8	&F
+$@	L8f/	.	567	37	1	+	decoder_node0_0	$1
+$A	IeEA	.	567	37	decoder_node0_1	$2
+$B	IeEA	.	567	37	decoder_node0_2	$3
+$C	IeEA	.	567	37	decoder_node0_3	$4
+$D	IeEA	.	567	37	decoder_node1_0	$5
+$E	IeEA	.	567	37	decoder_node1_1	$6
+$F	IeEA	.	567	37	decoder_node1_2	$7
+$G	IeEA	.	567	37	decoder_node1_3	$8
+$H	IeEA	.	567	37	decoder_node2_0	$9
+$I	IeEA	.	567	37	decoder_node2_1	$:
+$J	IeEA	.	567	37	decoder_node2_2	$;
+$K	IeEA	.	567	37	decoder_node2_3	$<
+$L	IeEA	.	567	37	decoder_node3_0	$=
+$M	IeEA	.	567	37	decoder_node3_1	$>
+$N	IeEA	.	567	37	decoder_node3_2	$?
+$O	IeEA	.	567	37	decoder_node3_3	$@

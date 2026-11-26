@@ -1,0 +1,91 @@
+;****************************************************************************************** D8205 **************
+; This is digital audio 2 channel mixer with level control. V1.00. CS=E240 
+;--------------------------- LEDs ------------------------------------------------------------
+LED_0 - Locked to First input
+LED_1 - Locked to Second input
+LED_2 - Indicate that it is the Internal mode
+LED_3 - Errors
+;--------------------------- JUMPERs ------------------------------------------------------------
+JMP_1:    CLK1: 00=SRC with internal reference 48 kHz;  01=SRC with reference from Input 2;
+JMP_2:    CLK0: 10=SRC with reference from Input 1;     11=without SRC;
+JMP_3:    CNTRL1: 	0=stereo control  	/ 1=mono control ;
+JMP_4:    CNTRL0: 	0=internal pots 	/ 1=remote pots
+JMP_5:    		0=24bit  		/ 1=20bit
+JMP_6:    INPUT2: 	0=stereo 		/ 1=mono
+JMP_7:    INPUT1: 	0=stereo 		/ 1=mono
+JMP_8:    TESTTONE LVL: 0= -20 dBFs  		/ 1= -18 dBFs
+JMP_9:    OUT2:		00=input2 / 01=input1
+JMP_10:   OUT2: 	10=mixed  / 11=test_tone
+JMP_11:   OUT1:		00=input2 / 01=input1
+JMP_12:	  OUT1:	 	10=mixed  / 11=test_tone
+JMP_13:   LEVEL CNTRL:	0=trim 			/ 1=volume   
+JMP_14:   Choose output for JACK: 0=OUT1 	/ 1=OUT2 
+;****************************************************************************************** D8208 **************
+; This is digital audio one channel level control. V1.00. CS=8434 
+;--------------------------- LEDs ------------------------------------------------------------
+LED_0 - Locked to First input
+LED_1 -
+LED_2 - Indicate that it is the Internal mode
+LED_3 - Errors
+;--------------------------- JUMPERs ------------------------------------------------------------
+JMP_1:    OUT:		0=AUDIO 		/ 1=testtone (1 kHz)
+JMP_2:    TESTTONE LVL: 0= -20 dBFs  		/ 1= -18 dBFs
+JMP_3:    CNTRL1: 	0=stereo control 	/ 1=mono control 
+JMP_4:    CNTRL0: 	0=internal pots 	/ 1=remote pots
+JMP_5:    		0=24bit  		/ 1=20bit
+JMP_6:    LEVEL CNTRL:	0=trim 			/ 1=volume   
+JMP_7:    INPUT: 	0=stereo 		/ 1=mono
+JMP_8:    INPUT: 	0=normal 		/ 1=invert Right channel
+JMP_14:   Choose output for JACK: Should be =1 !!!  
+;****************************************************************************************** D8207 **************
+; This is digital audio sample rate converter, lockable to AES Audio or Video. V1.00. CS=3776 
+;--------------------------- LEDs ------------------------------------------------------------
+LED_0 - Lock to Second input
+LED_1 - SRC to Audio
+LED_2 - SRC to Video
+LED_3 - Errors
+;--------------------------- JUMPERs ------------------------------------------------------------
+JMP_1:    0=24bit 	/ 1=20bit
+JMP_2:    0=dither off 	/ 1=dither on
+JMP_3:    0=SRC off 	/ 1=SRC on
+JMP_4:    0=AUDIO ref	/ 1=VIDEO ref
+JMP_5:    0=48kHz 	/ 1=44.1kHz (for video only)
+JMP_14:   Choose output for JACK: Should be =0 !!!  
+;****************************************************************************************** D8206 **************
+; This is digital audio test tone generator, lockable to AES Audio or Video.  V1.00. CS=1273 
+; It has 2 outputs, which independently can be set to test tone signal or Audio silence.
+; Test tone signal consist of independent Left and Right signals that can be vary in volume and frequency.
+;--------------------------- LEDs ------------------------------------------------------------
+; LED_0 - Lock to Internal
+; LED_1 - Locked to AUD (First input)
+; LED_2 - Locked to Video
+; LED_3 - Errors
+;--------------------------- JUMPERs ------------------------------------------------------------
+JMP_1:    Word wide:	0=24bit / 1=20/bit
+JMP_2:    Refer. from	0=AUDIO	/ 1=VIDEO
+JMP_3:    CH1 OUTPUT: 	0=Tone	/ 1=Silence
+JMP_4:    CH2 OUTPUT: 	0=Tone	/ 1=Silence
+JMP_5:    CH A freq: 	0=1 kHz	/ 1=400 Hz
+JMP_6:    CH A: LVL2
+JMP_7:    CH A: LVL1
+JMP_8:    CH A: LVL0
+JMP_9:    CH B freq: 	0=1 kHz/ 1=400 Hz
+JMP_10:   CH B: LVL2
+JMP_11:   CH B: LVL1
+JMP_12:   CH B: LVL0
+JMP_13:   SRC freq:	0=48kHz / 1=44.1kHz (for video only)
+JMP_14:   Choose output for JACK: 0=OUT1 	/ 1=OUT2 
+;************************************************ GENERAL NOTES ****************************************************
+Trim level control means -15dBFs .. +15dBFs (Pots should be linear)
+Volume level control means "off" .. +12dBFs (Pots should be logariphmic)
+--------------------------------------------------------------------------------
+| JMP int/rem | JMP trim/vol | pots control					|
+--------------------------------------------------------------------------------
+| Remote off  | trim         | internal pots - trim				|
+| Remote off  | volume       | internal pots - volume				|
+| Remote on   | trim         | both internal and remote pots - trim		|
+| Remote on   | volume       | internal pots - trim, remote pots - volume	|
+--------------------------------------------------------------------------------
+
+
+

@@ -1,0 +1,123 @@
+<?xml version="1.0"?>
+<visualdsp-project schema="16" name="d820x" file="H:\D82XX\d8200\d820x\sharc\d820x.dpj" generated="Mon May 08 14:25:03 2006" expanded="yes">
+	<!-- Project build target -->
+	<target>
+		<processor>ADSP-21061</processor>
+		<extension>.dxe</extension>
+		<type>DSP executable file</type>
+	</target>
+	<!-- Configurations -->
+	<configurations active="Debug">
+		<configuration name="Debug">
+			<intermediate-dir>.\debug</intermediate-dir>
+			<output-dir>.</output-dir>
+			<tools>
+				<tool type="VCSE">
+					<option><![CDATA[|-Version>3.5|NOSWITCH>1]]></option>
+				</tool>
+				<tool type="Compiler">
+					<option><![CDATA[|-Version>3.5|-O1>0|-Ov>100|-g>1|-double-size-32>1]]></option>
+				</tool>
+				<tool type="Assembler">
+					<option><![CDATA[|-Version>3.5|-v>1|-g>1]]></option>
+				</tool>
+				<tool type="Linker">
+					<option><![CDATA[|-Version>3.5|NOSWITCH>1|-map>1]]></option>
+				</tool>
+				<tool type="Splitter">
+					<option><![CDATA[|-pm>1|-ram>1|-f s3>1|-r> 8 8 32|-u>0|-o>d8208]]></option>
+				</tool>
+				<tool type="Loader">
+					<option><![CDATA[|-Version>3.5|-bPROM>1|-fHEX>1|-p>0x0|-t>32765|-id0exe=>0: |-id1exe=>1: |-id2exe=>2: |-id3exe=>3: |-id4exe=>4: |-id5exe=>5: |-id6exe=>6: |-id7exe=>7: ]]></option>
+				</tool>
+				<tool type="Archiver">
+					<option><![CDATA[]]></option>
+				</tool>
+				<tool type="VdkGen">
+					<option><![CDATA[]]></option>
+				</tool>
+			</tools>
+		</configuration>
+		<configuration name="Release">
+			<intermediate-dir>.\release</intermediate-dir>
+			<output-dir>.</output-dir>
+			<tools>
+				<tool type="VCSE">
+					<option><![CDATA[]]></option>
+				</tool>
+				<tool type="Compiler">
+					<option><![CDATA[|-Version>1.0|1033>Check]]></option>
+				</tool>
+				<tool type="Assembler">
+					<option><![CDATA[|-Version>1.0]]></option>
+				</tool>
+				<tool type="Linker">
+					<option><![CDATA[|-Version>1.0]]></option>
+				</tool>
+				<tool type="Splitter">
+					<option><![CDATA[|-Version>1.0]]></option>
+				</tool>
+				<tool type="Loader">
+					<option><![CDATA[|-Version>1.0]]></option>
+				</tool>
+				<tool type="Archiver">
+					<option><![CDATA[|-Version>1.0]]></option>
+				</tool>
+				<tool type="VdkGen">
+					<option><![CDATA[]]></option>
+				</tool>
+			</tools>
+		</configuration>
+	</configurations>
+	<!-- Files under root directly -->
+	<files>
+		<file name=".\d820x.ldf">
+			<file-configurations>
+				<file-configuration name="Debug">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\debug</intermediate-dir>
+					<output-dir>.</output-dir>
+				</file-configuration>
+				<file-configuration name="Release">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\debug</intermediate-dir>
+					<output-dir>.</output-dir>
+				</file-configuration>
+			</file-configurations>
+		</file>
+		<file name=".\d820xcore.asm">
+			<file-configurations>
+				<file-configuration name="Debug">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\debug</intermediate-dir>
+					<output-dir>.</output-dir>
+				</file-configuration>
+				<file-configuration name="Release">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\debug</intermediate-dir>
+					<output-dir>.</output-dir>
+				</file-configuration>
+			</file-configurations>
+		</file>
+		<file name=".\d820xinit.asm">
+			<file-configurations>
+				<file-configuration name="Debug">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\debug</intermediate-dir>
+					<output-dir>.</output-dir>
+				</file-configuration>
+				<file-configuration name="Release">
+					<excluded-flag value="no"/>
+					<build-with-flag value="project"/>
+					<intermediate-dir>.\debug</intermediate-dir>
+					<output-dir>.</output-dir>
+				</file-configuration>
+			</file-configurations>
+		</file>
+	</files>
+</visualdsp-project>

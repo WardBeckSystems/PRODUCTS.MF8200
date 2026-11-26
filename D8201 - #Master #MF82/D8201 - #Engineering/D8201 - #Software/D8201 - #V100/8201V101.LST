@@ -1,0 +1,305 @@
+MPASM 01.40 Released         8201V101.ASM   1-30-1998  9:51:21         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001         ERRORLEVEL -302
+                    00002 ;      D8201 AES\EBU DA
+                    00003 
+                    00004         LIST    P=16C5X,R=DEC
+                    00005         #INCLUDE "P16C5X.INC"
+                    00001         LIST
+                    00002 ; P16C5X.INC  Standard Header File, Version 3.30    Microchip Technology, Inc.
+                    00224         LIST
+                    00006 
+                    00007 ;       MOVLW 100
+                    00008 ;************ CPU CONTROL MACROS **********
+                    00009 
+                    00010 BANK0   MACRO
+                    00011         BCF STATUS,5
+                    00012         ENDM
+                    00013 
+                    00014 BANK1   MACRO
+                    00015         BSF STATUS,5
+                    00016         ENDM
+                    00017 
+  0000004F          00018 BINIT   EQU 0X4F
+                    00019 ;************ PROGRAM CONSTANTS*************
+                    00020 
+                    00021 
+  00000002          00022 Z       EQU 2           ;ZER0 FLAG IN STATUS REG
+                    00023 
+                    00024 ;*************  BANK0  RAM *****************
+0007                00025         ORG 07H         ;BANK0 MEMORY 
+                    00026 
+                    00027 
+                    00028 ;
+                    00029 
+0007                00030 MUX     RES 1   ;HOLDS MUX STSATUS
+0008                00031 STATERR RES 1   ;
+0009                00032 ERR     RES 1
+                    00033 
+000A                00034 FREQ    RES 1
+000B                00035 STAT    RES 1
+                    00036 ;       TEMP RAM REGISTERS
+000C                00037 TEMP    RES 1
+000D                00038 TEMP2   RES 1
+000E                00039 CONFFLAG        RES 1
+                    00040 
+                    00041 
+000F                00042 DELAY1  RES 1           ;TEMP REG FOR DELAY ROUTINES
+0010                00043 DELAY2  RES 1           ;TEMP REG FOR DELAY ROUTINES
+                    00044 
+                    00045 
+                    00046 
+                    00047 ;********************  BANK 1 FILE REISTERS*****************
+                    00048 
+                    00049 
+                    00050 ;    160 THROUGH 256 ARE GENERAL PURPOSE REGISTERS
+MPASM 01.40 Released         8201V101.ASM   1-30-1998  9:51:21         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00051 
+                    00052 ;*************  INTERRUPTS  *************************
+                    00053 
+0004                00054         ORG 4H
+Warning[207]: Found label after column 1. (RETFIE)
+0004                00055         RETFIE
+                    00056 
+                    00057 ;***************  RESET  ****************************
+01FF                00058         ORG 0X1FF
+01FF 0A10           00059         GOTO RESET
+0000                00060         ORG 0
+0000 0A10           00061         GOTO RESET
+0010                00062         ORG     0X10
+0010 0928           00063 RESET   CALL INIT
+0011 0A31           00064         GOTO MAIN
+                    00065 
+                    00066 ;******  TABLE LOOKUP ****************************
+                    00067 ;ERROR
+Message[305]: Using default destination of 1 (file).
+0012 01E2           00068 TABLE1  ADDWF PCL
+0013 0801           00069         RETLW B'00000001'
+0014 0801           00070         RETLW B'00000001'
+0015 0802           00071         RETLW B'00000010'
+0016 0802           00072         RETLW B'00000010'       ;
+0017 0802           00073         RETLW B'00000010'
+0018 0802           00074         RETLW B'00000010'
+0019 0802           00075         RETLW B'00000010'
+001A 0804           00076         RETLW B'00000100'
+001B 0000           00077         NOP
+001C 0000           00078         NOP
+                    00079 ;FREQ
+Message[305]: Using default destination of 1 (file).
+001D 01E2           00080 TABLE2  ADDWF PCL
+001E 0820           00081         RETLW B'00100000'
+001F 0840           00082         RETLW B'01000000'
+0020 0880           00083         RETLW B'10000000'
+0021 0810           00084         RETLW B'00010000'       ;
+0022 0840           00085         RETLW B'01000000'
+0023 0880           00086         RETLW B'10000000'
+0024 0820           00087         RETLW B'00100000'
+0025 0810           00088         RETLW B'00010000'
+0026 0000           00089         NOP
+0027 0000           00090         NOP
+                    00091 ;************** INIT  ******************************
+                    00092 
+0028                00093 INIT
+0028 0CBC           00094         MOVLW B'10111100'
+0029 0006           00095         TRIS PORTB
+002A 0C00           00096         MOVLW B'00000000'
+002B 0005           00097         TRIS PORTA
+002C 0065           00098         CLRF PORTA      ;SEL
+002D 0066           00099         CLRF PORTB
+002E 0800           00100         RETLW 0
+MPASM 01.40 Released         8201V101.ASM   1-30-1998  9:51:21         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00101 
+                    00102 
+002F                00103 DELVIS  
+                    00104 
+                    00105 ;       MOVLW 0XFF
+                    00106 ;       MOVWF DELAY2
+                    00107 ;       CALL DELAY
+002F 0004           00108         CLRWDT
+0030 0800           00109         RETLW 0
+                    00110 
+                    00111 ;**************  MAIN  ******************************
+                    00112 
+                    00113 ;READ ERROR FLAGS CHECK FOR LOCK
+                    00114 
+0031                00115 MAIN    
+                    00116 ;       CALL INIT2
+                    00117 
+                    00118 
+                    00119 
+0031 0069           00120         CLRF ERR
+0032 04C6           00121         BCF PORTB,6     ;SEL LINE LOW
+                    00122 
+0033 092F           00123         CALL DELVIS
+                    00124 
+0034 0666           00125         BTFSC PORTB,3
+0035 0509           00126         BSF ERR,0
+0036 0686           00127         BTFSC PORTB,4
+0037 0529           00128         BSF ERR,1
+0038 06A6           00129         BTFSC PORTB,5
+0039 0549           00130         BSF ERR,2
+003A 05C6           00131         BSF PORTB,6     ;SEL LINE HIGH
+                    00132         
+003B 0209           00133         MOVF ERR,W
+003C 0912           00134         CALL TABLE1     ;
+003D 0029           00135         MOVWF ERR
+003E 0609           00136         BTFSC ERR,0
+003F 0A49           00137         GOTO ERR1
+0040 0629           00138         BTFSC ERR,1
+0041 0A50           00139         GOTO ERR2
+                    00140 
+                    00141 ;MUST BE NO LOCK
+                    00142 ;       BCF PORTB,7     ;FRONT JACK MONITOR OFF
+0042 0565           00143         BSF PORTA,3     ;NO LOCK                
+0043 0525           00144         BSF PORTA,1     ;NO LOCK ALARM
+0044 0405           00145         BCF PORTA,0     ;CONF ERR ALERM
+                    00146 ;       BCF PORTA,3     ;
+0045 0406           00147         BCF PORTB,0     ;CONF LED       
+0046 0426           00148         BCF PORTB,1     ;LOCK LED
+0047 006E           00149         CLRF CONFFLAG
+                    00150 ;       CALL DELVIS
+0048 0A31           00151         GOTO MAIN
+0049                00152 ERR1    
+                    00153 ;       BSF PORTB,7     ;MUST BE LOCK NO ERR
+MPASM 01.40 Released         8201V101.ASM   1-30-1998  9:51:21         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0049 0465           00154         BCF PORTA,3     ;NO LOCK                
+004A 0405           00155         BCF PORTA,0     ;NO LOCK ALARM
+004B 0425           00156         BCF PORTA,1     ;CONF ERR ALERM
+                    00157 ;       BCF PORTA,3     ;
+004C 0406           00158         BCF PORTB,0     ;CONF LED       
+004D 0526           00159         BSF PORTB,1     ;LOCK LED
+004E 006E           00160         CLRF CONFFLAG
+004F 0A31           00161         GOTO MAIN
+                    00162 
+0050                00163 ERR2
+0050 072E           00164         BTFSS CONFFLAG,1
+0051 0A59           00165         GOTO CONF
+                    00166         
+                    00167 ;       BSF PORTB,7             ;MUST BE LOCK  ERR
+0052 0465           00168         BCF PORTA,3     ;NO LOCK                
+0053 0425           00169         BCF PORTA,1     ;NO LOCK ALARM
+0054 0505           00170         BSF PORTA,0     ;CONF ERR ALERM
+                    00171 ;       BCF PORTA,3     ;
+0055 0506           00172         BSF PORTB,0     ;CONF LED       
+0056 0526           00173         BSF PORTB,1     ;LOCK LED
+                    00174 
+0057 092F           00175         CALL DELVIS
+0058 0A31           00176         GOTO MAIN
+0059 02AE           00177 CONF    INCF CONFFLAG,F ;GHANGED FROM BSF XXX,0-NOT TESTED
+005A 0A31           00178         GOTO MAIN
+                    00179 
+                    00180 ;****************  DELAY ROUTINE *****************************
+                    00181 
+                    00182 ; INIT DELAY 2 BEFORE ENTERING
+                    00183 ; DELAY=:: DELAY1(255*1/1.53MHZ*2 * DELAY2)
+                    00184 ; DELAY2 = 15 FOR RELAY PULSE(5mS)
+                    00185 ; DELAY2 = 255 4 TIMES FOR VISIBLE DELAY 
+005B                00186 DELAY
+005B 0CFF           00187         MOVLW 0XFF
+005C 002F           00188 DEL1    MOVWF DELAY1
+005D 0004           00189 DEC1    CLRWDT
+005E 02EF           00190         DECFSZ DELAY1,F
+005F 0A5D           00191         GOTO DEC1
+0060 02F0           00192         DECFSZ DELAY2,F
+0061 0A5C           00193         GOTO DEL1
+0062 0800           00194         RETURN
+                    00195 
+                    00196 
+                    00197 
+                    00198         END
+MPASM 01.40 Released         8201V101.ASM   1-30-1998  9:51:21         PAGE  5
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+BANK0                             
+BANK1                             
+BINIT                             0000004F
+C                                 00000000
+CONF                              00000059
+CONFFLAG                          0000000E
+DC                                00000001
+DEC1                              0000005D
+DEL1                              0000005C
+DELAY                             0000005B
+DELAY1                            0000000F
+DELAY2                            00000010
+DELVIS                            0000002F
+ERR                               00000009
+ERR1                              00000049
+ERR2                              00000050
+F                                 00000001
+FREQ                              0000000A
+FSR                               00000004
+INDF                              00000000
+INIT                              00000028
+MAIN                              00000031
+MUX                               00000007
+NOT_PD                            00000003
+NOT_TO                            00000004
+PA0                               00000005
+PA1                               00000006
+PA2                               00000007
+PCL                               00000002
+PORTA                             00000005
+PORTB                             00000006
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+RESET                             00000010
+RETFIE                            00000004
+STAT                              0000000B
+STATERR                           00000008
+STATUS                            00000003
+T0CS                              00000005
+T0SE                              00000004
+TABLE1                            00000012
+TABLE2                            0000001D
+TEMP                              0000000C
+TEMP2                             0000000D
+TMR0                              00000001
+W                                 00000000
+Z                                 00000002
+__16C5X                           00000001
+MPASM 01.40 Released         8201V101.ASM   1-30-1998  9:51:21         PAGE  6
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+
+0000 : X--------------- XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXX------------- ----------------
+01C0 : ---------------- ---------------- ---------------- ---------------X
+
+All other memory blocks unused.
+
+Program Memory Words Used:    85
+Program Memory Words Free:  1963
+
+
+Errors   :     0
+Warnings :     1 reported,     0 suppressed
+Messages :     2 reported,     0 suppressed
+
+

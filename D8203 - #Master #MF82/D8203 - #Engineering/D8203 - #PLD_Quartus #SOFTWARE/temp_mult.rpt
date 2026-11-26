@@ -1,0 +1,720 @@
+Project Information                           m:\d82xx\d8203\pld\temp_mult.rpt
+
+MAX+plus II Compiler Report File
+Version 8.1 9/12/97
+Compiled: 06/17/98 14:20:56
+
+Copyright (C) 1991-1997 Altera Corporation
+Any megafunction design, and related net list (encrypted or decrypted),
+support information, device programming or simulation file, and any other
+associated documentation or information provided by Altera or a partner
+under Altera's Megafunction Partnership Program may be used only to
+program PLD devices (but not masked PLD devices) from Altera.  Any other
+use of such megafunction design, net list, support information, device
+programming or simulation file, or any other related documentation or
+information is prohibited for any other purpose, including, but not
+limited to modification, reverse engineering, de-compiling, or use with
+any other silicon devices, unless such use is explicitly licensed under
+a separate agreement with Altera or a megafunction partner.  Title to
+the intellectual property, including patents, copyrights, trademarks,
+trade secrets, or maskworks, embodied in any such megafunction design,
+net list, support information, device programming or simulation file, or
+any other related documentation or information provided by Altera or a
+megafunction partner, remains with Altera, the megafunction partner, or
+their respective licensors.  No other licenses, including any licenses
+needed under any third party's intellectual property, are provided herein.
+
+
+
+***** Project compilation was successful
+
+
+
+
+** DEVICE SUMMARY **
+
+Chip/                     Input   Output   Bidir 			    LCs
+POF       Device          Pins    Pins     Pins      LCs    % Utilized
+
+temp_mult
+      EPF8452ALC84-3       8        8        0   32          9  %
+
+User Pins:                 8        8        0  
+
+
+
+Project Information                           m:\d82xx\d8203\pld\temp_mult.rpt
+
+** PROJECT COMPILATION MESSAGES **
+
+Warning: Ignored unnecessary INPUT pin 'clk'
+
+
+Project Information                           m:\d82xx\d8203\pld\temp_mult.rpt
+
+** FILE HIERARCHY **
+
+
+
+|lpm_mult:1|
+|lpm_mult:1|multcore:mult_core|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|altshift:result_ext_latency_ffs|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|altshift:carry_ext_latency_ffs|
+|lpm_mult:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|altshift:oflow_ext_latency_ffs|
+|lpm_mult:1|altshift:external_latency_ffs|
+
+
+Device-Specific Information:                  m:\d82xx\d8203\pld\temp_mult.rpt
+temp_mult
+
+***** Logic for device 'temp_mult' compiled without errors.
+
+
+
+
+Device: EPF8452ALC84-3
+
+FLEX 8000 Configuration Scheme: Active Serial
+
+Device Options:
+    User-Supplied Start-Up Clock               = OFF
+    Auto-Restart Configuration on Frame Error  = OFF
+    Release Clears Before Tri-States           = OFF
+    Enable DCLK Output in User Mode            = OFF
+    Disable Start-Up Time-Out                  = OFF
+
+                ^                                                              
+                C                                                              
+                O        R  R  R     R  R  R  R  R  R  R  R     R     R  R     
+                N        E  E  E     E  E  E  E  E  E  E  E     E     E  E     
+                F        S  S  S     S  S  S  S  S  S  S  S  V  S  *  S  S     
+                _  ^     E  E  E     E  E  E  E  E  E  E  E  C  E  S  E  E     
+                D  D     R  R  R     R  R  R  R  R  R  R  R  C  R  D  R  R  ^  
+                O  C     V  V  V  G  V  V  V  V  V  V  V  V  I  V  O  V  V  n  
+                N  L  a  E  E  E  N  E  E  E  E  E  E  E  E  N  E  U  E  E  S  
+                E  K  1  D  D  D  D  D  D  D  D  D  D  D  D  T  D  T  D  D  P  
+              -----------------------------------------------------------------_ 
+            /  11 10  9  8  7  6  5  4  3  2  1 84 83 82 81 80 79 78 77 76 75   | 
+        b1 | 12                                                              74 | ^MSEL0 
+  RESERVED | 13                                                              73 | a2 
+    +DATA0 | 14                                                              72 | RESERVED 
+        r2 | 15                                                              71 | r0 
+  RESERVED | 16                                                              70 | RESERVED 
+    VCCINT | 17                                                              69 | r1 
+  RESERVED | 18                                                              68 | GND 
+        r3 | 19                                                              67 | r4 
+  RESERVED | 20                                                              66 | RESERVED 
+  RESERVED | 21                                                              65 | RESERVED 
+  RESERVED | 22                        EPF8452ALC84-3                        64 | RESERVED 
+        b3 | 23                                                              63 | RESERVED 
+        a3 | 24                                                              62 | RESERVED 
+        r7 | 25                                                              61 | RESERVED 
+       GND | 26                                                              60 | RESERVED 
+        r5 | 27                                                              59 | VCCINT 
+        r6 | 28                                                              58 | RESERVED 
+  RESERVED | 29                                                              57 | RESERVED 
+  RESERVED | 30                                                              56 | RESERVED 
+        b0 | 31                                                              55 | RESERVED 
+  ^nSTATUS | 32                                                              54 | b2 
+           |_  33 34 35 36 37 38 39 40 41 42 43 44 45 46 47 48 49 50 51 52 53  _| 
+             ------------------------------------------------------------------ 
+                ^  a  R  R  R  V  R  R  R  R  R  R  R  R  G  R  R  R  R  V  ^  
+                n  0  E  E  E  C  E  E  E  E  E  E  E  E  N  E  E  E  E  C  M  
+                C     S  S  S  C  S  S  S  S  S  S  S  S  D  S  S  S  S  C  S  
+                O     E  E  E  I  E  E  E  E  E  E  E  E     E  E  E  E  I  E  
+                N     R  R  R  N  R  R  R  R  R  R  R  R     R  R  R  R  N  L  
+                F     V  V  V  T  V  V  V  V  V  V  V  V     V  V  V  V  T  1  
+                I     E  E  E     E  E  E  E  E  E  E  E     E  E  E  E        
+                G     D  D  D     D  D  D  D  D  D  D  D     D  D  D  D        
+                                                                               
+                                                                               
+
+
+N.C. = Not Connected.
+VCCINT = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+VCCIO = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+GND = Dedicated ground pin or unused dedicated input, which MUST be connected to GND.
+RESERVED = Unused I/O pin, which MUST be left unconnected.
+
+^ = Dedicated configuration pin.
++ = Reserved configuration pin, which is tri-stated during user mode.
+* = Reserved configuration pin, which drives out in user mode.
+PDn = Power Down pin. 
+@ = Special-purpose pin. 
+
+
+Device-Specific Information:                  m:\d82xx\d8203\pld\temp_mult.rpt
+temp_mult
+
+** RESOURCE USAGE **
+
+Logic                Column       Row                                   
+Array                Interconnect Interconnect         Clears/     External  
+Block   Logic Cells  Driven       Driven       Clocks  Presets   Interconnect
+A2       4/ 8( 50%)   1/ 8( 12%)   1/ 8( 12%)    0/2    0/2       6/24( 25%)   
+A4       1/ 8( 12%)   0/ 8(  0%)   1/ 8( 12%)    0/2    0/2       4/24( 16%)   
+A5       1/ 8( 12%)   0/ 8(  0%)   1/ 8( 12%)    0/2    0/2       2/24(  8%)   
+B1       6/ 8( 75%)   0/ 8(  0%)   3/ 8( 37%)    0/2    0/2       8/24( 33%)   
+B3       8/ 8(100%)   0/ 8(  0%)   3/ 8( 37%)    0/2    0/2      10/24( 41%)   
+B6       1/ 8( 12%)   0/ 8(  0%)   1/ 8( 12%)    0/2    0/2       2/24(  8%)   
+B7       7/ 8( 87%)   0/ 8(  0%)   2/ 8( 25%)    0/2    0/2       8/24( 33%)   
+B8       4/ 8( 50%)   0/ 8(  0%)   1/ 8( 12%)    0/2    0/2       5/24( 20%)   
+
+
+Total dedicated input pins used:                 4/4      (100%)
+Total I/O pins used:                            14/64     ( 21%)
+Total logic cells used:                         32/336    (  9%)
+Average fan-in:                                 3.71/4    ( 92%)
+Total fan-in:                                 119/1344    (  8%)
+
+Total input pins required:                       8
+Total input I/O cell registers required:         0
+Total output pins required:                      8
+Total output I/O cell registers required:        0
+Total buried I/O cell registers required:        0
+Total bidirectional pins required:               0
+Total reserved pins required                     2
+Total logic cells required:                     32
+Total flipflops required:                        0
+Total logic cells in carry chains:               0
+Total number of carry chains:                    0
+Total logic cells in cascade chains:             0
+Total number of cascade chains:                  0
+
+Synthesized logic cells:                         9/ 336   (  2%)
+
+Logic Cell Counts
+
+Column:  01  02  03  04  05  06  07  08  09  10  11  12  13  14  15  16  17  18  19  20  21  Total
+ A:      0   4   0   1   1   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0   0      6
+ B:      6   0   8   0   0   1   7   4   0   0   0   0   0   0   0   0   0   0   0   0   0     26
+
+Total:   6   4   8   1   1   1   7   4   0   0   0   0   0   0   0   0   0   0   0   0   0     32
+
+
+
+Device-Specific Information:                  m:\d82xx\d8203\pld\temp_mult.rpt
+temp_mult
+
+** INPUTS **
+
+                                               Fan-In    Fan-Out
+ Pin     LC   Row  Col  Primitive    Code     INP  FBK  OUT  FBK  Name
+  34      -    -    01      INPUT              0    0    0    7  a0
+   9      -    -    02      INPUT              0    0    0   10  a1
+  73      -    -    --      INPUT              0    0    0   11  a2
+  24      -    B    --      INPUT              0    0    0   10  a3
+  31      -    -    --      INPUT              0    0    0    9  b0
+  12      -    -    --      INPUT              0    0    0   13  b1
+  54      -    -    --      INPUT              0    0    0    9  b2
+  23      -    B    --      INPUT              0    0    0    9  b3
+
+
+Code:
+
+s = Synthesized pin or logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+^ = Increased input delay
+$ = Driven by fast output logic cell
+
+
+Device-Specific Information:                  m:\d82xx\d8203\pld\temp_mult.rpt
+temp_mult
+
+** OUTPUTS **
+
+       Fed By                                  Fan-In    Fan-Out
+ Pin     LC   Row  Col  Primitive    Code     INP  FBK  OUT  FBK  Name
+  71      -    A    --     OUTPUT              0    1    0    0  r0
+  69      -    A    --     OUTPUT              0    1    0    0  r1
+  15      -    A    --     OUTPUT              0    1    0    0  r2
+  19      -    A    --     OUTPUT              0    1    0    0  r3
+  67      -    A    --     OUTPUT              0    1    0    0  r4
+  27      -    B    --     OUTPUT              0    1    0    0  r5
+  28      -    B    --     OUTPUT              0    1    0    0  r6
+  25      -    B    --     OUTPUT              0    1    0    0  r7
+
+
+Code:
+
+s = Synthesized pin or logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+^ = Increased input delay
+$ = Driven by fast output logic cell
+
+
+Device-Specific Information:                  m:\d82xx\d8203\pld\temp_mult.rpt
+temp_mult
+
+** BURIED LOGIC **
+
+                                               Fan-In    Fan-Out
+ IOC     LC   Row  Col  Primitive    Code     INP  FBK  OUT  FBK  Name
+   -      3    A    02        OR2             2    2    1    0  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:74
+   -      1    B    07        OR2             2    2    0    3  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:84
+   -      5    B    03        OR2             2    2    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:85
+   -      1    B    01        OR2   s         4    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~86~1
+   -      3    B    01        OR2             2    1    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:86
+   -      2    A    02        OR2             2    2    0    3  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:92
+   -      5    B    07        OR2             2    2    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:165
+   -      4    B    03        OR2             2    2    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:166
+   -      1    B    08       AND2   s         3    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~167~1
+   -      3    B    08        OR2   s         3    1    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~167~2
+   -      2    B    08        OR2             2    2    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:167
+   -      2    A    04        OR2             4    0    1    0  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:68
+   -      1    A    02        OR2   s         4    0    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~77~1
+   -      2    B    07        OR2   s         4    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~78~1
+   -      3    B    07        OR2             2    1    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:78
+   -      6    B    03        OR2             4    0    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:79
+   -      4    A    02       AND2             4    0    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:84
+   -      4    B    08       AND2             4    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:143
+   -      4    B    07       AND2   s         4    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~149~1
+   -      6    B    07        OR2   s         4    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~149~2
+   -      7    B    07        OR2             2    2    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:149
+   -      7    B    03       AND2   s         4    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~150~1
+   -      8    B    03        OR2   s         4    0    0    1  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~150~2
+   -      1    B    03        OR2             2    2    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:150
+   -      3    B    03        OR2             0    4    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry4
+   -      4    B    01        OR2             0    3    0    2  |LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry5
+   -      2    B    01        OR2             2    2    1    0  |LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry6
+   -      1    B    06        OR2             0    2    1    0  |LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:126
+   -      2    B    03        OR2             0    4    1    0  |LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:127
+   -      5    B    01        OR2             0    3    1    0  |LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:128
+   -      6    B    01        OR2             2    2    1    0  |LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:129
+   -      1    A    05       AND2             2    0    1    0  |LPM_MULT:1|multcore:mult_core|decoder_node0_0
+
+
+Code:
+
+s = Synthesized pin or logic cell
++ = Synchronous flipflop
+/ = Slow slew-rate output
+! = NOT gate push-back
+r = Fitter-inserted logic cell
+^ = Increased input delay
+$ = Driven by fast output logic cell
+
+
+Device-Specific Information:                  m:\d82xx\d8203\pld\temp_mult.rpt
+temp_mult
+
+** FASTTRACK INTERCONNECT UTILIZATION **
+
+Row FastTrack Interconnect:
+
+         FastTrack                                 
+Row     Interconnect    Input Pins     Output Pins     Bidir Pins
+A:       5/168(  2%)    0/16(  0%)      6/16( 37%)     0/16(  0%)
+B:      15/168(  8%)    2/16( 12%)      3/16( 18%)     0/16(  0%)
+
+
+Column FastTrack Interconnect:
+
+         FastTrack                                 
+Column  Interconnect    Input Pins     Output Pins     Bidir Pins
+01:      1/16(  6%)     1/4( 25%)      0/4(  0%)       0/4(  0%)
+02:      2/16( 12%)     1/4( 25%)      0/4(  0%)       0/4(  0%)
+03:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+04:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+05:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+06:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+07:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+08:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+09:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+10:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+11:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+12:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+13:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+14:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+15:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+16:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+17:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+18:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+19:      0/16(  0%)     0/4(  0%)      1/4( 25%)       0/4(  0%)
+20:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+21:      0/16(  0%)     0/4(  0%)      0/4(  0%)       0/4(  0%)
+
+
+Device-Specific Information:                  m:\d82xx\d8203\pld\temp_mult.rpt
+temp_mult
+
+** EQUATIONS **
+
+a0       : INPUT;
+a1       : INPUT;
+a2       : INPUT;
+a3       : INPUT;
+b0       : INPUT;
+b1       : INPUT;
+b2       : INPUT;
+b3       : INPUT;
+
+-- Node name is 'r0' 
+-- Equation name is 'r0', type is output 
+r0       =  _LC1_A5;
+
+-- Node name is 'r1' 
+-- Equation name is 'r1', type is output 
+r1       =  _LC2_A4;
+
+-- Node name is 'r2' 
+-- Equation name is 'r2', type is output 
+r2       =  _LC3_A2;
+
+-- Node name is 'r3' 
+-- Equation name is 'r3', type is output 
+r3       =  _LC1_B6;
+
+-- Node name is 'r4' 
+-- Equation name is 'r4', type is output 
+r4       =  _LC2_B3;
+
+-- Node name is 'r5' 
+-- Equation name is 'r5', type is output 
+r5       =  _LC5_B1;
+
+-- Node name is 'r6' 
+-- Equation name is 'r6', type is output 
+r6       =  _LC6_B1;
+
+-- Node name is 'r7' 
+-- Equation name is 'r7', type is output 
+r7       =  _LC2_B1;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:74' from file "csa_cell.tdf" line 22, column 26
+-- Equation name is '_LC3_A2', type is buried 
+_LC3_A2  = LCELL( _EQ001);
+  _EQ001 =  a1 &  b1 &  _LC1_A2 &  _LC4_A2
+         # !b1 & !_LC1_A2 &  _LC4_A2
+         # !a1 & !_LC1_A2 &  _LC4_A2
+         # !b1 &  _LC1_A2 & !_LC4_A2
+         # !a1 &  _LC1_A2 & !_LC4_A2
+         #  a1 &  b1 & !_LC1_A2 & !_LC4_A2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:84' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC1_B7', type is buried 
+_LC1_B7  = LCELL( _EQ002);
+  _EQ002 =  a0 &  b3 &  _LC3_B7 &  _LC7_B7
+         # !b3 &  _LC3_B7 & !_LC7_B7
+         # !a0 &  _LC3_B7 & !_LC7_B7
+         # !b3 & !_LC3_B7 &  _LC7_B7
+         # !a0 & !_LC3_B7 &  _LC7_B7
+         #  a0 &  b3 & !_LC3_B7 & !_LC7_B7;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:85' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC5_B3', type is buried 
+_LC5_B3  = LCELL( _EQ003);
+  _EQ003 =  a1 &  b3 &  _LC1_B3 &  _LC6_B3
+         # !b3 &  _LC1_B3 & !_LC6_B3
+         # !a1 &  _LC1_B3 & !_LC6_B3
+         # !b3 & !_LC1_B3 &  _LC6_B3
+         # !a1 & !_LC1_B3 &  _LC6_B3
+         #  a1 &  b3 & !_LC1_B3 & !_LC6_B3;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~86~1' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC1_B1', type is buried 
+-- synthesized logic cell 
+_LC1_B1  = LCELL( _EQ004);
+  _EQ004 =  a3 & !b1 &  b2
+         # !a2 &  a3 &  b2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:86' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC3_B1', type is buried 
+_LC3_B1  = LCELL( _EQ005);
+  _EQ005 =  a2 &  b3 & !_LC1_B1
+         # !b3 &  _LC1_B1
+         # !a2 &  _LC1_B1;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:92' from file "csa_cell.tdf" line 23, column 27
+-- Equation name is '_LC2_A2', type is buried 
+_LC2_A2  = LCELL( _EQ006);
+  _EQ006 =  a1 &  b1 & !_LC1_A2 &  _LC4_A2
+         # !b1 &  _LC1_A2 &  _LC4_A2
+         # !a1 &  _LC1_A2 &  _LC4_A2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:165' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC5_B7', type is buried 
+_LC5_B7  = LCELL( _EQ007);
+  _EQ007 =  _LC3_B7 &  _LC7_B7
+         #  a0 &  b3 &  _LC3_B7
+         #  a0 &  b3 &  _LC7_B7;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:166' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC4_B3', type is buried 
+_LC4_B3  = LCELL( _EQ008);
+  _EQ008 =  _LC1_B3 &  _LC6_B3
+         #  a1 &  b3 &  _LC1_B3
+         #  a1 &  b3 &  _LC6_B3;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~167~1' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC1_B8', type is buried 
+-- synthesized logic cell 
+_LC1_B8  = LCELL( _EQ009);
+  _EQ009 =  a2 & !b1 &  b3;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|~167~2' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC3_B8', type is buried 
+-- synthesized logic cell 
+_LC3_B8  = LCELL( _EQ010);
+  _EQ010 =  a3 &  b2 &  _LC4_B8
+         #  b3 &  _LC4_B8;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_add:sub_csa_add|csa_cell:adder0|:167' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC2_B8', type is buried 
+_LC2_B8  = LCELL( _EQ011);
+  _EQ011 =  a3 &  b2 &  _LC1_B8
+         #  _LC3_B8;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:68' from file "csa_cell.tdf" line 22, column 26
+-- Equation name is '_LC2_A4', type is buried 
+_LC2_A4  = LCELL( _EQ012);
+  _EQ012 =  a0 & !a1 &  b1
+         #  a0 & !b0 &  b1
+         #  a1 &  b0 & !b1
+         # !a0 &  a1 &  b0;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~77~1' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC1_A2', type is buried 
+-- synthesized logic cell 
+_LC1_A2  = LCELL( _EQ013);
+  _EQ013 =  a2 &  b0 & !b2
+         # !a0 &  a2 &  b0
+         #  a0 & !a2 &  b2
+         #  a0 & !b0 &  b2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~78~1' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC2_B7', type is buried 
+-- synthesized logic cell 
+_LC2_B7  = LCELL( _EQ014);
+  _EQ014 =  a3 &  b0 & !b2
+         # !a1 &  a3 &  b0
+         #  a1 & !a3 &  b2
+         #  a1 & !b0 &  b2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:78' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC3_B7', type is buried 
+_LC3_B7  = LCELL( _EQ015);
+  _EQ015 =  a2 &  b1 & !_LC2_B7
+         # !a2 &  _LC2_B7
+         # !b1 &  _LC2_B7;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:79' from file "csa_cell.tdf" line 22, column 38
+-- Equation name is '_LC6_B3', type is buried 
+_LC6_B3  = LCELL( _EQ016);
+  _EQ016 = !a2 &  a3 &  b1
+         #  a3 &  b1 & !b2
+         #  a2 & !a3 &  b2
+         #  a2 & !b1 &  b2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:84' from file "csa_cell.tdf" line 23, column 27
+-- Equation name is '_LC4_A2', type is buried 
+_LC4_A2  = LCELL( _EQ017);
+  _EQ017 =  a0 &  a1 &  b0 &  b1;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:143' from file "csa_cell.tdf" line 25, column 31
+-- Equation name is '_LC4_B8', type is buried 
+_LC4_B8  = LCELL( _EQ018);
+  _EQ018 =  a2 &  a3 &  b1 &  b2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~149~1' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC4_B7', type is buried 
+-- synthesized logic cell 
+_LC4_B7  = LCELL( _EQ019);
+  _EQ019 =  a1 &  a2 &  b0 &  b1;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~149~2' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC6_B7', type is buried 
+-- synthesized logic cell 
+_LC6_B7  = LCELL( _EQ020);
+  _EQ020 =  a1 &  b1
+         #  a2 &  b0;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:149' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC7_B7', type is buried 
+_LC7_B7  = LCELL( _EQ021);
+  _EQ021 =  _LC4_B7
+         #  a0 &  b2 &  _LC6_B7;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~150~1' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC7_B3', type is buried 
+-- synthesized logic cell 
+_LC7_B3  = LCELL( _EQ022);
+  _EQ022 =  a2 &  a3 &  b0 &  b1;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|~150~2' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC8_B3', type is buried 
+-- synthesized logic cell 
+_LC8_B3  = LCELL( _EQ023);
+  _EQ023 =  a2 &  b1
+         #  a3 &  b0;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|csa_cell:adder0|:150' from file "csa_cell.tdf" line 24, column 44
+-- Equation name is '_LC1_B3', type is buried 
+_LC1_B3  = LCELL( _EQ024);
+  _EQ024 =  _LC7_B3
+         #  a1 &  b2 &  _LC8_B3;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry4' from file "addcore.tdf" line 352, column 40
+-- Equation name is '_LC3_B3', type is buried 
+_LC3_B3  = LCELL( _EQ025);
+  _EQ025 =  _LC1_B7 &  _LC2_A2 &  _LC5_B7
+         #  _LC1_B7 &  _LC2_A2 &  _LC5_B3
+         #  _LC5_B3 &  _LC5_B7;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry5' from file "addcore.tdf" line 352, column 40
+-- Equation name is '_LC4_B1', type is buried 
+_LC4_B1  = LCELL( _EQ026);
+  _EQ026 =  _LC3_B3 &  _LC4_B3
+         #  _LC3_B1 &  _LC3_B3
+         #  _LC3_B1 &  _LC4_B3;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|pcarry6' from file "addcore.tdf" line 352, column 40
+-- Equation name is '_LC2_B1', type is buried 
+_LC2_B1  = LCELL( _EQ027);
+  _EQ027 =  a3 &  b3 &  _LC4_B1
+         #  _LC2_B8 &  _LC4_B1
+         #  a3 &  b3 &  _LC2_B8;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:126' from file "addcore.tdf" line 356, column 67
+-- Equation name is '_LC1_B6', type is buried 
+_LC1_B6  = LCELL( _EQ028);
+  _EQ028 =  _LC1_B7 & !_LC2_A2
+         # !_LC1_B7 &  _LC2_A2;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:127' from file "addcore.tdf" line 356, column 67
+-- Equation name is '_LC2_B3', type is buried 
+_LC2_B3  = LCELL( _EQ029);
+  _EQ029 =  _LC1_B7 &  _LC2_A2 &  _LC5_B3 &  _LC5_B7
+         #  _LC1_B7 &  _LC2_A2 & !_LC5_B3 & !_LC5_B7
+         # !_LC1_B7 & !_LC5_B3 &  _LC5_B7
+         # !_LC2_A2 & !_LC5_B3 &  _LC5_B7
+         # !_LC1_B7 &  _LC5_B3 & !_LC5_B7
+         # !_LC2_A2 &  _LC5_B3 & !_LC5_B7;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:128' from file "addcore.tdf" line 356, column 67
+-- Equation name is '_LC5_B1', type is buried 
+_LC5_B1  = LCELL( _EQ030);
+  _EQ030 =  _LC3_B1 &  _LC3_B3 &  _LC4_B3
+         # !_LC3_B1 &  _LC3_B3 & !_LC4_B3
+         # !_LC3_B1 & !_LC3_B3 &  _LC4_B3
+         #  _LC3_B1 & !_LC3_B3 & !_LC4_B3;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|csa_add:padder|lpm_add_sub:cpa_adder|addcore:adder|:129' from file "addcore.tdf" line 356, column 67
+-- Equation name is '_LC6_B1', type is buried 
+_LC6_B1  = LCELL( _EQ031);
+  _EQ031 =  a3 &  b3 &  _LC2_B8 &  _LC4_B1
+         # !a3 & !_LC2_B8 &  _LC4_B1
+         # !b3 & !_LC2_B8 &  _LC4_B1
+         # !a3 &  _LC2_B8 & !_LC4_B1
+         # !b3 &  _LC2_B8 & !_LC4_B1
+         #  a3 &  b3 & !_LC2_B8 & !_LC4_B1;
+
+-- Node name is '|LPM_MULT:1|multcore:mult_core|decoder_node0_0' from file "multcore.tdf" line 567, column 37
+-- Equation name is '_LC1_A5', type is buried 
+_LC1_A5  = LCELL( _EQ032);
+  _EQ032 =  a0 &  b0;
+
+
+
+Project Information                           m:\d82xx\d8203\pld\temp_mult.rpt
+
+** COMPILATION SETTINGS & TIMES **
+
+Processing Menu Commands
+------------------------
+
+Design Doctor                             = off
+
+Logic Synthesis:
+
+   Synthesis Type Used                    = Multi-Level
+
+   Default Synthesis Style                = NORMAL
+
+      Logic option settings in 'NORMAL' style for 'FLEX8000' family
+
+      CARRY_CHAIN                         = ignore
+      CARRY_CHAIN_LENGTH                  = 32
+      CASCADE_CHAIN                       = ignore
+      CASCADE_CHAIN_LENGTH                = 2
+      DECOMPOSE_GATES                     = on
+      DUPLICATE_LOGIC_EXTRACTION          = on
+      MINIMIZATION                        = full
+      MULTI_LEVEL_FACTORING               = on
+      NOT_GATE_PUSH_BACK                  = on
+      REDUCE_LOGIC                        = on
+      REFACTORIZATION                     = on
+      REGISTER_OPTIMIZATION               = on
+      RESYNTHESIZE_NETWORK                = on
+      SLOW_SLEW_RATE                      = off
+      SUBFACTOR_EXTRACTION                = on
+      IGNORE_SOFT_BUFFERS                 = on
+      USE_LPM_FOR_AHDL_OPERATORS          = off
+
+   Other logic synthesis settings:
+
+      Automatic Global Clock              = on
+      Automatic Global Clear              = on
+      Automatic Global Preset             = on
+      Automatic Global Output Enable      = on
+      Automatic Fast I/O                  = off
+      Automatic Register Packing          = off
+      Automatic Open-Drain Pins           = on
+      Automatic Implement in EAB          = off
+      One-Hot State Machine Encoding      = off
+      Optimize                            = 5
+
+Default Timing Specifications: None
+
+Cut All Bidir Feedback Timing Paths       = on
+Cut All Clear & Preset Timing Paths       = on
+
+Ignore Timing Assignments                 = on
+
+Functional SNF Extractor                  = off
+
+Linked SNF Extractor                      = off
+Timing SNF Extractor                      = on
+Optimize Timing SNF                       = off
+Generate AHDL TDO File                    = off
+Fitter Settings                           = NORMAL
+Smart Recompile                           = off
+Total Recompile                           = off
+
+Interfaces Menu Commands
+------------------------
+
+EDIF Netlist Writer                       = off
+Verilog Netlist Writer                    = off
+VHDL Netlist Writer                       = off
+
+Compilation Times
+-----------------
+
+   Compiler Netlist Extractor             00:00:06
+   Database Builder                       00:00:02
+   Logic Synthesizer                      00:00:04
+   Partitioner                            00:00:07
+   Fitter                                 00:00:13
+   Timing SNF Extractor                   00:00:03
+   Assembler                              00:00:05
+   --------------------------             --------
+   Total Time                             00:00:40
+
+
+Memory Allocated
+-----------------
+
+Peak memory allocated during compilation  = 6,709K

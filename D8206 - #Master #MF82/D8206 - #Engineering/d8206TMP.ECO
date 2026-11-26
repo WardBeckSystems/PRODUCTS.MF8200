@@ -1,0 +1,3 @@
+; ACCEL P-CAD PCB Version 15.00.50 [C:\products\D82XX\D8206\d8206TMP.pcb]--Tue Feb 08 16:56:45 2000
+NetAttrAdd "+5" "NoAutoRoute" "{NoAutoRoute}" "" "bool" ""
+NetAttrAdd "GNDD" "NoAutoRoute" "{NoAutoRoute}" "" "bool" ""

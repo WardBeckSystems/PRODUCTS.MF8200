@@ -1,0 +1,54 @@
+P-CAD Bill of Materials                            d8204c-iss1-bom.pcb
+
+                             D8204C-ISS1
+
+======================================================================
+
+Count  Value           ComponentName   PatternName    
+------ --------------- --------------- ---------------
+
+     1 .068            CAP1206         1206           
+    29 0.1             CAP1206         1206           
+     2 1N4003          S1D             1N4003SMT      
+     1 2R2,1/2W        R400            R400           
+     6 3K3             R1206           1206           
+     6 4K7             R1206           1206           
+     7 10/10           CAP-ACASEPOL    KEMETACASE     
+    16 10K0            R1206           1206           
+     3 10R             R1206           1206           
+     2 20K             TRIM3           TRIM3          
+     4 20K0            R1206           1206           
+     6 27p             CAP1206         1206           
+     8 30R             R1206           1206           
+     1 75R             R1206           1206           
+     1 79L05           79L05           TO92           
+     8 110R            R1206           1206           
+     4 220/35          C150RAD         C150R          
+     7 220p            CAP1206         1206           
+     5 330R            R1206           1206           
+     4 750R            R1206           1206           
+     7 1000p           CAP1206         1206           
+     2 4148            D4148SOT23      SOT-23         
+     1 4401            NPN-SOT-23      SOT-23         
+     1 6800p           CAP1206         1206           
+     2 AL05-1.0-K      R400            R400           
+     1 CS4390SMT       CS4390SMT       20PINSSOP      
+     1 CS8427          CS8420          S028           
+     1 DNI             CAP1206         1206           
+     1 DNI             R1206           1206           
+     1 DS26LS31C       DS26LS31C       SO16           
+     1 EDAC30\156      EDAC30\156      EDAC30\156     
+     1 EL2280C         EL2280C         SO8            
+     1 GREEN           LEDRA1          LEDRA          
+     1 H1X3            H1X3            H1X3           
+     1 LM2596          LM2596          TO263S         
+     1 MC34164         MC34164S08      SO8            
+     6 NE5532SO8       NE5532SO8       SO8            
+     1 PE-53823        PE-LP37         LP-37          
+     5 PE-65612        AESPULSE        AESPULSE       
+     1 PH2AU           SW1             SW1            
+     1 PIC16C54        PIC16C54        DIP18          
+     1 RED             LEDRA1          LEDRA          
+     2 RXE-050/SM      RXE050SMT       RXE050SMT      
+     1 SK33            SK33            SK33           
+     2 YELLOW          LEDRA1          LEDRA          

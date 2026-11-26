@@ -1,0 +1,74 @@
+# Copyright (C) 1991-2005 Altera Corporation
+# Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+# support information,  device programming or simulation file,  and any other
+# associated  documentation or information  provided by  Altera  or a partner
+# under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+# to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+# other  use  of such  megafunction  design,  netlist,  support  information,
+# device programming or simulation file,  or any other  related documentation
+# or information  is prohibited  for  any  other purpose,  including, but not
+# limited to  modification,  reverse engineering,  de-compiling, or use  with
+# any other  silicon devices,  unless such use is  explicitly  licensed under
+# a separate agreement with  Altera  or a megafunction partner.  Title to the
+# intellectual property,  including patents,  copyrights,  trademarks,  trade
+# secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+# support  information,  device programming or simulation file,  or any other
+# related documentation or information provided by  Altera  or a megafunction
+# partner, remains with Altera, the megafunction partner, or their respective
+# licensors. No other licenses, including any licenses needed under any third
+# party's intellectual property, are provided herein.
+
+
+# The default values for assignments are stored in the file
+#		D8203_assignment_defaults.qdf
+# If this file doesn't exist, and for assignments not listed, see file
+#		assignment_defaults.qdf
+
+# Altera recommends that you do not modify this file. This
+# file is updated automatically by the Quartus II software
+# and any changes you make may be lost or overwritten.
+
+
+# Project-Wide Assignments
+# ========================
+set_global_assignment -name ORIGINAL_QUARTUS_VERSION "4.2 SP1"
+set_global_assignment -name PROJECT_CREATION_TIME_DATE "09:24:01  MARCH 15, 2005"
+set_global_assignment -name LAST_QUARTUS_VERSION "4.2 SP1"
+set_global_assignment -name GDF_FILE D8203.GDF
+set_global_assignment -name GDF_FILE "d8203-1.gdf"
+set_global_assignment -name GDF_FILE d8203.gdf
+
+# Timing Assignments
+# ==================
+set_global_assignment -name CUT_OFF_READ_DURING_WRITE_PATHS OFF
+
+# Analysis & Synthesis Assignments
+# ================================
+set_global_assignment -name FAMILY MAX7000S
+set_global_assignment -name TOP_LEVEL_ENTITY D8203
+
+# Fitter Assignments
+# ==================
+set_global_assignment -name DEVICE "EPM7064SLC44-10"
+set_global_assignment -name ERROR_CHECK_FREQUENCY_DIVISOR 1
+
+# Timing Analysis Assignments
+# ===========================
+set_global_assignment -name EXCLUDE_TPD_PATHS_LESS_THAN 0.0NS
+
+# Simulator Assignments
+# =====================
+set_global_assignment -name START_TIME 0.0ns
+set_global_assignment -name GLITCH_INTERVAL 0.0ns
+set_global_assignment -name END_TIME 10.0us
+
+# -------------------
+# start ENTITY(d8203)
+
+	# Fitter Assignments
+	# ==================
+	set_instance_assignment -name GLOBAL_SIGNAL OFF -to 25M576 -entity d8203
+	set_instance_assignment -name GLOBAL_SIGNAL OFF -to 25M[576] -entity d8203
+
+# end ENTITY(d8203)
+# -----------------

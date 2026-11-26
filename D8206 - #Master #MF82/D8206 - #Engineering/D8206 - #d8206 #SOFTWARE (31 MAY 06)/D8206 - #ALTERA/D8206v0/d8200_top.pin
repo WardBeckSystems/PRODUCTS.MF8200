@@ -1,0 +1,131 @@
+-- Copyright (C) 1988-2000 Altera Corporation
+-- Any megafunction design, and related net list (encrypted or decrypted),
+-- support information, device programming or simulation file, and any other
+-- associated documentation or information provided by Altera or a partner
+-- under Altera's Megafunction Partnership Program may be used only to
+-- program PLD devices (but not masked PLD devices) from Altera.  Any other
+-- use of such megafunction design, net list, support information, device
+-- programming or simulation file, or any other related documentation or
+-- information is prohibited for any other purpose, including, but not
+-- limited to modification, reverse engineering, de-compiling, or use with
+-- any other silicon devices, unless such use is explicitly licensed under
+-- a separate agreement with Altera or a megafunction partner.  Title to
+-- the intellectual property, including patents, copyrights, trademarks,
+-- trade secrets, or maskworks, embodied in any such megafunction design,
+-- net list, support information, device programming or simulation file, or
+-- any other related documentation or information provided by Altera or a
+-- megafunction partner, remains with Altera, the megafunction partner, or
+-- their respective licensors.  No other licenses, including any licenses
+-- needed under any third party's intellectual property, are provided herein.
+
+
+
+N.C. = No Connect. This pin has no internal connection to the device.
+VCCINT = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+VCCIO = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+GND = Dedicated ground pin or unused dedicated input, which MUST be connected to GND.
+RESERVED = Unused I/O pin, which MUST be left unconnected.
+
+----------------------------------------------------------------------------
+
+CHIP "d8200_top" ASSIGNED TO AN EPM7128STC100-15
+RESERVED                         : 1
+RESERVED                         : 2
+VCCIO                            : 3
+TDI                              : 4
+RESERVED                         : 5
+RESERVED                         : 6
+SHARC_CLK                        : 7
+PIC_CLK                          : 8
+SPARE_OUT                        : 9
+RESERVED                         : 10
+GND                              : 11
+SER_A1                           : 12
+SER_A0                           : 13
+SER_CS                           : 14
+TMS                              : 15
+RXDATA_SPORT2                    : 16
+RXCLK_SPORT2                     : 17
+VCCIO                            : 18
+RXFS_SPORT2                      : 19
+RXFS_SPORT1                      : 20
+RXCLK_SPORT1                     : 21
+RXDATA_SPORT1                    : 22
+TXFS_SPORT1                      : 23
+TXCLK_SPORT1                     : 24
+TXDATA_SPORT1                    : 25
+GND                              : 26
+s0                               : 27
+s1                               : 28
+s2                               : 29
+s3                               : 30
+FLAG3                            : 31
+FLAG2                            : 32
+FLAG1                            : 33
+VCCIO                            : 34
+SER_CLK                          : 35
+SER_DIN                          : 36
+s13                              : 37
+GND                              : 38
+VCCINT                           : 39
+s12                              : 40
+RESERVED                         : 41
+s4                               : 42
+GND                              : 43
+s5                               : 44
+s6                               : 45
+s7                               : 46
+s8                               : 47
+s9                               : 48
+s10                              : 49
+s11                              : 50
+VCCIO                            : 51
+VIDEOFS                          : 52
+LOCKED                           : 53
+NOSIG                            : 54
+OUTPUT3                          : 55
+TXDATA_SPORT2                    : 56
+TXCLK_SPORT2                     : 57
+TXFS_SPORT2                      : 58
+GND                              : 59
+RESERVED                         : 60
+RESERVED                         : 61
+TCK                              : 62
+RESERVED                         : 63
+RESERVED                         : 64
+RMCK1                            : 65
+VCCIO                            : 66
+ILRCLK2                          : 67
+ISCLK2                           : 68
+SDIN2                            : 69
+ILRCLK1                          : 70
+ISCLK1                           : 71
+SDIN1                            : 72
+TDO                              : 73
+GND                              : 74
+RMCK2                            : 75
+RESERVED                         : 76
+OLRCLK1                          : 77
+SDOUT1                           : 78
+OMCK1                            : 79
+OSCLK2                           : 80
+OLRCLK2                          : 81
+VCCIO                            : 82
+OSCLK1                           : 83
+SDOUT2                           : 84
+OMCK2                            : 85
+GND                              : 86
+GND                              : 87
+GND                              : 88
+GND                              : 89
+input_clk                        : 90
+VCCINT                           : 91
+AUD_OUT2                         : 92
+RESERVED                         : 93
+AUD_OUT1                         : 94
+GND                              : 95
+OUTPUT2                          : 96
+OUTPUT1                          : 97
+RESERVED                         : 98
+JACK_OUT                         : 99
+SER_DOUT                         : 100

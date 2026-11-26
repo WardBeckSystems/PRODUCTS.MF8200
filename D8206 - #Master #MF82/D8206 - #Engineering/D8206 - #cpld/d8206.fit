@@ -1,0 +1,108 @@
+-- MAX+plus II Compiler Fit File      
+-- Version 9.6 3/22/2000              
+-- Compiled: 05/05/2006 09:55:01      
+
+-- Copyright (C) 1988-2000 Altera Corporation
+-- Any megafunction design, and related net list (encrypted or decrypted),
+-- support information, device programming or simulation file, and any other
+-- associated documentation or information provided by Altera or a partner
+-- under Altera's Megafunction Partnership Program may be used only to
+-- program PLD devices (but not masked PLD devices) from Altera.  Any other
+-- use of such megafunction design, net list, support information, device
+-- programming or simulation file, or any other related documentation or
+-- information is prohibited for any other purpose, including, but not
+-- limited to modification, reverse engineering, de-compiling, or use with
+-- any other silicon devices, unless such use is explicitly licensed under
+-- a separate agreement with Altera or a megafunction partner.  Title to
+-- the intellectual property, including patents, copyrights, trademarks,
+-- trade secrets, or maskworks, embodied in any such megafunction design,
+-- net list, support information, device programming or simulation file, or
+-- any other related documentation or information provided by Altera or a
+-- megafunction partner, remains with Altera, the megafunction partner, or
+-- their respective licensors.  No other licenses, including any licenses
+-- needed under any third party's intellectual property, are provided herein.
+
+CHIP "d8206"
+BEGIN
+
+    DEVICE = "EPM7128STC100-6";
+
+    "EXT256FS"                     : INPUT_PIN  = 94     ; -- LC13
+    "REFSEL0"                      : INPUT_PIN  = 93     ; -- LC14
+    "REFSEL1"                      : INPUT_PIN  = 92     ; -- LC16
+    "TXDATA1"                      : INPUT_PIN  = 2      ; -- LC1
+    "TXDATA2"                      : INPUT_PIN  = 1      ; -- LC3
+    "TXDATA3"                      : INPUT_PIN  = 100    ; -- LC5
+    "VIDEOFS"                      : INPUT_PIN  = 99     ; -- LC6
+    "24/33SEL"                     : INPUT_PIN  = 98     ; -- LC8
+    "24M576"                       : INPUT_PIN  = 97     ; -- LC9
+    "33M868"                       : INPUT_PIN  = 96     ; -- LC11
+    "PIC-CLK"                      : OUTPUT_PIN = 76     ; -- LC115
+    "RXDATA1"                      : OUTPUT_PIN = 67     ; -- LC102
+    "RXDATA2"                      : OUTPUT_PIN = 68     ; -- LC104
+    "RXDATA3"                      : OUTPUT_PIN = 69     ; -- LC105
+    "RXFS1"                        : OUTPUT_PIN = 70     ; -- LC107
+    "RXFS2"                        : OUTPUT_PIN = 85     ; -- LC128
+    "RXFS3"                        : OUTPUT_PIN = 80     ; -- LC121
+    "RXSCLK1"                      : OUTPUT_PIN = 71     ; -- LC109
+    "RXSCLK2"                      : OUTPUT_PIN = 72     ; -- LC110
+    "RXSCLK3"                      : OUTPUT_PIN = 84     ; -- LC126
+    "SHARC-CLK"                    : OUTPUT_PIN = 63     ; -- LC97
+    "TXFS1"                        : OUTPUT_PIN = 77     ; -- LC117
+    "TXFS2"                        : OUTPUT_PIN = 79     ; -- LC120
+    "TXFS3"                        : OUTPUT_PIN = 78     ; -- LC118
+    "TXSCLK1"                      : OUTPUT_PIN = 64     ; -- LC99
+    "TXSCLK2"                      : OUTPUT_PIN = 65     ; -- LC101
+    "TXSCLK3"                      : OUTPUT_PIN = 75     ; -- LC113
+    "256FS"                        : OUTPUT_PIN = 83     ; -- LC125
+    "|LPM_COUNTER:39|dffs0"        : LOCATION   = LC122  ;
+    "|LPM_COUNTER:39|dffs2"        : LOCATION   = LC124  ;
+    "|LPM_COUNTER:39|dffs3"        : LOCATION   = LC127  ;
+    "|LPM_COUNTER:39|dffs4"        : LOCATION   = LC123  ; -- PIN 81
+    "|LPM_COUNTER:39|dffs5"        : LOCATION   = LC119  ;
+    "|LPM_COUNTER:39|dffs6"        : LOCATION   = LC116  ;
+    "|LPM_COUNTER:39|dffs7"        : LOCATION   = LC114  ;
+    ":9"                           : LOCATION   = LC98   ;
+
+END;
+
+INTERNAL_INFO "d8206"
+BEGIN
+	DEVICE = EPM7128STC100-6;
+	LC97    : LORAX = "G106R0";
+	LC113   : LORAX = "G53R0,PA7R0C7,PA7R0C6";
+	LC101   : LORAX = "G49R0";
+	LC110   : LORAX = "G139R0";
+	LC99    : LORAX = "G108R0";
+	LC109   : LORAX = "G138R0";
+	LC118   : LORAX = "G111R0,PA15R0C6";
+	LC121   : LORAX = "G142R0";
+	LC120   : LORAX = "G113R0";
+	LC128   : LORAX = "G202R0";
+	LC117   : LORAX = "G110R0";
+	LC105   : LORAX = "G195R0";
+	LC107   : LORAX = "G197R0";
+	LC104   : LORAX = "G52R0";
+	LC102   : LORAX = "G50R0";
+	LC126   : LORAX = "G200R0";
+	LC125   : LORAX = "G199R0";
+	LC115   : LORAX = "G55R0";
+	OH8R0P97 : LORAX = "G0R0,PA4R0C6";
+	OH7R0P98 : LORAX = "G206R0,PA32R0C6";
+	OH10R0P96 : LORAX = "G1R0,PA3R0C6";
+	LC122   : LORAX = "G143R0,PA23R0C7";
+	OH13R0P93 : LORAX = "G58R0,PA14R0C7";
+	LC98    : LORAX = "G107R0,PA10R0C7";
+	OH12R0P94 : LORAX = "G57R0,PA13R0C7";
+	LC114   : LORAX = "G54R0,PA6R0C6,PA6R0C7";
+	LC116   : LORAX = "G56R0,PA1R0C7";
+	LC119   : LORAX = "G112R0,PA12R0C7";
+	LC123   : LORAX = "G144R0,PA18R0C7";
+	LC127   : LORAX = "G201R0,PA27R0C7";
+	LC124   : LORAX = "G145R0,PA24R0C7";
+	OH2R0P1 : LORAX = "G148R0,PA19R0C6";
+	OH0R0P2 : LORAX = "G147R0,PA20R0C6";
+	OH15R0P92 : LORAX = "G59R0,PA11R0C6";
+	OH5R0P99 : LORAX = "G205R0,PA28R0C6";
+	OH4R0P100 : LORAX = "G204R0,PA29R0C6";
+END;

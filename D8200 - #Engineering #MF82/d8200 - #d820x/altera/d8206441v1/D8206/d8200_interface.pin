@@ -1,0 +1,131 @@
+-- Copyright (C) 1988-1999 Altera Corporation
+-- Any megafunction design, and related net list (encrypted or decrypted),
+-- support information, device programming or simulation file, and any other
+-- associated documentation or information provided by Altera or a partner
+-- under Altera's Megafunction Partnership Program may be used only to
+-- program PLD devices (but not masked PLD devices) from Altera.  Any other
+-- use of such megafunction design, net list, support information, device
+-- programming or simulation file, or any other related documentation or
+-- information is prohibited for any other purpose, including, but not
+-- limited to modification, reverse engineering, de-compiling, or use with
+-- any other silicon devices, unless such use is explicitly licensed under
+-- a separate agreement with Altera or a megafunction partner.  Title to
+-- the intellectual property, including patents, copyrights, trademarks,
+-- trade secrets, or maskworks, embodied in any such megafunction design,
+-- net list, support information, device programming or simulation file, or
+-- any other related documentation or information provided by Altera or a
+-- megafunction partner, remains with Altera, the megafunction partner, or
+-- their respective licensors.  No other licenses, including any licenses
+-- needed under any third party's intellectual property, are provided herein.
+
+
+
+N.C. = No Connect. This pin has no internal connection to the device.
+VCCINT = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+VCCIO = Dedicated power pin, which MUST be connected to VCC (5.0 volts).
+GND = Dedicated ground pin or unused dedicated input, which MUST be connected to GND.
+RESERVED = Unused I/O pin, which MUST be left unconnected.
+
+----------------------------------------------------------------------------
+
+CHIP "d8200_interface" ASSIGNED TO AN EPM7128STC100-6
+PIC_CLK                          : 1
+PIC_CS                           : 2
+VCCIO                            : 3
+TDI                              : 4
+cntrd5                           : 5
+cntrd1                           : 6
+cntrd9                           : 7
+RESERVED                         : 8
+cntrd2                           : 9
+cntrd3                           : 10
+GND                              : 11
+RESERVED                         : 12
+cntrd10                          : 13
+SHARC_DIN                        : 14
+TMS                              : 15
+RESERVED                         : 16
+RESERVED                         : 17
+VCCIO                            : 18
+RESERVED                         : 19
+cntrd6                           : 20
+RESERVED                         : 21
+cntrd4                           : 22
+RESERVED                         : 23
+cntrd8                           : 24
+cntrd0                           : 25
+GND                              : 26
+PIC_DIN                          : 27
+RESERVED                         : 28
+RESERVED                         : 29
+RESERVED                         : 30
+RESERVED                         : 31
+RESERVED                         : 32
+RESERVED                         : 33
+VCCIO                            : 34
+RESERVED                         : 35
+RESERVED                         : 36
+cntrd7                           : 37
+GND                              : 38
+VCCINT                           : 39
+RESERVED                         : 40
+RESERVED                         : 41
+RESERVED                         : 42
+GND                              : 43
+RESERVED                         : 44
+RESERVED                         : 45
+RESERVED                         : 46
+RESERVED                         : 47
+RESERVED                         : 48
+RESERVED                         : 49
+RESERVED                         : 50
+VCCIO                            : 51
+RESERVED                         : 52
+cntrq18                          : 53
+cntrq22                          : 54
+SHARC_DOUT                       : 55
+cntrq6                           : 56
+cntrq2                           : 57
+cntrq14                          : 58
+GND                              : 59
+cntrq10                          : 60
+RESERVED                         : 61
+TCK                              : 62
+cntrq20                          : 63
+cntrq19                          : 64
+cntrq21                          : 65
+VCCIO                            : 66
+cntrq5                           : 67
+cntrq4                           : 68
+cntrq11                          : 69
+cntrq3                           : 70
+cntrq13                          : 71
+cntrq12                          : 72
+TDO                              : 73
+GND                              : 74
+cntrq17                          : 75
+cntrq8                           : 76
+cntrq7                           : 77
+cntrq1                           : 78
+cntrq0                           : 79
+PIC_DOUT                         : 80
+cntrq23                          : 81
+VCCIO                            : 82
+cntrq9                           : 83
+cntrq16                          : 84
+cntrq15                          : 85
+GND                              : 86
+CLK                              : 87
+GND                              : 88
+GND                              : 89
+GND                              : 90
+VCCINT                           : 91
+cntrd15                          : 92
+cntrd14                          : 93
+cntrd13                          : 94
+GND                              : 95
+cntrd12                          : 96
+cntrd11                          : 97
+strobe                           : 98
+PIC_A0                           : 99
+PIC_A1                           : 100

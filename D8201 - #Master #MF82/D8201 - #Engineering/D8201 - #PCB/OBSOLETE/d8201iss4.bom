@@ -1,0 +1,158 @@
+P-CAD Bill of Materials                                  d8201iss4.pcb
+
+                                D8201A
+
+======================================================================
+
+Count  Value           RefDes          PatternName    
+------ --------------- --------------- ---------------
+
+     2 .068            C20             1206           
+                       C34                            
+    27 0.1             C2              1206           
+                       C5                             
+                       C6                             
+                       C7                             
+                       C8                             
+                       C10                            
+                       C11                            
+                       C12                            
+                       C13                            
+                       C16                            
+                       C18                            
+                       C19                            
+                       C21                            
+                       C22                            
+                       C23                            
+                       C29                            
+                       C30                            
+                       C31                            
+                       C32                            
+                       C35                            
+                       C36                            
+                       C37                            
+                       C38                            
+                       C39                            
+                       C41                            
+                       C45                            
+                       C63                            
+     2 1N4003/SM       D3              1N4003SMT      
+                       D4                             
+     2 2N4401/SM       Q1              SOT-23         
+                       Q2                             
+     6 4K7             R23             1206           
+                       R29                            
+                       R36                            
+                       R37                            
+                       R39                            
+                       R44                            
+     1 4.9152          X2              XTAL1          
+     6 10/10           C1              KEMETACASE     
+                       C3                             
+                       C4                             
+                       C24                            
+                       C25                            
+                       C40                            
+     2 10R             R2              1206           
+                       R38                            
+     1 10R,1/2W        R35             R400           
+     2 27p             C64             1206           
+                       C66                            
+     7 68/10           C46             DCASE          
+                       C47                            
+                       C100                           
+                       C101                           
+                       C102                           
+                       C103                           
+                       C104                           
+     1 75R             R42             1206           
+     1 79L05           REG1            TO92           
+    18 110R            R6              1206           
+                       R7                             
+                       R8                             
+                       R10                            
+                       R11                            
+                       R12                            
+                       R14                            
+                       R15                            
+                       R16                            
+                       R19                            
+                       R22                            
+                       R28                            
+                       R30                            
+                       R31                            
+                       R40                            
+                       R41                            
+                       R49                            
+                       R50                            
+     2 220p            C15             1206           
+                       C42                            
+     1 220\35          C27             C150R          
+     8 330R            R13             1206           
+                       R24                            
+                       R32                            
+                       R33                            
+                       R34                            
+                       R43                            
+                       R75                            
+                       R76                            
+     8 750R            R1              1206           
+                       R3                             
+                       R4                             
+                       R5                             
+                       R18                            
+                       R20                            
+                       R21                            
+                       R26                            
+     2 1000p           C9              1206           
+                       C44                            
+     5 4148            D1              SOT-23         
+                       D2                             
+                       D6                             
+                       D7                             
+                       D11                            
+     2 6800p           C17             1206           
+                       C33                            
+     1 AL05-1.0-K      L2              R400           
+     2 CS8427          U3              S028           
+                       U5                             
+     1 D8205PCB        P1              EDAC30\156     
+     4 DNI             C14             1206           
+                       C43                            
+                       R17                            
+                       R25                            
+     2 DS26LS31C       U14             SO16           
+                       U15                            
+     2 EL2280C         U1              SO8            
+                       U2                             
+     2 GREEN           L4              LED1206        
+                       L6                             
+     4 H1X3            H1              H1X3           
+                       H2                             
+                       H3                             
+                       H4                             
+     1 H2X3            H13             H2X3           
+     1 LM2596          REG2            TO263S         
+     1 PE-53823        L1              LP-37          
+    10 PE-65612        T1              AESPULSE       
+                       T2                             
+                       T3                             
+                       T4                             
+                       T5                             
+                       T6                             
+                       T7                             
+                       T8                             
+                       T9                             
+                       T10                            
+     2 PHA-2UEE        SW1             SW1            
+                       SW2                            
+     1 PIC16F874       U25             QFP44          
+     2 RED             L3              LED1206        
+                       L5                             
+     2 RXE-050/SM      F1              RXE050SMT      
+                       F2                             
+     1 SK33            D5              SK33           
+     2 YELLOW          EQ              LED1206        
+                       EQ1                            
+     2                 R9              R805           
+                       R27                            

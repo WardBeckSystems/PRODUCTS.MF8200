@@ -1,0 +1,860 @@
+Analysis & Synthesis report for d8200_top
+Mon Aug 22 15:42:44 2005
+Version 5.0 Build 148 04/26/2005 SJ Full Version
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Analysis & Synthesis Source Files Read
+  5. Analysis & Synthesis Resource Usage Summary
+  6. Analysis & Synthesis Resource Utilization by Entity
+  7. Parameter Settings for User Entity Instance: LPM_MUX:136
+  8. Parameter Settings for User Entity Instance: d8200_counter:226|LPM_COUNTER:5
+  9. Parameter Settings for User Entity Instance: d8200_counter:226|LPM_FF:52
+ 10. Parameter Settings for User Entity Instance: LPM_MUX:17
+ 11. Parameter Settings for User Entity Instance: LPM_MUX:186
+ 12. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_SHIFTREG:25
+ 13. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:4
+ 14. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_SHIFTREG:6
+ 15. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_MUX:72
+ 16. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:26
+ 17. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_LATCH:130
+ 18. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:63
+ 19. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:67
+ 20. Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:139
+ 21. Parameter Settings for User Entity Instance: d8200_counter:227|LPM_COUNTER:5
+ 22. Parameter Settings for User Entity Instance: d8200_counter:227|LPM_FF:52
+ 23. Parameter Settings for User Entity Instance: LPM_MUX:16
+ 24. Parameter Settings for User Entity Instance: LPM_MUX:228
+ 25. Parameter Settings for User Entity Instance: LPM_MUX:234
+ 26. Parameter Settings for User Entity Instance: LPM_MUX:161
+ 27. Parameter Settings for User Entity Instance: LPM_MUX:163
+ 28. Parameter Settings for User Entity Instance: LPM_MUX:191
+ 29. Parameter Settings for User Entity Instance: LPM_MUX:114
+ 30. Parameter Settings for User Entity Instance: LPM_MUX:113
+ 31. Parameter Settings for User Entity Instance: LPM_MUX:135
+ 32. Parameter Settings for User Entity Instance: LPM_MUX:134
+ 33. Parameter Settings for User Entity Instance: LPM_MUX:133
+ 34. lpm_shiftreg Parameter Settings by Entity Instance
+ 35. Analysis & Synthesis Equations
+ 36. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and its AMPP partner logic       
+functions, and any output files any of the foregoing           
+(including device programming or simulation files), and any    
+associated documentation or information are expressly subject  
+to the terms and conditions of the Altera Program License      
+Subscription Agreement, Altera MegaCore Function License       
+Agreement, or other applicable license agreement, including,   
+without limitation, that your use is for the sole purpose of   
+programming logic devices manufactured by Altera and sold by   
+Altera or its authorized distributors.  Please refer to the    
+applicable agreement for further details.
+
+
+
++------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                           ;
++-----------------------------+------------------------------------------+
+; Analysis & Synthesis Status ; Successful - Mon Aug 22 15:42:44 2005    ;
+; Quartus II Version          ; 5.0 Build 148 04/26/2005 SJ Full Version ;
+; Revision Name               ; d8200_top                                ;
+; Top-level Entity Name       ; d8200_top                                ;
+; Family                      ; MAX7000S                                 ;
+; Total macrocells            ; 113                                      ;
+; Total pins                  ; 64                                       ;
++-----------------------------+------------------------------------------+
+
+
++--------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                          ;
++----------------------------------------------------------------------+-----------------+---------------+
+; Option                                                               ; Setting         ; Default Value ;
++----------------------------------------------------------------------+-----------------+---------------+
+; Device                                                               ; EPM7128STC100-6 ;               ;
+; Top-level entity name                                                ; d8200_top       ; d8200_top     ;
+; Family name                                                          ; MAX7000S        ; Stratix       ;
+; Auto Open-Drain Pins                                                 ; Off             ; On            ;
+; Use smart compilation                                                ; Off             ; Off           ;
+; Create Debugging Nodes for IP Cores                                  ; off             ; off           ;
+; Preserve fewer node names                                            ; On              ; On            ;
+; Disable OpenCore Plus hardware evaluation                            ; Off             ; Off           ;
+; Verilog Version                                                      ; Verilog_2001    ; Verilog_2001  ;
+; VHDL Version                                                         ; VHDL93          ; VHDL93        ;
+; State Machine Processing                                             ; Auto            ; Auto          ;
+; Extract Verilog State Machines                                       ; On              ; On            ;
+; Extract VHDL State Machines                                          ; On              ; On            ;
+; Add Pass-Through Logic to Inferred RAMs                              ; On              ; On            ;
+; NOT Gate Push-Back                                                   ; On              ; On            ;
+; Power-Up Don't Care                                                  ; On              ; On            ;
+; Remove Redundant Logic Cells                                         ; Off             ; Off           ;
+; Remove Duplicate Registers                                           ; On              ; On            ;
+; Ignore CARRY Buffers                                                 ; Off             ; Off           ;
+; Ignore CASCADE Buffers                                               ; Off             ; Off           ;
+; Ignore GLOBAL Buffers                                                ; Off             ; Off           ;
+; Ignore ROW GLOBAL Buffers                                            ; Off             ; Off           ;
+; Ignore LCELL Buffers -- MAX 7000B/7000AE/3000A/7000S/7000A           ; Auto            ; Auto          ;
+; Ignore SOFT Buffers -- MAX 7000B/7000AE/3000A/7000S/7000A            ; Off             ; Off           ;
+; Limit AHDL Integers to 32 Bits                                       ; Off             ; Off           ;
+; Optimization Technique -- MAX 7000B/7000AE/3000A/7000S/7000A         ; Speed           ; Speed         ;
+; Allow XOR Gate Usage                                                 ; On              ; On            ;
+; Auto Logic Cell Insertion                                            ; On              ; On            ;
+; Parallel Expander Chain Length -- MAX 7000B/7000AE/3000A/7000S/7000A ; 4               ; 4             ;
+; Auto Parallel Expanders                                              ; On              ; On            ;
+; Remove Duplicate Logic                                               ; On              ; On            ;
+; Auto Resource Sharing                                                ; Off             ; Off           ;
+; Maximum Fan-in Per Macrocell -- MAX 7000B/7000AE/3000A/7000S/7000A   ; 100             ; 100           ;
+; Ignore translate_off and translate_on Synthesis Directives           ; Off             ; Off           ;
+; Show Parameter Settings Tables in Synthesis Report                   ; On              ; On            ;
++----------------------------------------------------------------------+-----------------+---------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                     ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------------------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                          ; File Name with Absolute Path                                                     ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------------------+
+; d8200_interface.gdf              ; yes             ; User Graphic Design File           ; C:/Ward-Beck systems/products/D82XX/d8200/d820x/altera/d8200_interface.gdf       ;
+; d8200_counter.gdf                ; yes             ; User Graphic Design File           ; C:/Ward-Beck systems/products/D82XX/d8200/d820x/altera/d8200_counter.gdf         ;
+; d8200_clock_custom441.bdf        ; yes             ; User Block Diagram/Schematic File  ; C:/Ward-Beck systems/products/D82XX/d8200/d820x/altera/d8200_clock_custom441.bdf ;
+; d8200_top.bdf                    ; yes             ; User Block Diagram/Schematic File  ; C:/Ward-Beck systems/products/D82XX/d8200/d820x/altera/d8200_top.bdf             ;
+; LPM_MUX.tdf                      ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/LPM_MUX.tdf                          ;
+; aglobal50.inc                    ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/aglobal50.inc                        ;
+; muxlut.inc                       ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/muxlut.inc                           ;
+; bypassff.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/bypassff.inc                         ;
+; altshift.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/altshift.inc                         ;
+; altshift.tdf                     ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/altshift.tdf                         ;
+; muxlut.tdf                       ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/muxlut.tdf                           ;
+; LPM_COUNTER.tdf                  ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/LPM_COUNTER.tdf                      ;
+; lpm_constant.inc                 ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_constant.inc                     ;
+; lpm_decode.inc                   ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_decode.inc                       ;
+; lpm_add_sub.inc                  ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_add_sub.inc                      ;
+; cmpconst.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/cmpconst.inc                         ;
+; lpm_compare.inc                  ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_compare.inc                      ;
+; lpm_counter.inc                  ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/lpm_counter.inc                      ;
+; dffeea.inc                       ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/dffeea.inc                           ;
+; alt_synch_counter.inc            ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/alt_synch_counter.inc                ;
+; alt_synch_counter_f.inc          ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/alt_synch_counter_f.inc              ;
+; alt_counter_f10ke.inc            ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/alt_counter_f10ke.inc                ;
+; alt_counter_stratix.inc          ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/alt_counter_stratix.inc              ;
+; lpm_constant.tdf                 ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/lpm_constant.tdf                     ;
+; lpm_add_sub.tdf                  ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/lpm_add_sub.tdf                      ;
+; addcore.inc                      ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/addcore.inc                          ;
+; look_add.inc                     ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/look_add.inc                         ;
+; alt_stratix_add_sub.inc          ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/alt_stratix_add_sub.inc              ;
+; alt_mercury_add_sub.inc          ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/alt_mercury_add_sub.inc              ;
+; addcore.tdf                      ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/addcore.tdf                          ;
+; a_csnbuffer.inc                  ; yes             ; Other                              ; c:/altera/quartus50/libraries/megafunctions/a_csnbuffer.inc                      ;
+; a_csnbuffer.tdf                  ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/a_csnbuffer.tdf                      ;
+; look_add.tdf                     ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/look_add.tdf                         ;
+; LPM_FF.tdf                       ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/LPM_FF.tdf                           ;
+; LPM_SHIFTREG.tdf                 ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/LPM_SHIFTREG.tdf                     ;
+; LPM_LATCH.tdf                    ; yes             ; Megafunction                       ; c:/altera/quartus50/libraries/megafunctions/LPM_LATCH.tdf                        ;
++----------------------------------+-----------------+------------------------------------+----------------------------------------------------------------------------------+
+
+
++------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                ;
++----------------------+-------------------------------------+
+; Resource             ; Usage                               ;
++----------------------+-------------------------------------+
+; Logic cells          ; 113                                 ;
+; Total registers      ; 91                                  ;
+; I/O pins             ; 64                                  ;
+; Shareable expanders  ; 29                                  ;
+; Maximum fan-out node ; d8200_counter:227|lpm_ff:52|dffs[6] ;
+; Maximum fan-out      ; 16                                  ;
+; Total fan-out        ; 660                                 ;
+; Average fan-out      ; 3.20                                ;
++----------------------+-------------------------------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                  ;
++---------------------------------+------------+------+------------------------------------------------+
+; Compilation Hierarchy Node      ; Macrocells ; Pins ; Full Hierarchy Name                            ;
++---------------------------------+------------+------+------------------------------------------------+
+; |d8200_top                      ; 113        ; 64   ; |d8200_top                                     ;
+;    |d8200_clock_custom441:inst| ; 4          ; 0    ; |d8200_top|d8200_clock_custom441:inst          ;
+;    |d8200_counter:226|          ; 18         ; 0    ; |d8200_top|d8200_counter:226                   ;
+;       |lpm_counter:5|           ; 8          ; 0    ; |d8200_top|d8200_counter:226|lpm_counter:5     ;
+;       |lpm_ff:52|               ; 6          ; 0    ; |d8200_top|d8200_counter:226|lpm_ff:52         ;
+;    |d8200_counter:227|          ; 19         ; 0    ; |d8200_top|d8200_counter:227                   ;
+;       |lpm_counter:5|           ; 8          ; 0    ; |d8200_top|d8200_counter:227|lpm_counter:5     ;
+;       |lpm_ff:52|               ; 7          ; 0    ; |d8200_top|d8200_counter:227|lpm_ff:52         ;
+;    |d8200_interface:220|        ; 56         ; 0    ; |d8200_top|d8200_interface:220                 ;
+;       |lpm_ff:139|              ; 5          ; 0    ; |d8200_top|d8200_interface:220|lpm_ff:139      ;
+;       |lpm_ff:26|               ; 8          ; 0    ; |d8200_top|d8200_interface:220|lpm_ff:26       ;
+;       |lpm_ff:4|                ; 8          ; 0    ; |d8200_top|d8200_interface:220|lpm_ff:4        ;
+;       |lpm_ff:63|               ; 8          ; 0    ; |d8200_top|d8200_interface:220|lpm_ff:63       ;
+;       |lpm_ff:67|               ; 8          ; 0    ; |d8200_top|d8200_interface:220|lpm_ff:67       ;
+;       |lpm_shiftreg:25|         ; 8          ; 0    ; |d8200_top|d8200_interface:220|lpm_shiftreg:25 ;
+;       |lpm_shiftreg:6|          ; 8          ; 0    ; |d8200_top|d8200_interface:220|lpm_shiftreg:6  ;
+;    |lpm_mux:113|                ; 1          ; 0    ; |d8200_top|lpm_mux:113                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:113|muxlut:$00009           ;
+;    |lpm_mux:114|                ; 1          ; 0    ; |d8200_top|lpm_mux:114                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:114|muxlut:$00009           ;
+;    |lpm_mux:133|                ; 1          ; 0    ; |d8200_top|lpm_mux:133                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:133|muxlut:$00009           ;
+;    |lpm_mux:134|                ; 1          ; 0    ; |d8200_top|lpm_mux:134                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:134|muxlut:$00009           ;
+;    |lpm_mux:135|                ; 1          ; 0    ; |d8200_top|lpm_mux:135                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:135|muxlut:$00009           ;
+;    |lpm_mux:136|                ; 1          ; 0    ; |d8200_top|lpm_mux:136                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:136|muxlut:$00009           ;
+;    |lpm_mux:161|                ; 2          ; 0    ; |d8200_top|lpm_mux:161                         ;
+;       |muxlut:$00009|           ; 2          ; 0    ; |d8200_top|lpm_mux:161|muxlut:$00009           ;
+;    |lpm_mux:163|                ; 1          ; 0    ; |d8200_top|lpm_mux:163                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:163|muxlut:$00009           ;
+;    |lpm_mux:16|                 ; 2          ; 0    ; |d8200_top|lpm_mux:16                          ;
+;       |muxlut:$00009|           ; 2          ; 0    ; |d8200_top|lpm_mux:16|muxlut:$00009            ;
+;    |lpm_mux:17|                 ; 2          ; 0    ; |d8200_top|lpm_mux:17                          ;
+;       |muxlut:$00009|           ; 2          ; 0    ; |d8200_top|lpm_mux:17|muxlut:$00009            ;
+;    |lpm_mux:186|                ; 0          ; 0    ; |d8200_top|lpm_mux:186                         ;
+;       |muxlut:$00009|           ; 0          ; 0    ; |d8200_top|lpm_mux:186|muxlut:$00009           ;
+;    |lpm_mux:191|                ; 1          ; 0    ; |d8200_top|lpm_mux:191                         ;
+;       |muxlut:$00009|           ; 1          ; 0    ; |d8200_top|lpm_mux:191|muxlut:$00009           ;
+;    |lpm_mux:228|                ; 0          ; 0    ; |d8200_top|lpm_mux:228                         ;
+;       |muxlut:$00009|           ; 0          ; 0    ; |d8200_top|lpm_mux:228|muxlut:$00009           ;
+;    |lpm_mux:234|                ; 0          ; 0    ; |d8200_top|lpm_mux:234                         ;
+;       |muxlut:$00009|           ; 0          ; 0    ; |d8200_top|lpm_mux:234|muxlut:$00009           ;
++---------------------------------+------------+------+------------------------------------------------+
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:136 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_counter:226|LPM_COUNTER:5 ;
++------------------------+----------+------------------------------------------+
+; Parameter Name         ; Value    ; Type                                     ;
++------------------------+----------+------------------------------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                               ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                             ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                             ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                           ;
+; LPM_WIDTH              ; 8        ; Untyped                                  ;
+; LPM_DIRECTION          ; UP       ; Untyped                                  ;
+; LPM_MODULUS            ; 256      ; Untyped                                  ;
+; LPM_AVALUE             ; 1        ; Untyped                                  ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                  ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                  ;
+; CARRY_CHAIN            ; MANUAL   ; Untyped                                  ;
+; CARRY_CHAIN_LENGTH     ; 48       ; CARRY_CHAIN_LENGTH                       ;
+; NOT_GATE_PUSH_BACK     ; ON       ; NOT_GATE_PUSH_BACK                       ;
+; CARRY_CNT_EN           ; SMART    ; Untyped                                  ;
+; LABWIDE_SCLR           ; ON       ; Untyped                                  ;
+; USE_NEW_VERSION        ; TRUE     ; Untyped                                  ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                                  ;
++------------------------+----------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_counter:226|LPM_FF:52 ;
++------------------------+----------+--------------------------------------+
+; Parameter Name         ; Value    ; Type                                 ;
++------------------------+----------+--------------------------------------+
+; LPM_WIDTH              ; 9        ; Untyped                              ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                              ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                              ;
+; LPM_FFTYPE             ; DFF      ; Untyped                              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                              ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                              ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                       ;
++------------------------+----------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:17 ;
++------------------------+----------+---------------------+
+; Parameter Name         ; Value    ; Type                ;
++------------------------+----------+---------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY          ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY        ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE        ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE      ;
+; LPM_WIDTH              ; 1        ; Untyped             ;
+; LPM_SIZE               ; 4        ; Untyped             ;
+; LPM_WIDTHS             ; 2        ; Untyped             ;
+; LPM_PIPELINE           ; 0        ; Untyped             ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped             ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped             ;
++------------------------+----------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:186 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 2        ; Untyped              ;
+; LPM_WIDTHS             ; 1        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_mbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_SHIFTREG:25 ;
++------------------------+----------+----------------------------------------------+
+; Parameter Name         ; Value    ; Type                                         ;
++------------------------+----------+----------------------------------------------+
+; LPM_WIDTH              ; 8        ; Untyped                                      ;
+; LPM_DIRECTION          ; LEFT     ; Untyped                                      ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                                      ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                      ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                      ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                                   ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                                 ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                                 ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                               ;
++------------------------+----------+----------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:4 ;
++------------------------+----------+---------------------------------------+
+; Parameter Name         ; Value    ; Type                                  ;
++------------------------+----------+---------------------------------------+
+; LPM_WIDTH              ; 8        ; Untyped                               ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                               ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                               ;
+; LPM_FFTYPE             ; DFF      ; Untyped                               ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                               ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                               ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                            ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                          ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                          ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                        ;
++------------------------+----------+---------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_SHIFTREG:6 ;
++------------------------+----------+---------------------------------------------+
+; Parameter Name         ; Value    ; Type                                        ;
++------------------------+----------+---------------------------------------------+
+; LPM_WIDTH              ; 8        ; Untyped                                     ;
+; LPM_DIRECTION          ; LEFT     ; Untyped                                     ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                                     ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                     ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                     ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                                  ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                                ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                                ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                              ;
++------------------------+----------+---------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_MUX:72 ;
++------------------------+----------+-----------------------------------------+
+; Parameter Name         ; Value    ; Type                                    ;
++------------------------+----------+-----------------------------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                            ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                          ;
+; LPM_WIDTH              ; 8        ; Untyped                                 ;
+; LPM_SIZE               ; 4        ; Untyped                                 ;
+; LPM_WIDTHS             ; 2        ; Untyped                                 ;
+; LPM_PIPELINE           ; 0        ; Untyped                                 ;
+; CBXI_PARAMETER         ; mux_0cc  ; Untyped                                 ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                 ;
++------------------------+----------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:26 ;
++------------------------+----------+----------------------------------------+
+; Parameter Name         ; Value    ; Type                                   ;
++------------------------+----------+----------------------------------------+
+; LPM_WIDTH              ; 8        ; Untyped                                ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                                ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                ;
+; LPM_FFTYPE             ; DFF      ; Untyped                                ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                                ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                             ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                           ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                           ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                         ;
++------------------------+----------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_LATCH:130 ;
++----------------+--------+------------------------------------------------------+
+; Parameter Name ; Value  ; Type                                                 ;
++----------------+--------+------------------------------------------------------+
+; LPM_WIDTH      ; 1      ; Untyped                                              ;
+; LPM_AVALUE     ; UNUSED ; Untyped                                              ;
++----------------+--------+------------------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:63 ;
++------------------------+----------+----------------------------------------+
+; Parameter Name         ; Value    ; Type                                   ;
++------------------------+----------+----------------------------------------+
+; LPM_WIDTH              ; 8        ; Untyped                                ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                                ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                ;
+; LPM_FFTYPE             ; DFF      ; Untyped                                ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                                ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                             ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                           ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                           ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                         ;
++------------------------+----------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:67 ;
++------------------------+----------+----------------------------------------+
+; Parameter Name         ; Value    ; Type                                   ;
++------------------------+----------+----------------------------------------+
+; LPM_WIDTH              ; 8        ; Untyped                                ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                                ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                ;
+; LPM_FFTYPE             ; DFF      ; Untyped                                ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                                ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                             ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                           ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                           ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                         ;
++------------------------+----------+----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_interface:220|LPM_FF:139 ;
++------------------------+----------+-----------------------------------------+
+; Parameter Name         ; Value    ; Type                                    ;
++------------------------+----------+-----------------------------------------+
+; LPM_WIDTH              ; 8        ; Untyped                                 ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                                 ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                 ;
+; LPM_FFTYPE             ; DFF      ; Untyped                                 ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                 ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                                 ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                              ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                            ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                            ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                          ;
++------------------------+----------+-----------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_counter:227|LPM_COUNTER:5 ;
++------------------------+----------+------------------------------------------+
+; Parameter Name         ; Value    ; Type                                     ;
++------------------------+----------+------------------------------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                               ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                             ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                             ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                           ;
+; LPM_WIDTH              ; 8        ; Untyped                                  ;
+; LPM_DIRECTION          ; UP       ; Untyped                                  ;
+; LPM_MODULUS            ; 256      ; Untyped                                  ;
+; LPM_AVALUE             ; 1        ; Untyped                                  ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                                  ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                                  ;
+; CARRY_CHAIN            ; MANUAL   ; Untyped                                  ;
+; CARRY_CHAIN_LENGTH     ; 48       ; CARRY_CHAIN_LENGTH                       ;
+; NOT_GATE_PUSH_BACK     ; ON       ; NOT_GATE_PUSH_BACK                       ;
+; CARRY_CNT_EN           ; SMART    ; Untyped                                  ;
+; LABWIDE_SCLR           ; ON       ; Untyped                                  ;
+; USE_NEW_VERSION        ; TRUE     ; Untyped                                  ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                                  ;
++------------------------+----------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++--------------------------------------------------------------------------+
+; Parameter Settings for User Entity Instance: d8200_counter:227|LPM_FF:52 ;
++------------------------+----------+--------------------------------------+
+; Parameter Name         ; Value    ; Type                                 ;
++------------------------+----------+--------------------------------------+
+; LPM_WIDTH              ; 9        ; Untyped                              ;
+; LPM_AVALUE             ; UNUSED   ; Untyped                              ;
+; LPM_SVALUE             ; UNUSED   ; Untyped                              ;
+; LPM_FFTYPE             ; DFF      ; Untyped                              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped                              ;
+; CBXI_PARAMETER         ; NOTHING  ; Untyped                              ;
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY                           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY                         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE                         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE                       ;
++------------------------+----------+--------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++---------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:16 ;
++------------------------+----------+---------------------+
+; Parameter Name         ; Value    ; Type                ;
++------------------------+----------+---------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY          ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY        ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE        ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE      ;
+; LPM_WIDTH              ; 1        ; Untyped             ;
+; LPM_SIZE               ; 4        ; Untyped             ;
+; LPM_WIDTHS             ; 2        ; Untyped             ;
+; LPM_PIPELINE           ; 0        ; Untyped             ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped             ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped             ;
++------------------------+----------+---------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:228 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:234 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:161 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 2        ; Untyped              ;
+; LPM_WIDTHS             ; 1        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_mbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:163 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 2        ; Untyped              ;
+; LPM_WIDTHS             ; 1        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_mbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:191 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 2        ; Untyped              ;
+; LPM_WIDTHS             ; 1        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_mbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:114 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:113 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:135 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:134 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++----------------------------------------------------------+
+; Parameter Settings for User Entity Instance: LPM_MUX:133 ;
++------------------------+----------+----------------------+
+; Parameter Name         ; Value    ; Type                 ;
++------------------------+----------+----------------------+
+; AUTO_CARRY_CHAINS      ; ON       ; AUTO_CARRY           ;
+; IGNORE_CARRY_BUFFERS   ; OFF      ; IGNORE_CARRY         ;
+; AUTO_CASCADE_CHAINS    ; ON       ; AUTO_CASCADE         ;
+; IGNORE_CASCADE_BUFFERS ; OFF      ; IGNORE_CASCADE       ;
+; LPM_WIDTH              ; 1        ; Untyped              ;
+; LPM_SIZE               ; 4        ; Untyped              ;
+; LPM_WIDTHS             ; 2        ; Untyped              ;
+; LPM_PIPELINE           ; 0        ; Untyped              ;
+; CBXI_PARAMETER         ; mux_pbc  ; Untyped              ;
+; DEVICE_FAMILY          ; MAX7000S ; Untyped              ;
++------------------------+----------+----------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings Tables in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++------------------------------------------------------------------+
+; lpm_shiftreg Parameter Settings by Entity Instance               ;
++----------------------------+-------------------------------------+
+; Name                       ; Value                               ;
++----------------------------+-------------------------------------+
+; Number of entity instances ; 2                                   ;
+; Entity Instance            ; d8200_interface:220|LPM_SHIFTREG:25 ;
+;     -- LPM_WIDTH           ; 8                                   ;
+;     -- LPM_DIRECTION       ; LEFT                                ;
+; Entity Instance            ; d8200_interface:220|LPM_SHIFTREG:6  ;
+;     -- LPM_WIDTH           ; 8                                   ;
+;     -- LPM_DIRECTION       ; LEFT                                ;
++----------------------------+-------------------------------------+
+
+
++--------------------------------+
+; Analysis & Synthesis Equations ;
++--------------------------------+
+The equations can be found in C:/Ward-Beck systems/products/D82XX/d8200/d820x/altera/d8200_top.map.eqn.
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Analysis & Synthesis
+    Info: Version 5.0 Build 148 04/26/2005 SJ Full Version
+    Info: Processing started: Mon Aug 22 15:42:39 2005
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off d8200_top -c d8200_top
+Info: Found 1 design units, including 1 entities, in source file d8200_interface.gdf
+    Info: Found entity 1: d8200_interface
+Info: Found 1 design units, including 1 entities, in source file d8200_counter.gdf
+    Info: Found entity 1: d8200_counter
+Info: Found 1 design units, including 1 entities, in source file d8200_clock_custom441.bdf
+    Info: Found entity 1: d8200_clock_custom441
+Info: Found 1 design units, including 1 entities, in source file d8200_top.bdf
+    Info: Found entity 1: d8200_top
+Info: Elaborating entity "d8200_top" for the top level hierarchy
+Warning: Port "DIN_CS8420_CH2" of type d8200_counter and instance "226" is missing source signal
+Warning: Primitive "SOFT" of instance "123" not used
+Warning: Primitive "SOFT" of instance "124" not used
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/LPM_MUX.tdf
+    Info: Found entity 1: lpm_mux
+Info: Elaborating entity "LPM_MUX" for hierarchy "LPM_MUX:136"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/altshift.tdf
+    Info: Found entity 1: altshift
+Info: Elaborating entity "altshift" for hierarchy "LPM_MUX:136|altshift:external_latency_ffs"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/muxlut.tdf
+    Info: Found entity 1: muxlut
+Info: Elaborating entity "muxlut" for hierarchy "LPM_MUX:136|muxlut:$00009"
+Info: Elaborating entity "d8200_counter" for hierarchy "d8200_counter:226"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/LPM_COUNTER.tdf
+    Info: Found entity 1: lpm_counter
+Info: Elaborating entity "LPM_COUNTER" for hierarchy "d8200_counter:226|LPM_COUNTER:5"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/lpm_constant.tdf
+    Info: Found entity 1: lpm_constant
+Info: Elaborating entity "lpm_constant" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_constant:ac"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/lpm_add_sub.tdf
+    Info: Found entity 1: lpm_add_sub
+Info: Elaborating entity "lpm_add_sub" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_add_sub:add_sub"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/addcore.tdf
+    Info: Found entity 1: addcore
+Info: Elaborating entity "addcore" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_add_sub:add_sub|addcore:adder[0]"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/a_csnbuffer.tdf
+    Info: Found entity 1: a_csnbuffer
+Info: Elaborating entity "a_csnbuffer" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_add_sub:add_sub|addcore:adder[0]|a_csnbuffer:oflow_node"
+Info: Elaborating entity "a_csnbuffer" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_add_sub:add_sub|addcore:adder[0]|a_csnbuffer:result_node"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/look_add.tdf
+    Info: Found entity 1: look_add
+Info: Elaborating entity "look_add" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_add_sub:add_sub|look_add:look_ahead_unit"
+Info: Elaborating entity "altshift" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_add_sub:add_sub|altshift:result_ext_latency_ffs"
+Info: Elaborating entity "lpm_constant" for hierarchy "d8200_counter:226|LPM_COUNTER:5|lpm_constant:scdw"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/LPM_FF.tdf
+    Info: Found entity 1: lpm_ff
+Info: Elaborating entity "LPM_FF" for hierarchy "d8200_counter:226|LPM_FF:52"
+Info: Elaborating entity "LPM_MUX" for hierarchy "LPM_MUX:186"
+Info: Elaborating entity "muxlut" for hierarchy "LPM_MUX:186|muxlut:$00009"
+Info: Elaborating entity "d8200_clock_custom441" for hierarchy "d8200_clock_custom441:inst"
+Info: Elaborating entity "d8200_interface" for hierarchy "d8200_interface:220"
+Warning: Found multiple base names
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/LPM_SHIFTREG.tdf
+    Info: Found entity 1: lpm_shiftreg
+Info: Elaborating entity "LPM_SHIFTREG" for hierarchy "d8200_interface:220|LPM_SHIFTREG:25"
+Info: Elaborating entity "LPM_FF" for hierarchy "d8200_interface:220|LPM_FF:4"
+Info: Elaborating entity "LPM_MUX" for hierarchy "d8200_interface:220|LPM_MUX:72"
+Info: Found 1 design units, including 1 entities, in source file ../../../../../../altera/quartus50/libraries/megafunctions/LPM_LATCH.tdf
+    Info: Found entity 1: lpm_latch
+Info: Elaborating entity "LPM_LATCH" for hierarchy "d8200_interface:220|LPM_LATCH:130"
+Warning: LATCH primitive "d8200_interface:220|lpm_latch:130|latches[0]" is permanently enabled
+Info: Ignored 71 buffer(s)
+    Info: Ignored 71 SOFT buffer(s)
+Info: Ignored 5 buffer(s)
+    Info: Ignored 5 SOFT buffer(s)
+Info: Duplicate registers merged to single register
+    Info: Duplicate register "d8200_counter:227|lpm_ff:52|dffs[1]" merged to single register "d8200_counter:227|lpm_ff:52|dffs[0]"
+    Info: Duplicate register "d8200_counter:226|lpm_ff:52|dffs[0]" merged to single register "d8200_counter:226|lpm_ff:52|dffs[1]"
+Info: Registers with preset signals will power-up high
+Info: Promoted pin-driven signal(s) to global signal
+    Info: Promoted clock signal driven by pin "input_clk" to global clock signal
+Info: Implemented 206 device resources after synthesis - the final resource count might be different
+    Info: Implemented 36 input pins
+    Info: Implemented 28 output pins
+    Info: Implemented 113 macrocells
+    Info: Implemented 29 shareable expanders
+Info: Quartus II Analysis & Synthesis was successful. 0 errors, 5 warnings
+    Info: Processing ended: Mon Aug 22 15:42:43 2005
+    Info: Elapsed time: 00:00:04
+
+

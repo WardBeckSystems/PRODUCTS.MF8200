@@ -1,0 +1,53 @@
+#SPECCTRA Version V8.0.6 made 99/05/20 at 16:39:00
+#Host 
+#ROUTING STATUS <<< .\d8206TMP.DSN >>>
+Start  Time: Tue Feb 08 17:16:46 2000
+Report Time: Tue Feb 08 17:19:06 2000
+
+Nets         =      201   Connections         =      541
+Current Wire =        0   Reroute wires       =      296
+Completion   =  100.00%   Unconnections       =        0
+| ROUTING HISTORY ================================================================
+|     Pass     |   Conflicts |    |     |     |     |    |Red|      CPU Time     |
+|   Name   |No.| Cross| Clear|Fail|Unrte| Vias|XTalk|Len.| % |  Pass   |  Total  |
+|----------+---+------+------+----+-----+-----+-----+----+---+---------+---------|
+| Bus      |  0|     0|     0|   2|  263|    5|    0|   0|   |  0:00:02|  0:00:02|
+| Route    |  1|   208|    52|   0|    0|   79|    0|   0|  0|  0:00:08|  0:00:10|
+| Route    |  2|    86|    12|   1|    0|  101|    0|   0| 62|  0:00:12|  0:00:22|
+| Route    |  3|    50|     4|   0|    0|  107|    0|   0| 44|  0:00:09|  0:00:31|
+| Route    |  4|    13|     3|   0|    0|  118|    0|   0| 70|  0:00:08|  0:00:39|
+| Route    |  5|     0|     3|   1|    0|  128|    0|   0| 81|  0:00:05|  0:00:44|
+| Route    |  6|     0|     0|   0|    0|  128|    0|   0|100|  0:00:02|  0:00:46|
+| Clean    |  7|     0|     0|   5|    0|  110|    0|   0|   |  0:00:06|  0:00:52|
+| Clean    |  8|     0|     0|   4|    0|  110|    0|   0|   |  0:00:05|  0:00:57|
+| Clean    |  9|     0|     0|   5|    0|  104|    0|   0|   |  0:00:05|  0:01:02|
+| Clean    | 10|     0|     0|   4|    0|  104|    0|   0|   |  0:00:07|  0:01:09|
+| Route    | 11|     0|     0|   0|    0|  104|    0|   0|  0|  0:00:01|  0:01:10|
+| Clean    | 12|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:16|
+| Clean    | 13|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:23|
+| Clean    | 14|     0|     0|   5|    0|  106|    0|   0|   |  0:00:06|  0:01:29|
+| Clean    | 15|     0|     0|   3|    0|  106|    0|   0|   |  0:00:07|  0:01:36|
+| Filter   | 16|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:38|
+| Route    | 17|     0|     0|   0|    0|  106|    0|   0|  0|  0:00:02|  0:01:40|
+| Clean    | 18|     0|     0|   5|    0|  108|    0|   0|   |  0:00:06|  0:01:46|
+| Clean    | 19|     0|     0|   3|    0|  104|    0|   0|   |  0:00:05|  0:01:51|
+| Delete   | 19|     0|     0|   0|    0|  104|    0|   0|   |  0:00:01|  0:01:52|
+| Spread   | 19|     0|     0|   0|    0|  104|    0|   0|   |  0:00:03|  0:01:55|
+| Miter    | 19|     0|     0|   0|    0|  104|    0|   0|   |  0:00:04|  0:01:59|
+| Conflicts between polygon wires and fixed objects:   0
+# Overall Routing Time:  0:01:59
+#WIRING STATISTICS================================================================
+ PCB Area=28938000.000  EIC=67  Area/EIC=431910.448
+ Components=157  SMDs=84
+ Signal Layers=4 Power Layers=0
+ Wire Junctions=20, at vias=8  Total Vias=104
+ Conflicts=0   Crossovers=0, Clearances=0, Crosstalk=0, Length=0
+ Manhattan length=301740.320  Horizontal=230915.290  Vertical=70825.030
+ Routed length=307480.356  Horizontal=237499.330  Vertical=92567.820
+ Ratio Actual / Manhattan= 1.0190
+ Unconnected length=    0.000  Horizontal=    0.000  Vertical=    0.000
+ Layer Direct Pins Vias  TJs Conflicts  Length  Horizontal  Vertical 
+   Top  Horz   728  104    9       0  155546.495 109349.330 58840.820
+ GROUND  Vert   268  104    0       0  30921.961 17975.000 16160.000
+ POWER  Horz   268  104    3       0  91987.058 88450.000  7125.000
+ Bottom  Vert   280  104    0       0  29024.842 21725.000 10442.000

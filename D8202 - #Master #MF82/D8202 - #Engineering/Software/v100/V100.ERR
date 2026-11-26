@@ -1,0 +1,7 @@
+Warning[215] H:\D82XX\D8202\SOFTWARE\V100\V100.ASM 9 : Processor superceded by command line.  Verify processor symbol.
+Warning[227] H:\D82XX\D8202\SOFTWARE\V100\V100.ASM 166 : Substituting RETLW 0 for RETURN pseudo-op
+Warning[227] H:\D82XX\D8202\SOFTWARE\V100\V100.ASM 200 : Substituting RETLW 0 for RETURN pseudo-op
+Warning[227] H:\D82XX\D8202\SOFTWARE\V100\V100.ASM 205 : Substituting RETLW 0 for RETURN pseudo-op
+Warning[227] H:\D82XX\D8202\SOFTWARE\V100\V100.ASM 270 : Substituting RETLW 0 for RETURN pseudo-op
+Warning[227] H:\D82XX\D8202\SOFTWARE\V100\V100.ASM 328 : Substituting RETLW 0 for RETURN pseudo-op
+Warning[227] H:\D82XX\D8202\SOFTWARE\V100\V100.ASM 523 : Substituting RETLW 0 for RETURN pseudo-op

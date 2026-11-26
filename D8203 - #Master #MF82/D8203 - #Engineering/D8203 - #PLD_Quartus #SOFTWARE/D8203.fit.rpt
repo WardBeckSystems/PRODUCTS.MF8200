@@ -1,0 +1,412 @@
+Fitter report for D8203
+Tue Mar 15 09:26:26 2005
+Version 4.2 Build 178 01/19/2005 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Fitter Summary
+  3. Fitter Settings
+  4. Fitter Device Options
+  5. Fitter Equations
+  6. Pin-Out File
+  7. Fitter Resource Usage Summary
+  8. Input Pins
+  9. Output Pins
+ 10. All Package Pins
+ 11. I/O Standard
+ 12. Dedicated Inputs I/O
+ 13. Output Pin Default Load For Reported TCO
+ 14. Fitter Resource Utilization by Entity
+ 15. Control Signals
+ 16. Non-Global High Fan-Out Signals
+ 17. Interconnect Usage Summary
+ 18. LAB Macrocells
+ 19. Shareable Expander
+ 20. Logic Cell Interconnection
+ 21. Fitter Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++----------------------------------------------------------------------+
+; Fitter Summary                                                       ;
++-----------------------+----------------------------------------------+
+; Fitter Status         ; Successful - Tue Mar 15 09:26:26 2005        ;
+; Quartus II Version    ; 4.2 Build 178 01/19/2005 SP 1 SJ Web Edition ;
+; Revision Name         ; D8203                                        ;
+; Top-level Entity Name ; D8203                                        ;
+; Family                ; MAX7000S                                     ;
+; Device                ; EPM7064SLC44-10                              ;
+; Timing Models         ; Final                                        ;
+; Total macrocells      ; 15 / 64 ( 23 % )                             ;
+; Total pins            ; 27 / 36 ( 75 % )                             ;
++-----------------------+----------------------------------------------+
+
+
++--------------------------------------------------------------------------------------+
+; Fitter Settings                                                                      ;
++--------------------------------------------+--------------------+--------------------+
+; Option                                     ; Setting            ; Default Value      ;
++--------------------------------------------+--------------------+--------------------+
+; Device                                     ; EPM7064SLC44-10    ;                    ;
+; Use smart compilation                      ; Normal             ; Normal             ;
+; Optimize Timing                            ; Normal compilation ; Normal compilation ;
+; Optimize IOC Register Placement for Timing ; On                 ; On                 ;
+; Limit to One Fitting Attempt               ; Off                ; Off                ;
+; Fitter Initial Placement Seed              ; 1                  ; 1                  ;
+; Slow Slew Rate                             ; Off                ; Off                ;
+; Fitter Effort                              ; Auto Fit           ; Auto Fit           ;
++--------------------------------------------+--------------------+--------------------+
+
+
++----------------------------------------------------------------------------------------+
+; Fitter Device Options                                                                  ;
++----------------------------------------------+-----------------------------------------+
+; Option                                       ; Setting                                 ;
++----------------------------------------------+-----------------------------------------+
+; Enable user-supplied start-up clock (CLKUSR) ; Off                                     ;
+; Enable device-wide reset (DEV_CLRn)          ; Off                                     ;
+; Enable device-wide output enable (DEV_OE)    ; Off                                     ;
+; Enable INIT_DONE output                      ; Off                                     ;
+; Configuration scheme                         ; Passive Serial                          ;
+; Reserve all unused pins                      ; As output driving an unspecified signal ;
+; Security bit                                 ; Off                                     ;
+; Base pin-out file on sameframe device        ; Off                                     ;
++----------------------------------------------+-----------------------------------------+
+
+
++------------------+
+; Fitter Equations ;
++------------------+
+The equations can be found in H:/D82XX/D8203/PLD_Quartus/D8203.fit.eqn.
+
+
++--------------+
+; Pin-Out File ;
++--------------+
+The pin-out file can be found in H:/D82XX/D8203/PLD_Quartus/D8203.pin.
+
+
++--------------------------------------------------+
+; Fitter Resource Usage Summary                    ;
++-------------------------------+------------------+
+; Resource                      ; Usage            ;
++-------------------------------+------------------+
+; Logic cells                   ; 15 / 64 ( 23 % ) ;
+; Registers                     ; 4 / 64 ( 6 % )   ;
+; Number of pterms used         ; 26               ;
+; User inserted logic elements  ; 0                ;
+; I/O pins                      ; 27 / 36 ( 75 % ) ;
+;     -- Clock pins             ; 1 / 2 ( 50 % )   ;
+;     -- Dedicated input pins   ; 0 / 2 ( 0 % )    ;
+; Global signals                ; 0                ;
+; Shareable expanders           ; 9 / 64 ( 14 % )  ;
+; Parallel expanders            ; 0 / 60 ( 0 % )   ;
+; Cells using turbo bit         ; 15 / 64 ( 23 % ) ;
+; Maximum fan-out node          ; SR1              ;
+; Maximum fan-out               ; 10               ;
+; Total fan-out                 ; 69               ;
+; Average fan-out               ; 1.35             ;
++-------------------------------+------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------+
+; Input Pins                                                                                                                                   ;
++--------+-------+----------+-----+-----------------------+--------------------+--------+----------------+--------------+----------------------+
+; Name   ; Pin # ; I/O Bank ; LAB ; Combinational Fan-Out ; Registered Fan-Out ; Global ; Input Register ; I/O Standard ; Location assigned by ;
++--------+-------+----------+-----+-----------------------+--------------------+--------+----------------+--------------+----------------------+
+; 25M576 ; 31    ; --       ; 3   ; 2                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; 33M    ; 41    ; --       ; 4   ; 1                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; D0     ; 34    ; --       ; 4   ; 8                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; D1     ; 27    ; --       ; 3   ; 1                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; D2     ; 16    ; --       ; 2   ; 2                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; EXTREF ; 40    ; --       ; 4   ; 2                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; LRCK   ; 25    ; --       ; 3   ; 1                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; SCLK   ; 28    ; --       ; 3   ; 1                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; SDATA1 ; 37    ; --       ; 4   ; 1                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; SR0    ; 29    ; --       ; 3   ; 6                     ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
+; SR1    ; 2     ; --       ; --  ; 10                    ; 0                  ; no     ; no             ; TTL          ; Fitter               ;
++--------+-------+----------+-----+-----------------------+--------------------+--------+----------------+--------------+----------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Output Pins                                                                                                                          ;
++-------+-------+----------+-----+-----------------+----------------+------------+---------------+--------------+----------------------+
+; Name  ; Pin # ; I/O Bank ; LAB ; Output Register ; Slow Slew Rate ; Open Drain ; TRI Primitive ; I/O Standard ; Location assigned by ;
++-------+-------+----------+-----+-----------------+----------------+------------+---------------+--------------+----------------------+
+; 128FS ; 8     ; --       ; 1   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; CAL   ; 20    ; --       ; 2   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; DFS   ; 11    ; --       ; 1   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; MCLK  ; 6     ; --       ; 1   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; PDN   ; 12    ; --       ; 1   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; Q6    ; 19    ; --       ; 2   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; S/M   ; 9     ; --       ; 1   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; SCLK1 ; 18    ; --       ; 2   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; SDATA ; 21    ; --       ; 2   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; VAL   ; 17    ; --       ; 2   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; osc1  ; 5     ; --       ; 1   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
+; osc2  ; 4     ; --       ; 1   ; no              ; no             ; no         ; no            ; TTL          ; Fitter               ;
++-------+-------+----------+-----+-----------------+----------------+------------+---------------+--------------+----------------------+
+
+
++-------------------------------------------------------------------------------------------------------+
+; All Package Pins                                                                                      ;
++----------+------------+----------+----------------+--------+--------------+---------+-----------------+
+; Location ; Pad Number ; I/O Bank ; Pin Name/Usage ; Dir.   ; I/O Standard ; Voltage ; User Assignment ;
++----------+------------+----------+----------------+--------+--------------+---------+-----------------+
+; 1        ; 0          ; --       ; GND+           ;        ;              ;         ;                 ;
+; 2        ; 1          ; --       ; SR1            ; input  ; TTL          ;         ; N               ;
+; 3        ; 2          ; --       ; VCC            ; power  ;              ;         ;                 ;
+; 4        ; 3          ; --       ; osc2           ; output ; TTL          ;         ; N               ;
+; 5        ; 4          ; --       ; osc1           ; output ; TTL          ;         ; N               ;
+; 6        ; 5          ; --       ; MCLK           ; output ; TTL          ;         ; N               ;
+; 7        ; 6          ; --       ; +TDI           ; input  ; TTL          ;         ; N               ;
+; 8        ; 7          ; --       ; 128FS          ; output ; TTL          ;         ; N               ;
+; 9        ; 8          ; --       ; S/M            ; output ; TTL          ;         ; N               ;
+; 10       ; 9          ; --       ; GND            ; gnd    ;              ;         ;                 ;
+; 11       ; 10         ; --       ; DFS            ; output ; TTL          ;         ; N               ;
+; 12       ; 11         ; --       ; PDN            ; output ; TTL          ;         ; N               ;
+; 13       ; 12         ; --       ; +TMS           ; input  ; TTL          ;         ; N               ;
+; 14       ; 13         ; --       ; RESERVED       ;        ;              ;         ;                 ;
+; 15       ; 14         ; --       ; VCC            ; power  ;              ;         ;                 ;
+; 16       ; 15         ; --       ; D2             ; input  ; TTL          ;         ; N               ;
+; 17       ; 16         ; --       ; VAL            ; output ; TTL          ;         ; N               ;
+; 18       ; 17         ; --       ; SCLK1          ; output ; TTL          ;         ; N               ;
+; 19       ; 18         ; --       ; Q6             ; output ; TTL          ;         ; N               ;
+; 20       ; 19         ; --       ; CAL            ; output ; TTL          ;         ; N               ;
+; 21       ; 20         ; --       ; SDATA          ; output ; TTL          ;         ; N               ;
+; 22       ; 21         ; --       ; GND            ; gnd    ;              ;         ;                 ;
+; 23       ; 22         ; --       ; VCC            ; power  ;              ;         ;                 ;
+; 24       ; 23         ; --       ; RESERVED       ;        ;              ;         ;                 ;
+; 25       ; 24         ; --       ; LRCK           ; input  ; TTL          ;         ; N               ;
+; 26       ; 25         ; --       ; RESERVED       ;        ;              ;         ;                 ;
+; 27       ; 26         ; --       ; D1             ; input  ; TTL          ;         ; N               ;
+; 28       ; 27         ; --       ; SCLK           ; input  ; TTL          ;         ; N               ;
+; 29       ; 28         ; --       ; SR0            ; input  ; TTL          ;         ; N               ;
+; 30       ; 29         ; --       ; GND            ; gnd    ;              ;         ;                 ;
+; 31       ; 30         ; --       ; 25M576         ; input  ; TTL          ;         ; N               ;
+; 32       ; 31         ; --       ; +TCK           ; input  ; TTL          ;         ; N               ;
+; 33       ; 32         ; --       ; RESERVED       ;        ;              ;         ;                 ;
+; 34       ; 33         ; --       ; D0             ; input  ; TTL          ;         ; N               ;
+; 35       ; 34         ; --       ; VCC            ; power  ;              ;         ;                 ;
+; 36       ; 35         ; --       ; RESERVED       ;        ;              ;         ;                 ;
+; 37       ; 36         ; --       ; SDATA1         ; input  ; TTL          ;         ; N               ;
+; 38       ; 37         ; --       ; *TDO           ; output ; TTL          ;         ; N               ;
+; 39       ; 38         ; --       ; RESERVED       ;        ;              ;         ;                 ;
+; 40       ; 39         ; --       ; EXTREF         ; input  ; TTL          ;         ; N               ;
+; 41       ; 40         ; --       ; 33M            ; input  ; TTL          ;         ; N               ;
+; 42       ; 41         ; --       ; GND            ; gnd    ;              ;         ;                 ;
+; 43       ; 42         ; --       ; GND+           ;        ;              ;         ;                 ;
+; 44       ; 43         ; --       ; GND+           ;        ;              ;         ;                 ;
++----------+------------+----------+----------------+--------+--------------+---------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; I/O Standard                                                                                     ;
++--------------+------------+----------------------+-------------------+-------------------+-------+
+; I/O Standard ; Input Vref ; Dedicated Input Pins ; Pins in I/O Bank1 ; Pins in I/O Bank2 ; Total ;
++--------------+------------+----------------------+-------------------+-------------------+-------+
+; TTL          ; -          ; 1                    ; 0                 ; 0                 ; 1     ;
++--------------+------------+----------------------+-------------------+-------------------+-------+
+
+
++--------------------------------------------------------------------+
+; Dedicated Inputs I/O                                               ;
++------+-------+-------+-------+--------------+------------+---------+
+; Name ; Pin # ; Type  ; VCCIO ; I/O Standard ; Input Vref ; Current ;
++------+-------+-------+-------+--------------+------------+---------+
+; SR1  ; 2     ; Input ; --    ; TTL          ; -          ; 0 mA    ;
++------+-------+-------+-------+--------------+------------+---------+
+
+
++----------------------------------------------+
+; Output Pin Default Load For Reported TCO     ;
++--------------+------+------------------------+
+; I/O Standard ; Load ; Termination Resistance ;
++--------------+------+------------------------+
+; TTL          ; 0 pF ; Not Available          ;
++--------------+------+------------------------+
+
+
++-------------------------------------------------------------------------+
+; Fitter Resource Utilization by Entity                                   ;
++----------------------------+------------+------+------------------------+
+; Compilation Hierarchy Node ; Macrocells ; Pins ; Full Hierarchy Name    ;
++----------------------------+------------+------+------------------------+
+; |D8203                     ; 15         ; 27   ; |D8203                 ;
+;    |lpm_counter:156|       ; 2          ; 0    ; |D8203|lpm_counter:156 ;
++----------------------------+------------+------+------------------------+
+
+
++-----------------------------------------------------------------------------------------+
+; Control Signals                                                                         ;
++---------+----------+---------+-------+--------+----------------------+------------------+
+; Name    ; Location ; Fan-Out ; Usage ; Global ; Global Resource Used ; Global Line Name ;
++---------+----------+---------+-------+--------+----------------------+------------------+
+; 157~2   ; SEXP1    ; 2       ; Clock ; no     ; --                   ; --               ;
+; 157~3   ; SEXP2    ; 2       ; Clock ; no     ; --                   ; --               ;
+; 157~4   ; SEXP3    ; 2       ; Clock ; no     ; --                   ; --               ;
+; 157~5   ; SEXP4    ; 2       ; Clock ; no     ; --                   ; --               ;
+; 163~173 ; SEXP5    ; 1       ; Clock ; no     ; --                   ; --               ;
+; 163~174 ; SEXP7    ; 1       ; Clock ; no     ; --                   ; --               ;
+; 163~175 ; SEXP8    ; 1       ; Clock ; no     ; --                   ; --               ;
+; 163~176 ; SEXP11   ; 1       ; Clock ; no     ; --                   ; --               ;
+; 163~177 ; SEXP14   ; 1       ; Clock ; no     ; --                   ; --               ;
+; 25M576  ; PIN_31   ; 2       ; Clock ; no     ; --                   ; --               ;
++---------+----------+---------+-------+--------+----------------------+------------------+
+
+
++-----------------------------------+
+; Non-Global High Fan-Out Signals   ;
++-------------------------+---------+
+; Name                    ; Fan-Out ;
++-------------------------+---------+
+; SR1                     ; 10      ;
+; D0                      ; 8       ;
+; SR0                     ; 6       ;
+; lpm_counter:156|dffs[1] ; 5       ;
+; EXTREF                  ; 2       ;
+; 25M576                  ; 2       ;
+; D2                      ; 2       ;
+; 157~5                   ; 2       ;
+; 157~4                   ; 2       ;
+; 157~3                   ; 2       ;
+; 157~2                   ; 2       ;
+; lpm_counter:156|dffs[0] ; 2       ;
+; 149                     ; 2       ;
+; 33M                     ; 1       ;
+; SCLK                    ; 1       ;
+; D1                      ; 1       ;
+; SDATA1                  ; 1       ;
+; LRCK                    ; 1       ;
+; ~GND~2                  ; 1       ;
+; ~GND~1                  ; 1       ;
+; ~GND~0                  ; 1       ;
+; 163~177                 ; 1       ;
+; 163~176                 ; 1       ;
+; 163~175                 ; 1       ;
+; 163~174                 ; 1       ;
+; 163~173                 ; 1       ;
+; 65                      ; 1       ;
+; 163~172                 ; 1       ;
+; D2~6                    ; 1       ;
+; SCLK~2                  ; 1       ;
+; LRCK~2                  ; 1       ;
+; D2~4                    ; 1       ;
+; 144~8                   ; 1       ;
+; 213~0                   ; 1       ;
+; 217~0                   ; 1       ;
++-------------------------+---------+
+
+
++-----------------------------------------------+
+; Interconnect Usage Summary                    ;
++----------------------------+------------------+
+; Interconnect Resource Type ; Usage            ;
++----------------------------+------------------+
+; Output enables             ; 0 / 6 ( 0 % )    ;
+; PIA buffers                ; 14 / 144 ( 9 % ) ;
++----------------------------+------------------+
+
+
++----------------------------------------------------------------------+
+; LAB Macrocells                                                       ;
++----------------------------------------+-----------------------------+
+; Number of Macrocells  (Average = 3.75) ; Number of LABs  (Total = 2) ;
++----------------------------------------+-----------------------------+
+; 0                                      ; 2                           ;
+; 1                                      ; 0                           ;
+; 2                                      ; 0                           ;
+; 3                                      ; 0                           ;
+; 4                                      ; 0                           ;
+; 5                                      ; 1                           ;
+; 6                                      ; 0                           ;
+; 7                                      ; 0                           ;
+; 8                                      ; 0                           ;
+; 9                                      ; 0                           ;
+; 10                                     ; 1                           ;
++----------------------------------------+-----------------------------+
+
+
++-------------------------------------------------------------------------------+
+; Shareable Expander                                                            ;
++-------------------------------------------------+-----------------------------+
+; Number of shareable expanders  (Average = 2.25) ; Number of LABs  (Total = 1) ;
++-------------------------------------------------+-----------------------------+
+; 0                                               ; 3                           ;
+; 1                                               ; 0                           ;
+; 2                                               ; 0                           ;
+; 3                                               ; 0                           ;
+; 4                                               ; 0                           ;
+; 5                                               ; 0                           ;
+; 6                                               ; 0                           ;
+; 7                                               ; 0                           ;
+; 8                                               ; 0                           ;
+; 9                                               ; 1                           ;
++-------------------------------------------------+-----------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Logic Cell Interconnection                                                                                                                                                    ;
++-----+------------+------------------------------------------------------------------------------+-----------------------------------------------------------------------------+
+; LAB ; Logic Cell ; Input                                                                        ; Output                                                                      ;
++-----+------------+------------------------------------------------------------------------------+-----------------------------------------------------------------------------+
+;  A  ; LC14       ; D0, SR1                                                                      ; osc1                                                                        ;
+;  A  ; LC16       ; D0, SR1                                                                      ; osc2                                                                        ;
+;  A  ; LC7        ; 25M576                                                                       ; 163~172, 163~174                                                            ;
+;  A  ; LC8        ; lpm_counter:156|dffs[1], lpm_counter:156|dffs[0], 157~2, 157~3, 157~4, 157~5 ; lpm_counter:156|dffs[0], lpm_counter:156|dffs[1]                            ;
+;  A  ; LC2        ; lpm_counter:156|dffs[1], lpm_counter:156|dffs[0], 157~2, 157~3, 157~4, 157~5 ; lpm_counter:156|dffs[0], lpm_counter:156|dffs[1], 163~172, 163~175, 163~177 ;
+;  A  ; LC11       ; EXTREF, D0, 149, SR0, SR1, lpm_counter:156|dffs[1]                           ; MCLK                                                                        ;
+;  A  ; LC5        ; 163~173, 163~174, 163~175, 163~176, 163~177                                  ; 128FS                                                                       ;
+;  A  ; LC4        ;                                                                              ; S/M                                                                         ;
+;  A  ; LC3        ;                                                                              ; DFS                                                                         ;
+;  A  ; LC1        ;                                                                              ; PDN                                                                         ;
+;  B  ; LC17       ; SDATA1, D1                                                                   ; SDATA                                                                       ;
+;  B  ; LC19       ; D2                                                                           ; CAL                                                                         ;
+;  B  ; LC20       ; LRCK                                                                         ; Q6                                                                          ;
+;  B  ; LC21       ; SCLK                                                                         ; SCLK1                                                                       ;
+;  B  ; LC24       ; D2                                                                           ; VAL                                                                         ;
++-----+------------+------------------------------------------------------------------------------+-----------------------------------------------------------------------------+
+
+
++-----------------+
+; Fitter Messages ;
++-----------------+
+Info: *******************************************************************
+Info: Running Quartus II Fitter
+    Info: Version 4.2 Build 178 01/19/2005 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Mar 15 09:26:22 2005
+Info: Command: quartus_fit --import_settings_files=off --export_settings_files=off D8203 -c D8203
+Info: Selected device EPM7064SLC44-10 for design "D8203"
+Info: Quartus II Fitter was successful. 0 errors, 0 warnings
+    Info: Processing ended: Tue Mar 15 09:26:26 2005
+    Info: Elapsed time: 00:00:06
+
+

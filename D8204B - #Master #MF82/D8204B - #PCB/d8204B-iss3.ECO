@@ -1,0 +1,13 @@
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8204B\d8204B-iss3.pcb]--Thu Mar 02 14:04:38 2006
+CompAttrModify "R25" "RefDes" "R25"
+CompAttrModify "R27" "RefDes" "R27"
+; P-CAD 2002 Schematic Version 17.00.50 [H:\D82XX\D8204B\d8204B-ISS3.sch]--Thu Mar 02 14:04:47 2006
+CompAdd "CAP1206" "C26" "0.1"
+NetNodeAdd "NET00074" "C26-1"
+NetNodeAdd "GNDD" "C26-2"
+CompAttrModify "R27" "Value" "665R" "" "string" ""
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8204B\d8204B-iss3.pcb]--Thu Mar 02 14:07:20 2006
+CompAttrModify "C26" "Assembly" ""
+; P-CAD 2002 PCB Version 17.01.22 [H:\D82XX\D8204B\d8204B-iss3.pcb]--Mon Jun 09 09:22:52 2008
+CompAdd "FIDUCIAL-PNL-REF" "1" " "
+CompAdd "FIDUCIAL-PNL-REF" "2" " "

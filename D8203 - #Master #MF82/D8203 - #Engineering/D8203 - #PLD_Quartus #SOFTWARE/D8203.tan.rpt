@@ -1,0 +1,470 @@
+Timing Analyzer report for D8203
+Tue Mar 15 09:26:52 2005
+Version 4.2 Build 178 01/19/2005 Service Pack 1 SJ Web Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Timing Analyzer Settings
+  4. Clock Settings Summary
+  5. Clock Setup: '25M576'
+  6. Clock Setup: 'SR1'
+  7. Clock Setup: 'SR0'
+  8. Clock Setup: '33M'
+  9. Clock Setup: 'EXTREF'
+ 10. Clock Setup: 'D0'
+ 11. Clock Hold: 'SR1'
+ 12. Clock Hold: 'SR0'
+ 13. tco
+ 14. tpd
+ 15. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 1991-2005 Altera Corporation
+Any  megafunction  design,  and related netlist (encrypted  or  decrypted),
+support information,  device programming or simulation file,  and any other
+associated  documentation or information  provided by  Altera  or a partner
+under  Altera's   Megafunction   Partnership   Program  may  be  used  only
+to program  PLD  devices (but not masked  PLD  devices) from  Altera.   Any
+other  use  of such  megafunction  design,  netlist,  support  information,
+device programming or simulation file,  or any other  related documentation
+or information  is prohibited  for  any  other purpose,  including, but not
+limited to  modification,  reverse engineering,  de-compiling, or use  with
+any other  silicon devices,  unless such use is  explicitly  licensed under
+a separate agreement with  Altera  or a megafunction partner.  Title to the
+intellectual property,  including patents,  copyrights,  trademarks,  trade
+secrets,  or maskworks,  embodied in any such megafunction design, netlist,
+support  information,  device programming or simulation file,  or any other
+related documentation or information provided by  Altera  or a megafunction
+partner, remains with Altera, the megafunction partner, or their respective
+licensors. No other licenses, including any licenses needed under any third
+party's intellectual property, are provided herein.
+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                                                                                                                                                                ;
++------------------------------+------------------------------------------+---------------+-----------------------------------+-------------------------+-------------------------+------------+----------+--------------+
+; Type                         ; Slack                                    ; Required Time ; Actual Time                       ; From                    ; To                      ; From Clock ; To Clock ; Failed Paths ;
++------------------------------+------------------------------------------+---------------+-----------------------------------+-------------------------+-------------------------+------------+----------+--------------+
+; Worst-case tco               ; N/A                                      ; None          ; 28.000 ns                         ; 65                      ; 128FS                   ; 25M576     ;          ; 0            ;
+; Worst-case tpd               ; N/A                                      ; None          ; 10.000 ns                         ; LRCK                    ; Q6                      ;            ;          ; 0            ;
+; Clock Setup: 'SR0'           ; N/A                                      ; None          ; 43.48 MHz ( period = 23.000 ns )  ; 65                      ; 65                      ; SR0        ; SR0      ; 0            ;
+; Clock Setup: 'SR1'           ; N/A                                      ; None          ; 43.48 MHz ( period = 23.000 ns )  ; 65                      ; 65                      ; SR1        ; SR1      ; 0            ;
+; Clock Setup: '25M576'        ; N/A                                      ; None          ; 66.67 MHz ( period = 15.000 ns )  ; 65                      ; 65                      ; 25M576     ; 25M576   ; 0            ;
+; Clock Setup: 'D0'            ; N/A                                      ; None          ; 100.00 MHz ( period = 10.000 ns ) ; 65                      ; 65                      ; D0         ; D0       ; 0            ;
+; Clock Setup: 'EXTREF'        ; N/A                                      ; None          ; 100.00 MHz ( period = 10.000 ns ) ; 65                      ; 65                      ; EXTREF     ; EXTREF   ; 0            ;
+; Clock Setup: '33M'           ; N/A                                      ; None          ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[0] ; 33M        ; 33M      ; 0            ;
+; Clock Hold: 'SR1'            ; Not operational: Clock Skew > Data Delay ; None          ; N/A                               ; 65                      ; 65                      ; SR1        ; SR1      ; 1            ;
+; Clock Hold: 'SR0'            ; Not operational: Clock Skew > Data Delay ; None          ; N/A                               ; 65                      ; 65                      ; SR0        ; SR0      ; 1            ;
+; Total number of failed paths ;                                          ;               ;                                   ;                         ;                         ;            ;          ; 2            ;
++------------------------------+------------------------------------------+---------------+-----------------------------------+-------------------------+-------------------------+------------+----------+--------------+
+
+
++------------------------------------------------------------------------------------------------------+
+; Timing Analyzer Settings                                                                             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Option                                                ; Setting            ; From ; To ; Entity Name ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+; Device Name                                           ; EPM7064SLC44-10    ;      ;    ;             ;
+; Timing Models                                         ; Final              ;      ;    ;             ;
+; Number of source nodes to report per destination node ; 10                 ;      ;    ;             ;
+; Number of destination nodes to report                 ; 10                 ;      ;    ;             ;
+; Number of paths to report                             ; 200                ;      ;    ;             ;
+; Minimum tpd to report                                 ; 0.0NS              ;      ;    ;             ;
+; Report Minumum Timing Checks                          ; Off                ;      ;    ;             ;
+; Use Fast Timing Models                                ; Off                ;      ;    ;             ;
+; Report IO Paths Separately                            ; Off                ;      ;    ;             ;
+; Clock Analysis Only                                   ; Off                ;      ;    ;             ;
+; Default hold multicycle                               ; Same as Multicycle ;      ;    ;             ;
+; Cut paths between unrelated clock domains             ; On                 ;      ;    ;             ;
+; Cut off read during write signal paths                ; Off                ;      ;    ;             ;
+; Cut off clear and preset signal paths                 ; On                 ;      ;    ;             ;
+; Cut off feedback from I/O pins                        ; On                 ;      ;    ;             ;
+; Ignore Clock Settings                                 ; Off                ;      ;    ;             ;
+; Analyze latches as synchronous elements               ; Off                ;      ;    ;             ;
+; Do Min/Max analysis using Rise/Fall delays            ; Off                ;      ;    ;             ;
+; Enable Recovery/Removal analysis                      ; Off                ;      ;    ;             ;
+; Use Clock Latency for PLL offset                      ; Off                ;      ;    ;             ;
++-------------------------------------------------------+--------------------+------+----+-------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Settings Summary                                                                                                               ;
++-----------------+--------------------+----------+------------------+----------+-----------------------+---------------------+--------+
+; Clock Node Name ; Clock Setting Name ; Type     ; Fmax Requirement ; Based on ; Multiply Base Fmax by ; Divide Base Fmax by ; Offset ;
++-----------------+--------------------+----------+------------------+----------+-----------------------+---------------------+--------+
+; 25M576          ;                    ; User Pin ; NONE             ; NONE     ; N/A                   ; N/A                 ; N/A    ;
+; SR1             ;                    ; User Pin ; NONE             ; NONE     ; N/A                   ; N/A                 ; N/A    ;
+; SR0             ;                    ; User Pin ; NONE             ; NONE     ; N/A                   ; N/A                 ; N/A    ;
+; 33M             ;                    ; User Pin ; NONE             ; NONE     ; N/A                   ; N/A                 ; N/A    ;
+; EXTREF          ;                    ; User Pin ; NONE             ; NONE     ; N/A                   ; N/A                 ; N/A    ;
+; D0              ;                    ; User Pin ; NONE             ; NONE     ; N/A                   ; N/A                 ; N/A    ;
++-----------------+--------------------+----------+------------------+----------+-----------------------+---------------------+--------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: '25M576'                                                                                                                                                                                     ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)              ; From                    ; To                      ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 66.67 MHz ( period = 15.000 ns )  ; 65                      ; 65                      ; 25M576     ; 25M576   ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[1] ; 25M576     ; 25M576   ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[1] ; 25M576     ; 25M576   ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[0] ; 25M576     ; 25M576   ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[0] ; 25M576     ; 25M576   ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; 149                     ; 149                     ; 25M576     ; 25M576   ; None                        ; None                      ; 6.000 ns                ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'SR1'                                                                                                                                                                                        ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)              ; From                    ; To                      ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 43.48 MHz ( period = 23.000 ns )  ; 65                      ; 65                      ; SR1        ; SR1      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[1] ; SR1        ; SR1      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[1] ; SR1        ; SR1      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[0] ; SR1        ; SR1      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[0] ; SR1        ; SR1      ; None                        ; None                      ; 6.000 ns                ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'SR0'                                                                                                                                                                                        ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)              ; From                    ; To                      ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 43.48 MHz ( period = 23.000 ns )  ; 65                      ; 65                      ; SR0        ; SR0      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[1] ; SR0        ; SR0      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[1] ; SR0        ; SR0      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[0] ; SR0        ; SR0      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[0] ; SR0        ; SR0      ; None                        ; None                      ; 6.000 ns                ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: '33M'                                                                                                                                                                                        ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)              ; From                    ; To                      ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; 65                      ; 65                      ; 33M        ; 33M      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[1] ; 33M        ; 33M      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[1] ; 33M        ; 33M      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[0] ; lpm_counter:156|dffs[0] ; 33M        ; 33M      ; None                        ; None                      ; 6.000 ns                ;
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; lpm_counter:156|dffs[1] ; lpm_counter:156|dffs[0] ; 33M        ; 33M      ; None                        ; None                      ; 6.000 ns                ;
++-------+-----------------------------------+-------------------------+-------------------------+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'EXTREF'                                                                                                                                             ;
++-------+-----------------------------------+------+----+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)              ; From ; To ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+-----------------------------------+------+----+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; 65   ; 65 ; EXTREF     ; EXTREF   ; None                        ; None                      ; 6.000 ns                ;
++-------+-----------------------------------+------+----+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Setup: 'D0'                                                                                                                                                 ;
++-------+-----------------------------------+------+----+------------+----------+-----------------------------+---------------------------+-------------------------+
+; Slack ; Actual fmax (period)              ; From ; To ; From Clock ; To Clock ; Required Setup Relationship ; Required Longest P2P Time ; Actual Longest P2P Time ;
++-------+-----------------------------------+------+----+------------+----------+-----------------------------+---------------------------+-------------------------+
+; N/A   ; 100.00 MHz ( period = 10.000 ns ) ; 65   ; 65 ; D0         ; D0       ; None                        ; None                      ; 6.000 ns                ;
++-------+-----------------------------------+------+----+------------+----------+-----------------------------+---------------------------+-------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Hold: 'SR1'                                                                                                                                                 ;
++------------------------------------------+------+----+------------+----------+----------------------------+----------------------------+--------------------------+
+; Minimum Slack                            ; From ; To ; From Clock ; To Clock ; Required Hold Relationship ; Required Shortest P2P Time ; Actual Shortest P2P Time ;
++------------------------------------------+------+----+------------+----------+----------------------------+----------------------------+--------------------------+
+; Not operational: Clock Skew > Data Delay ; 65   ; 65 ; SR1        ; SR1      ; None                       ; None                       ; 6.000 ns                 ;
++------------------------------------------+------+----+------------+----------+----------------------------+----------------------------+--------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clock Hold: 'SR0'                                                                                                                                                 ;
++------------------------------------------+------+----+------------+----------+----------------------------+----------------------------+--------------------------+
+; Minimum Slack                            ; From ; To ; From Clock ; To Clock ; Required Hold Relationship ; Required Shortest P2P Time ; Actual Shortest P2P Time ;
++------------------------------------------+------+----+------------+----------+----------------------------+----------------------------+--------------------------+
+; Not operational: Clock Skew > Data Delay ; 65   ; 65 ; SR0        ; SR0      ; None                       ; None                       ; 6.000 ns                 ;
++------------------------------------------+------+----+------------+----------+----------------------------+----------------------------+--------------------------+
+
+
++----------------------------------------------------------------------------------+
+; tco                                                                              ;
++-------+--------------+------------+-------------------------+-------+------------+
+; Slack ; Required tco ; Actual tco ; From                    ; To    ; From Clock ;
++-------+--------------+------------+-------------------------+-------+------------+
+; N/A   ; None         ; 28.000 ns  ; 65                      ; 128FS ; 33M        ;
+; N/A   ; None         ; 28.000 ns  ; 65                      ; 128FS ; SR1        ;
+; N/A   ; None         ; 28.000 ns  ; 65                      ; 128FS ; SR0        ;
+; N/A   ; None         ; 28.000 ns  ; 65                      ; 128FS ; 25M576     ;
+; N/A   ; None         ; 23.000 ns  ; lpm_counter:156|dffs[1] ; MCLK  ; 25M576     ;
+; N/A   ; None         ; 23.000 ns  ; lpm_counter:156|dffs[1] ; MCLK  ; 33M        ;
+; N/A   ; None         ; 23.000 ns  ; lpm_counter:156|dffs[1] ; MCLK  ; SR0        ;
+; N/A   ; None         ; 23.000 ns  ; lpm_counter:156|dffs[1] ; MCLK  ; SR1        ;
+; N/A   ; None         ; 18.000 ns  ; 149                     ; MCLK  ; 25M576     ;
+; N/A   ; None         ; 15.000 ns  ; 65                      ; 128FS ; D0         ;
+; N/A   ; None         ; 15.000 ns  ; 65                      ; 128FS ; EXTREF     ;
++-------+--------------+------------+-------------------------+-------+------------+
+
+
++--------------------------------------------------------------+
+; tpd                                                          ;
++-------+-------------------+-----------------+--------+-------+
+; Slack ; Required P2P Time ; Actual P2P Time ; From   ; To    ;
++-------+-------------------+-----------------+--------+-------+
+; N/A   ; None              ; 10.000 ns       ; SR1    ; MCLK  ;
+; N/A   ; None              ; 10.000 ns       ; SR0    ; MCLK  ;
+; N/A   ; None              ; 10.000 ns       ; EXTREF ; MCLK  ;
+; N/A   ; None              ; 10.000 ns       ; D0     ; MCLK  ;
+; N/A   ; None              ; 10.000 ns       ; D2     ; CAL   ;
+; N/A   ; None              ; 10.000 ns       ; D2     ; VAL   ;
+; N/A   ; None              ; 10.000 ns       ; SCLK   ; SCLK1 ;
+; N/A   ; None              ; 10.000 ns       ; SDATA1 ; SDATA ;
+; N/A   ; None              ; 10.000 ns       ; D1     ; SDATA ;
+; N/A   ; None              ; 10.000 ns       ; SR1    ; osc2  ;
+; N/A   ; None              ; 10.000 ns       ; D0     ; osc2  ;
+; N/A   ; None              ; 10.000 ns       ; SR1    ; osc1  ;
+; N/A   ; None              ; 10.000 ns       ; D0     ; osc1  ;
+; N/A   ; None              ; 10.000 ns       ; LRCK   ; Q6    ;
++-------+-------------------+-----------------+--------+-------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus II Timing Analyzer
+    Info: Version 4.2 Build 178 01/19/2005 Service Pack 1 SJ Web Edition
+    Info: Processing started: Tue Mar 15 09:26:41 2005
+Info: Command: quartus_tan --import_settings_files=off --export_settings_files=off D8203 -c D8203
+Info: Started post-fitting delay annotation
+Info: Delay annotation completed successfully
+Warning: Found pins functioning as undefined clocks and/or memory enables
+    Info: Assuming node "25M576" is an undefined clock
+    Info: Assuming node "SR1" is an undefined clock
+    Info: Assuming node "SR0" is an undefined clock
+    Info: Assuming node "33M" is an undefined clock
+    Info: Assuming node "EXTREF" is an undefined clock
+    Info: Assuming node "D0" is an undefined clock
+Warning: Found 11 node(s) in clock paths which may be acting as ripple and/or gated clocks -- node(s) analyzed as buffer(s) resulting in clock skew
+    Info: Detected gated clock "163~177" as buffer
+    Info: Detected gated clock "163~176" as buffer
+    Info: Detected gated clock "163~175" as buffer
+    Info: Detected gated clock "163~174" as buffer
+    Info: Detected gated clock "163~173" as buffer
+    Info: Detected gated clock "157~5" as buffer
+    Info: Detected gated clock "157~4" as buffer
+    Info: Detected gated clock "157~3" as buffer
+    Info: Detected gated clock "157~2" as buffer
+    Info: Detected ripple clock "lpm_counter:156|dffs[1]" as buffer
+    Info: Detected ripple clock "149" as buffer
+Info: Clock "25M576" has Internal fmax of 66.67 MHz between source register "65" and destination register "65" (period= 15.0 ns)
+    Info: + Longest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: - Smallest clock skew is -5.000 ns
+        Info: + Shortest clock path from clock "25M576" to destination register is 19.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_31; Fanout = 2; CLK Node = '25M576'
+            Info: 2: + IC(1.000 ns) + CELL(7.000 ns) = 8.500 ns; Loc. = LC7; Fanout = 3; REG Node = '149'
+            Info: 3: + IC(1.000 ns) + CELL(5.000 ns) = 14.500 ns; Loc. = SEXP7; Fanout = 1; COMB Node = '163~174'
+            Info: 4: + IC(0.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 17.500 ns ( 89.74 % )
+            Info: Total interconnect delay = 2.000 ns ( 10.26 % )
+        Info: - Longest clock path from clock "25M576" to source register is 24.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_31; Fanout = 2; CLK Node = '25M576'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP4; Fanout = 2; COMB Node = '157~5'
+            Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+            Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+            Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 22.500 ns ( 91.84 % )
+            Info: Total interconnect delay = 2.000 ns ( 8.16 % )
+    Info: + Micro clock to output delay of source is 2.000 ns
+    Info: + Micro setup delay of destination is 2.000 ns
+Info: Clock "SR1" has Internal fmax of 43.48 MHz between source register "65" and destination register "65" (period= 23.0 ns)
+    Info: + Longest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: - Smallest clock skew is -13.000 ns
+        Info: + Shortest clock path from clock "SR1" to destination register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.500 ns) = 1.500 ns; Loc. = PIN_2; Fanout = 12; CLK Node = 'SR1'
+            Info: 2: + IC(0.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP7; Fanout = 1; COMB Node = '163~174'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 11.500 ns ( 100.00 % )
+        Info: - Longest clock path from clock "SR1" to source register is 24.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.500 ns) = 1.500 ns; Loc. = PIN_2; Fanout = 12; CLK Node = 'SR1'
+            Info: 2: + IC(0.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP1; Fanout = 2; COMB Node = '157~2'
+            Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+            Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+            Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 23.500 ns ( 95.92 % )
+            Info: Total interconnect delay = 1.000 ns ( 4.08 % )
+    Info: + Micro clock to output delay of source is 2.000 ns
+    Info: + Micro setup delay of destination is 2.000 ns
+Info: Clock "SR0" has Internal fmax of 43.48 MHz between source register "65" and destination register "65" (period= 23.0 ns)
+    Info: + Longest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: - Smallest clock skew is -13.000 ns
+        Info: + Shortest clock path from clock "SR0" to destination register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_29; Fanout = 8; CLK Node = 'SR0'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP7; Fanout = 1; COMB Node = '163~174'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 10.500 ns ( 91.30 % )
+            Info: Total interconnect delay = 1.000 ns ( 8.70 % )
+        Info: - Longest clock path from clock "SR0" to source register is 24.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_29; Fanout = 8; CLK Node = 'SR0'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP1; Fanout = 2; COMB Node = '157~2'
+            Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+            Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+            Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 22.500 ns ( 91.84 % )
+            Info: Total interconnect delay = 2.000 ns ( 8.16 % )
+    Info: + Micro clock to output delay of source is 2.000 ns
+    Info: + Micro setup delay of destination is 2.000 ns
+Info: Clock "33M" has Internal fmax of 100.0 MHz between source register "65" and destination register "65" (period= 10.0 ns)
+    Info: + Longest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "33M" to destination register is 24.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_41; Fanout = 1; CLK Node = '33M'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP2; Fanout = 2; COMB Node = '157~3'
+            Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+            Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+            Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 22.500 ns ( 91.84 % )
+            Info: Total interconnect delay = 2.000 ns ( 8.16 % )
+        Info: - Longest clock path from clock "33M" to source register is 24.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_41; Fanout = 1; CLK Node = '33M'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP2; Fanout = 2; COMB Node = '157~3'
+            Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+            Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+            Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 22.500 ns ( 91.84 % )
+            Info: Total interconnect delay = 2.000 ns ( 8.16 % )
+    Info: + Micro clock to output delay of source is 2.000 ns
+    Info: + Micro setup delay of destination is 2.000 ns
+Info: Clock "EXTREF" has Internal fmax of 100.0 MHz between source register "65" and destination register "65" (period= 10.0 ns)
+    Info: + Longest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "EXTREF" to destination register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_40; Fanout = 2; CLK Node = 'EXTREF'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP5; Fanout = 1; COMB Node = '163~173'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 10.500 ns ( 91.30 % )
+            Info: Total interconnect delay = 1.000 ns ( 8.70 % )
+        Info: - Longest clock path from clock "EXTREF" to source register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_40; Fanout = 2; CLK Node = 'EXTREF'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP5; Fanout = 1; COMB Node = '163~173'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 10.500 ns ( 91.30 % )
+            Info: Total interconnect delay = 1.000 ns ( 8.70 % )
+    Info: + Micro clock to output delay of source is 2.000 ns
+    Info: + Micro setup delay of destination is 2.000 ns
+Info: Clock "D0" has Internal fmax of 100.0 MHz between source register "65" and destination register "65" (period= 10.0 ns)
+    Info: + Longest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: - Smallest clock skew is 0.000 ns
+        Info: + Shortest clock path from clock "D0" to destination register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_34; Fanout = 11; CLK Node = 'D0'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP5; Fanout = 1; COMB Node = '163~173'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 10.500 ns ( 91.30 % )
+            Info: Total interconnect delay = 1.000 ns ( 8.70 % )
+        Info: - Longest clock path from clock "D0" to source register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_34; Fanout = 11; CLK Node = 'D0'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP5; Fanout = 1; COMB Node = '163~173'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 10.500 ns ( 91.30 % )
+            Info: Total interconnect delay = 1.000 ns ( 8.70 % )
+    Info: + Micro clock to output delay of source is 2.000 ns
+    Info: + Micro setup delay of destination is 2.000 ns
+Warning: Circuit may not operate. Detected 1 non-operational path(s) clocked by clock "SR1" with clock skew larger than data delay. See Compilation Report for details.
+Info: Found hold time violation between source  pin or register "65" and destination pin or register "65" for clock "SR1" (Hold time is 8.0 ns)
+    Info: + Largest clock skew is 13.000 ns
+        Info: + Longest clock path from clock "SR1" to destination register is 24.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.500 ns) = 1.500 ns; Loc. = PIN_2; Fanout = 12; CLK Node = 'SR1'
+            Info: 2: + IC(0.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP1; Fanout = 2; COMB Node = '157~2'
+            Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+            Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+            Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 23.500 ns ( 95.92 % )
+            Info: Total interconnect delay = 1.000 ns ( 4.08 % )
+        Info: - Shortest clock path from clock "SR1" to source register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(1.500 ns) = 1.500 ns; Loc. = PIN_2; Fanout = 12; CLK Node = 'SR1'
+            Info: 2: + IC(0.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP7; Fanout = 1; COMB Node = '163~174'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 11.500 ns ( 100.00 % )
+    Info: - Micro clock to output delay of source is 2.000 ns
+    Info: - Shortest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: + Micro hold delay of destination is 3.000 ns
+Warning: Circuit may not operate. Detected 1 non-operational path(s) clocked by clock "SR0" with clock skew larger than data delay. See Compilation Report for details.
+Info: Found hold time violation between source  pin or register "65" and destination pin or register "65" for clock "SR0" (Hold time is 8.0 ns)
+    Info: + Largest clock skew is 13.000 ns
+        Info: + Longest clock path from clock "SR0" to destination register is 24.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_29; Fanout = 8; CLK Node = 'SR0'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP1; Fanout = 2; COMB Node = '157~2'
+            Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+            Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+            Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 22.500 ns ( 91.84 % )
+            Info: Total interconnect delay = 2.000 ns ( 8.16 % )
+        Info: - Shortest clock path from clock "SR0" to source register is 11.500 ns
+            Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_29; Fanout = 8; CLK Node = 'SR0'
+            Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP7; Fanout = 1; COMB Node = '163~174'
+            Info: 3: + IC(0.000 ns) + CELL(5.000 ns) = 11.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+            Info: Total cell delay = 10.500 ns ( 91.30 % )
+            Info: Total interconnect delay = 1.000 ns ( 8.70 % )
+    Info: - Micro clock to output delay of source is 2.000 ns
+    Info: - Shortest register to register delay is 6.000 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(6.000 ns) = 6.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 6.000 ns ( 100.00 % )
+    Info: + Micro hold delay of destination is 3.000 ns
+Info: tco from clock "33M" to destination pin "128FS" through register "65" is 28.000 ns
+    Info: + Longest clock path from clock "33M" to source register is 24.500 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.500 ns) = 0.500 ns; Loc. = PIN_41; Fanout = 1; CLK Node = '33M'
+        Info: 2: + IC(1.000 ns) + CELL(5.000 ns) = 6.500 ns; Loc. = SEXP2; Fanout = 2; COMB Node = '157~3'
+        Info: 3: + IC(0.000 ns) + CELL(7.000 ns) = 13.500 ns; Loc. = LC2; Fanout = 6; REG Node = 'lpm_counter:156|dffs[1]'
+        Info: 4: + IC(1.000 ns) + CELL(5.000 ns) = 19.500 ns; Loc. = SEXP8; Fanout = 1; COMB Node = '163~175'
+        Info: 5: + IC(0.000 ns) + CELL(5.000 ns) = 24.500 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: Total cell delay = 22.500 ns ( 91.84 % )
+        Info: Total interconnect delay = 2.000 ns ( 8.16 % )
+    Info: + Micro clock to output delay of source is 2.000 ns
+    Info: + Longest register to pin delay is 1.500 ns
+        Info: 1: + IC(0.000 ns) + CELL(0.000 ns) = 0.000 ns; Loc. = LC5; Fanout = 2; REG Node = '65'
+        Info: 2: + IC(0.000 ns) + CELL(1.500 ns) = 1.500 ns; Loc. = PIN_8; Fanout = 0; PIN Node = '128FS'
+        Info: Total cell delay = 1.500 ns ( 100.00 % )
+Info: Longest tpd from source pin "SR1" to destination pin "MCLK" is 10.000 ns
+    Info: 1: + IC(0.000 ns) + CELL(1.500 ns) = 1.500 ns; Loc. = PIN_2; Fanout = 12; CLK Node = 'SR1'
+    Info: 2: + IC(0.000 ns) + CELL(7.000 ns) = 8.500 ns; Loc. = LC11; Fanout = 1; COMB Node = '163~172'
+    Info: 3: + IC(0.000 ns) + CELL(1.500 ns) = 10.000 ns; Loc. = PIN_6; Fanout = 0; PIN Node = 'MCLK'
+    Info: Total cell delay = 10.000 ns ( 100.00 % )
+Info: Quartus II Timing Analyzer was successful. 0 errors, 4 warnings
+    Info: Processing ended: Tue Mar 15 09:26:52 2005
+    Info: Elapsed time: 00:00:13
+
+

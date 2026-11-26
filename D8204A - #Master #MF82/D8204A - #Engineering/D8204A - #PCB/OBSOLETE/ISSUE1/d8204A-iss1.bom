@@ -1,0 +1,196 @@
+P-CAD Bill of Materials                                d8204A-ISS1.sch
+
+======================================================================
+
+Count  ComponentName   RefDes          PatternName     Value          
+------ --------------- --------------- --------------- ---------------
+
+     1 79L05           REG4            TO92            79L05          
+     1 AESPULSE        T1              AESPULSE        PE-65612       
+     2 C150RAD         C27             C150R           220\35         
+                       C68                                            
+     1 CAP1206         C20             1206            .068           
+    33 CAP1206         C2              1206            0.1            
+                       C5                                             
+                       C6                                             
+                       C7                                             
+                       C8                                             
+                       C10                                            
+                       C11                                            
+                       C12                                            
+                       C13                                            
+                       C16                                            
+                       C19                                            
+                       C22                                            
+                       C23                                            
+                       C26                                            
+                       C28                                            
+                       C37                                            
+                       C41                                            
+                       C42                                            
+                       C43                                            
+                       C44                                            
+                       C53                                            
+                       C55                                            
+                       C56                                            
+                       C58                                            
+                       C59                                            
+                       C60                                            
+                       C61                                            
+                       C62                                            
+                       C63                                            
+                       C65                                            
+                       C67                                            
+                       C69                                            
+                       C70                                            
+     5 CAP1206         C18             1206            1.0u           
+                       C25                                            
+                       C29                                            
+                       C30                                            
+                       C31                                            
+     6 CAP1206         C36             1206            27p            
+                       C40                                            
+                       C52                                            
+                       C57                                            
+                       C64                                            
+                       C66                                            
+     7 CAP1206         C15             1206            220p           
+                       C32                                            
+                       C33                                            
+                       C39                                            
+                       C48                                            
+                       C49                                            
+                       C51                                            
+     7 CAP1206         C9              1206            1000p          
+                       C34                                            
+                       C35                                            
+                       C38                                            
+                       C45                                            
+                       C50                                            
+                       C54                                            
+     1 CAP1206         C17             1206            6800p          
+     1 CAP1206         C14             1206            DNI            
+     4 CAP-ACASEPOL    C1              KEMETACASE      10/10          
+                       C3                                             
+                       C4                                             
+                       C24                                            
+     7 CAPDCASEPOL     C46             DCASE           68/10          
+                       C47                                            
+                       C100                                           
+                       C101                                           
+                       C102                                           
+                       C103                                           
+                       C104                                           
+     1 CS4392SMT       U4              20PINSSOP       CS4392SMT      
+     1 CS8420          U3              S028            CS8427         
+     3 D4148SOT23      D1              SOT-23          4148           
+                       D2                                             
+                       D11                                            
+     1 DIPSW8SMT       SW2             DIP8SMT         DIPSW8SMT      
+     1 EDAC30\156      P1              EDAC30\156      D8205PCB       
+     2 EL2280C         U1              SO8             EL2280C        
+                       U2                                             
+     2 H1X3            H1              H1X3            H1X3           
+                       TERM                                           
+     1 H2X3            H13             H2X3            H2X3           
+     1 LED1206         L4              LED1206         GREEN          
+     1 LED1206         L3              LED1206         RED            
+     1 LED1206         EQ              LED1206         YELLOW         
+     1 LM317D          REG1            REG3            LM317D         
+     1 LM337D          REG3            REG3            LM337D         
+     1 LM2596          REG2            TO263S          LM2596         
+     6 NE5532SO8       U5              SO8             NE5532SO8      
+                       U6                                             
+                       U8                                             
+                       U9                                             
+                       U11                                            
+                       U12                                            
+     1 NPN-SOT-23      Q1              SOT-23          2N4401/SM      
+     1 PE-LP37         L1              LP-37           PE-53823       
+     1 PIC16F874       U25             QFP44           PIC16F874      
+     1 R400            R35             R400            10R,1/2W       
+     1 R400            L2              R400            AL05-1.0-K     
+     2 R1206           R7              1206            2K             
+                       R16                                            
+     1 R1206           R49             1206            3K             
+     6 R1206           R43             1206            3K3            
+                       R46                                            
+                       R51                                            
+                       R60                                            
+                       R63                                            
+                       R67                                            
+     5 R1206           R23             1206            4K7            
+                       R29                                            
+                       R44                                            
+                       R47                                            
+                       R64                                            
+    24 R1206           R20             1206            10K            
+                       R21                                            
+                       R27                                            
+                       R36                                            
+                       R37                                            
+                       R38                                            
+                       R39                                            
+                       R41                                            
+                       R42                                            
+                       R45                                            
+                       R50                                            
+                       R52                                            
+                       R53                                            
+                       R56                                            
+                       R58                                            
+                       R59                                            
+                       R62                                            
+                       R65                                            
+                       R66                                            
+                       R68                                            
+                       R69                                            
+                       R76                                            
+                       R78                                            
+                       R79                                            
+     2 R1206           R2              1206            10R            
+                       R25                                            
+     4 R1206           R40             1206            20K0           
+                       R54                                            
+                       R57                                            
+                       R70                                            
+     8 R1206           R48             1206            30R            
+                       R55                                            
+                       R61                                            
+                       R71                                            
+                       R72                                            
+                       R73                                            
+                       R74                                            
+                       R77                                            
+     5 R1206           R6              1206            75R            
+                       R12                                            
+                       R14                                            
+                       R15                                            
+                       R24                                            
+     5 R1206           R9              1206            110R           
+                       R10                                            
+                       R19                                            
+                       R30                                            
+                       R31                                            
+     2 R1206           R8              1206            221R           
+                       R11                                            
+     4 R1206           R13             1206            330R           
+                       R32                                            
+                       R33                                            
+                       R75                                            
+     8 R1206           R1              1206            750R           
+                       R3                                             
+                       R4                                             
+                       R5                                             
+                       R18                                            
+                       R22                                            
+                       R26                                            
+                       R28                                            
+     1 R1206           R17             1206            DNI            
+     2 RXE050SMT       F2              RXE050SMT       RXE-050/SM     
+                       F3                                             
+     1 SK33            D5              SK33            SK33           
+     1 SW1             SW1             SW1             PHA-2UEE       
+     2 TRIM1           RV1             TRIM1           10K            
+                       RV2                                            
+     1 XTAL1           X2              XTAL1           4.9152         

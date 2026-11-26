@@ -1,0 +1,6 @@
+; P-CAD 2002 PCB Version 17.00.50 [H:\D82XX\D8202\ISS5\D8202-ISS5.pcb]--Fri Mar 03 14:13:47 2006
+CompAttrModify "H3" "RefDes" "H3" "" "string" ""
+CompAttrModify "H4" "RefDes" "H4" "" "string" ""
+; P-CAD 2002 PCB Version 17.01.22 [H:\D82XX\D8202\ISS5\D8202-ISS5.pcb]--Tue Dec 04 10:04:42 2007
+CompAdd "FIDUCIAL-PNL-REF" "1" " "
+CompAdd "FIDUCIAL-PNL-REF" "2" " "

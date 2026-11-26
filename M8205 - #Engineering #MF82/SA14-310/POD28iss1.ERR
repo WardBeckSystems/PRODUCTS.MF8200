@@ -1,0 +1,30 @@
+Netlist filename: H:\POD\pod28\POD28iss1.net
+Warning: line 808
+   * Component OUT6 value mismatch between board (RFX) and netlist file (BNC1)
+Warning: line 816
+   * Component OUT4 value mismatch between board (RFX) and netlist file (BNC1)
+Warning: line 824
+   * Component OUT5 value mismatch between board (RFX) and netlist file (BNC1)
+Warning: line 832
+   * Component OUT2 value mismatch between board (RFX) and netlist file (BNC1)
+Warning: line 840
+   * Component OUT3 value mismatch between board (RFX) and netlist file (BNC1)
+Warning: line 848
+   * Component OUT1 value mismatch between board (RFX) and netlist file (BNC1)
+Warning: line 1024
+   * Component INPUT value mismatch between board (RFX) and netlist file (BNC1)
+Warning: line 1144
+   * Component ACIN value mismatch between board (PAN356) and netlist file ({Value})
+Warning: line 1152
+   * Component LED4 value mismatch between board (RED) and netlist file (GREEN)
+Warning: line 1168
+   * Component LED1 value mismatch between board (RED) and netlist file (YELLOW)
+Warning: line 1184
+   * Component LED3 value mismatch between board (RED) and netlist file (YELLOW)
+Warning: line 1192
+   * Component LED2 value mismatch between board (RED) and netlist file (YELLOW)
+SHORTED NETS:
+
+
+Net List Errors:   0
+Net List Warnings: 12

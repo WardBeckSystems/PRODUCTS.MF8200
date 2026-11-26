@@ -1,0 +1,10 @@
+Flow Status : Successful - Thu Sep 01 13:47:45 2005
+Quartus II Version : 5.0 Build 148 04/26/2005 SJ Full Version
+Revision Name : d8200_top
+Top-level Entity Name : d8200_top
+Family : MAX7000S
+Device : EPM7128STC100-15
+Timing Models : Final
+Met timing requirements : N/A
+Total macrocells : 113
+Total pins : 64

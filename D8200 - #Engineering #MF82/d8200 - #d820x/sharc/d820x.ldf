@@ -1,0 +1,72 @@
+
+ARCHITECTURE(ADSP-21061)
+
+
+SEARCH_DIR( $ADI_DSP\21k\lib )
+
+// The lib060.dlb must come before libc.dlb because libc.dlb has some 21020
+// specific code and data
+$LIBRARIES = lib060.dlb;
+
+// Libraries from the command line are included in COMMAND_LINE_OBJECTS.
+$OBJECTS = $COMMAND_LINE_OBJECTS;
+
+MEMORY
+{
+    seg_rth  { TYPE(PM RAM) START(0x00020000) END(0x000200ff) WIDTH(48) }
+    seg_pmco { TYPE(PM RAM) START(0x00020100) END(0x00020fff) WIDTH(48) }
+    seg_pmdf { TYPE(PM RAM) START(0x00021000) END(0x00021fff) WIDTH(48) }
+    seg_pmda { TYPE(PM RAM) START(0x00023000) END(0x00023fff) WIDTH(32) }
+
+    seg_dmdf { TYPE(DM RAM) START(0x00024000) END(0x00025fff) WIDTH(48) }
+    seg_dmda { TYPE(DM RAM) START(0x00027000) END(0x00027fff) WIDTH(32) }
+}
+
+
+
+PROCESSOR p0
+{
+    LINK_AGAINST( $COMMAND_LINE_LINK_AGAINST)
+    OUTPUT( $COMMAND_LINE_OUTPUT_FILE )
+
+    SECTIONS
+    {
+
+        // .text output section
+        seg_rth
+        {
+            INPUT_SECTIONS( $OBJECTS(seg_rth) $LIBRARIES(seg_rth))
+        } >seg_rth
+
+        seg_pmco
+        {
+            INPUT_SECTIONS( $OBJECTS(seg_pmco) $LIBRARIES(seg_pmco))
+        } >seg_pmco
+
+        seg_pmdf
+        {
+            INPUT_SECTIONS( $OBJECTS(seg_pmdf) $LIBRARIES(seg_pmdf))
+        } >seg_pmdf
+
+        seg_pmda
+        {
+            INPUT_SECTIONS( $OBJECTS(seg_pmda) $LIBRARIES(seg_pmda))
+        } >seg_pmda
+
+        seg_dmda
+        {
+            INPUT_SECTIONS( $OBJECTS(seg_dmda) $LIBRARIES(seg_dmda))
+        } > seg_dmda
+
+        seg_dmdf
+        {
+            INPUT_SECTIONS( $OBJECTS(seg_dmdf) $LIBRARIES(seg_dmdf))
+        } > seg_dmdf
+
+    }
+}
+
+
+
+
+

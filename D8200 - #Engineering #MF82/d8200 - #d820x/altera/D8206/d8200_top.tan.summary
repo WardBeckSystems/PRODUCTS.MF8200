@@ -1,0 +1,186 @@
+--------------------------------------------------------------------------------------
+Timing Analyzer Summary
+--------------------------------------------------------------------------------------
+
+Type           : Worst-case tsu
+Slack          : N/A
+Required Time  : None
+Actual Time    : 11.000 ns
+From           : s[13]
+To             : d8200_interface:220|lpm_shiftreg:6|dffs[5]
+From Clock     : 
+To Clock       : SER_CLK
+Failed Paths   : 0
+
+Type           : Worst-case tco
+Slack          : N/A
+Required Time  : None
+Actual Time    : 58.000 ns
+From           : d8200_interface:220|30
+To             : RXDATA_SPORT1
+From Clock     : SER_A0
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case tpd
+Slack          : N/A
+Required Time  : None
+Actual Time    : 15.000 ns
+From           : FLAG3
+To             : SPARE_OUT
+From Clock     : 
+To Clock       : 
+Failed Paths   : 0
+
+Type           : Worst-case th
+Slack          : N/A
+Required Time  : None
+Actual Time    : 38.000 ns
+From           : TXDATA_SPORT1
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[0]
+From Clock     : 
+To Clock       : SER_A0
+Failed Paths   : 0
+
+Type           : Clock Setup: 'input_clk'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 16.13 MHz ( period = 62.000 ns )
+From           : d8200_interface:220|lpm_ff:4|dffs[0]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[0]
+From Clock     : input_clk
+To Clock       : input_clk
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 22.73 MHz ( period = 44.000 ns )
+From           : d8200_interface:220|lpm_ff:4|dffs[0]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[0]
+From Clock     : RMCK1
+To Clock       : RMCK1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'RMCK2'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 22.73 MHz ( period = 44.000 ns )
+From           : d8200_interface:220|lpm_ff:4|dffs[0]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[0]
+From Clock     : RMCK2
+To Clock       : RMCK2
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SER_A1'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 22.73 MHz ( period = 44.000 ns )
+From           : d8200_interface:220|lpm_ff:4|dffs[0]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[0]
+From Clock     : SER_A1
+To Clock       : SER_A1
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SER_CS'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 22.73 MHz ( period = 44.000 ns )
+From           : d8200_interface:220|lpm_ff:4|dffs[0]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[0]
+From Clock     : SER_CS
+To Clock       : SER_CS
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SER_A0'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 22.73 MHz ( period = 44.000 ns )
+From           : d8200_interface:220|lpm_ff:4|dffs[0]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[0]
+From Clock     : SER_A0
+To Clock       : SER_A0
+Failed Paths   : 0
+
+Type           : Clock Setup: 'SER_CLK'
+Slack          : N/A
+Required Time  : None
+Actual Time    : 38.46 MHz ( period = 26.000 ns )
+From           : d8200_interface:220|lpm_shiftreg:6|dffs[7]
+To             : d8200_interface:220|15
+From Clock     : SER_CLK
+To Clock       : SER_CLK
+Failed Paths   : 0
+
+Type           : Clock Hold: 'input_clk'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : d8200_counter:227|lpm_ff:52|dffs[6]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[7]
+From Clock     : input_clk
+To Clock       : input_clk
+Failed Paths   : 129
+
+Type           : Clock Hold: 'SER_A0'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : d8200_counter:227|lpm_ff:52|dffs[6]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[7]
+From Clock     : SER_A0
+To Clock       : SER_A0
+Failed Paths   : 9
+
+Type           : Clock Hold: 'SER_CS'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : d8200_counter:227|lpm_ff:52|dffs[6]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[7]
+From Clock     : SER_CS
+To Clock       : SER_CS
+Failed Paths   : 9
+
+Type           : Clock Hold: 'SER_A1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : d8200_counter:227|lpm_ff:52|dffs[6]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[7]
+From Clock     : SER_A1
+To Clock       : SER_A1
+Failed Paths   : 9
+
+Type           : Clock Hold: 'RMCK2'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : d8200_counter:227|lpm_ff:52|dffs[6]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[7]
+From Clock     : RMCK2
+To Clock       : RMCK2
+Failed Paths   : 9
+
+Type           : Clock Hold: 'RMCK1'
+Slack          : Not operational: Clock Skew > Data Delay
+Required Time  : None
+Actual Time    : N/A
+From           : d8200_counter:227|lpm_ff:52|dffs[6]
+To             : d8200_interface:220|lpm_shiftreg:25|dffs[7]
+From Clock     : RMCK1
+To Clock       : RMCK1
+Failed Paths   : 9
+
+Type           : Total number of failed paths
+Slack          : 
+Required Time  : 
+Actual Time    : 
+From           : 
+To             : 
+From Clock     : 
+To Clock       : 
+Failed Paths   : 174
+
+--------------------------------------------------------------------------------------
+

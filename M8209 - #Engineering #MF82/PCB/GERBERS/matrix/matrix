@@ -1,0 +1,138 @@
+STEP {
+    COL=1
+    NAME=pcbdata
+}
+
+
+LAYER {
+    ROW=1
+    CONTEXT=MISC
+    TYPE=DOCUMENT
+    NAME=top_assy
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=2
+    CONTEXT=BOARD
+    TYPE=SILK_SCREEN
+    NAME=top_silk
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=3
+    CONTEXT=BOARD
+    TYPE=SOLDER_PASTE
+    NAME=top_paste
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=4
+    CONTEXT=BOARD
+    TYPE=SOLDER_MASK
+    NAME=top_mask
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=5
+    CONTEXT=BOARD
+    TYPE=SIGNAL
+    NAME=top
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=6
+    CONTEXT=BOARD
+    TYPE=SIGNAL
+    NAME=bottom
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=7
+    CONTEXT=BOARD
+    TYPE=SOLDER_MASK
+    NAME=bot_mask
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=8
+    CONTEXT=MISC
+    TYPE=DOCUMENT
+    NAME=board
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=
+    END_NAME=
+}
+
+
+LAYER {
+    ROW=9
+    CONTEXT=BOARD
+    TYPE=DRILL
+    NAME=top_to_bottom_plated
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=top
+    END_NAME=bottom
+}
+
+
+LAYER {
+    ROW=10
+    CONTEXT=BOARD
+    TYPE=DRILL
+    NAME=top_to_bottom_nonplated
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=top
+    END_NAME=bottom
+}
+
+
+LAYER {
+    ROW=11
+    CONTEXT=BOARD
+    TYPE=DRILL
+    NAME=top_to_bottom_all
+    OLD_NAME=
+    POLARITY=POSITIVE
+    START_NAME=top
+    END_NAME=bottom
+}
+
+

@@ -1,0 +1,357 @@
+MPASM 01.40 Released         8203V1X7.ASM   8-11-1998  14:27:00         PAGE  1
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00001         ERRORLEVEL -302
+                    00002 ;********************************************************
+                    00003 ;      D8203V1.xx AES\EBU Analog to Digital Converter
+                    00004 ;       NOTE : This program has a two calibration setup-
+                    00005 ;********************************************************
+                    00006         LIST    P=16C5X,R=DEC
+                    00007         #INCLUDE "P16C5X.INC"
+                    00001         LIST
+                    00002 ; P16C5X.INC  Standard Header File, Version 3.30    Microchip Technology, Inc.
+                    00224         LIST
+                    00008 
+  00000000          00009 E1              EQU     0X00
+  00000001          00010 D0              EQU     0X01
+  00000002          00011 D1              EQU     0X02
+  00000003          00012 D2              EQU     0X03
+  00000006          00013 CAL             EQU     0X06
+  00000005          00014 INT_R           EQU     0X05
+  00000004          00015 EXT_L           EQU     0X04
+  00000007          00016 E0              EQU     0X07
+  00000000          00017 SEL             EQU     0X00
+  00000002          00018 PDN             EQU     0X02
+  00000003          00019 E2              EQU     0X03
+  0000000A          00020 BOUNCE_NUM      EQU     0X0A
+  00000000          00021 INT_SET         EQU     0X00
+  00000001          00022 EXT_SET         EQU     0X01
+  00000002          00023 INIT_SET        EQU     0X02
+                    00024 
+                    00025 
+                    00026 ;********************************************************
+0007                00027         ORG 07H         
+0007                00028 DELAY1          RES     1       
+0008                00029 DELAY2          RES     1
+0009                00030 DELAY3          RES     1
+000A                00031 BOUNCE_COUNT    RES     1
+000B                00032 FLAG1           RES     1
+                    00033 ;*************  INTERRUPTS  *************************
+0004                00034         ORG 4H
+Warning[207]: Found label after column 1. (RETFIE)
+0004                00035         RETFIE
+                    00036 
+                    00037 ;***************  RESET  ****************************
+01FF                00038         ORG     0X1FF
+01FF 0A10           00039         GOTO    RESET
+0000                00040         ORG     0
+0000 0A10           00041         GOTO    RESET
+0010                00042         ORG     0X10
+0010 0A11           00043 RESET   GOTO    INIT
+                    00044 
+                    00045 ;************** INIT  ******************************
+0011 0C81           00046 INIT    MOVLW   B'10000001'
+0012 0006           00047         TRIS    PORTB
+0013 0C08           00048         MOVLW   B'00001000'
+0014 0005           00049         TRIS    PORTA
+MPASM 01.40 Released         8203V1X7.ASM   8-11-1998  14:27:00         PAGE  2
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0015 0C20           00050         MOVLW   0X20            ;Set Initial Delay
+0016 0029           00051         MOVWF   DELAY3
+0017 006B           00052         CLRF    FLAG1
+0018 0065           00053         CLRF    PORTA
+0019 0545           00054         BSF     PORTA,PDN
+001A 074B           00055 INIT2   BTFSS   FLAG1,INIT_SET
+001B 0066           00056         CLRF    PORTB
+001C 0405           00057         BCF     PORTA,SEL
+001D 0446           00058         BCF     PORTB,D1
+001E 0466           00059         BCF     PORTB,D2
+001F 05C6           00060         BSF     PORTB,CAL       ; Turn on CAL light
+0020 0951           00061         CALL    DELVIS1
+0021 0951           00062         CALL    DELVIS1
+0022 0951           00063         CALL    DELVIS1
+0023 0951           00064         CALL    DELVIS1
+0024 0951           00065         CALL    DELVIS1
+0025 0951           00066         CALL    DELVIS1
+0026 0951           00067         CALL    DELVIS1
+0027 0951           00068         CALL    DELVIS1
+0028 0951           00069         CALL    DELVIS1
+0029 0951           00070         CALL    DELVIS1
+002A 0486           00071         BCF     PORTB,EXT_L
+002B 04A6           00072         BCF     PORTB,INT_R
+002C 0445           00073         BCF     PORTA,PDN
+002D 0505           00074         BSF     PORTA,SEL
+002E 07E6           00075         BTFSS   PORTB,E0
+002F 0945           00076         CALL    LOCKED
+0030 0706           00077         BTFSS   PORTB,E1
+0031 0945           00078         CALL    LOCKED
+0032 0765           00079         BTFSS   PORTA,E2
+0033 0945           00080         CALL    LOCKED
+0034 0786           00081         BTFSS   PORTB,EXT_L
+0035 05A6           00082         BSF     PORTB,INT_R
+0036 0786           00083         BTFSS   PORTB,EXT_L
+0037 0426           00084         BCF     PORTB,D0
+0038 096A           00085         CALL    DELVIS3
+0039 0566           00086         BSF     PORTB,D2
+003A 0955           00087         CALL    DELVIS2
+003B 0466           00088         BCF     PORTB,D2
+003C 04C6           00089         BCF     PORTB,CAL
+003D 0405           00090         BCF     PORTA,SEL
+003E 0546           00091         BSF     PORTB,D1
+003F 0C1C           00092         MOVLW   0X1C
+0040 0029           00093         MOVWF   DELAY3
+0041 064B           00094         BTFSC   FLAG1,INIT_SET
+0042 0A82           00095         GOTO    MAIN
+0043 054B           00096         BSF     FLAG1,INIT_SET
+0044 0A1A           00097         GOTO    INIT2
+                    00098 
+0045 04A6           00099 LOCKED  BCF     PORTB,INT_R
+0046 0526           00100         BSF     PORTB,D0
+0047 0586           00101         BSF     PORTB,EXT_L
+0048 0800           00102         RETURN
+MPASM 01.40 Released         8203V1X7.ASM   8-11-1998  14:27:00         PAGE  3
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00103 ;************** INIT  ******************************
+0049                00104 RE_INIT 
+0049 0C81           00105         MOVLW   B'10000001'
+004A 0006           00106         TRIS    PORTB
+004B 0C08           00107         MOVLW   B'00001000'
+004C 0005           00108         TRIS    PORTA
+004D 0004           00109         CLRWDT
+004E 0C10           00110         MOVLW   0X10
+004F 0029           00111         MOVWF   DELAY3
+0050 0800           00112         RETURN
+                    00113 
+                    00114 ;************** DELAY ROUTINES *********************
+                    00115 
+                    00116 ;******* DELAY2 = 1 will give 1.2 msec delay *******
+0051 0C30           00117 DELVIS1         MOVLW   0X30
+0052 0028           00118                 MOVWF   DELAY2
+0053 09A6           00119                 CALL    DELAY
+0054 0800           00120                 RETLW   0
+                    00121 
+                    00122 ;********* ??? SEC Delay ***********
+0055 0C04           00123 DELVIS2         MOVLW   0X04            ; 0x08 gives good consistent levels
+0056 0029           00124                 MOVWF   DELAY3
+0057 0405           00125 BIG_LP          BCF     PORTA,SEL
+0058 0C70           00126                 MOVLW   0X70
+0059 0028           00127                 MOVWF   DELAY2
+005A 09A6           00128                 CALL    DELAY
+005B 0505           00129                 BSF     PORTA,SEL
+005C 07E6           00130                 BTFSS   PORTB,E0
+005D 0A65           00131                 GOTO    CHECK_LOCK
+005E 0706           00132                 BTFSS   PORTB,E1
+005F 0A65           00133                 GOTO    CHECK_LOCK
+0060 0765           00134                 BTFSS   PORTA,E2
+0061 0A65           00135                 GOTO    CHECK_LOCK
+0062 07A6           00136                 BTFSS   PORTB,INT_R
+0063 0A7D           00137                 GOTO    CHECK_RESET
+0064 0A67           00138                 GOTO    CONT_DELVIS
+0065 06A6           00139 CHECK_LOCK      BTFSC   PORTB,INT_R
+0066 0A7D           00140                 GOTO    CHECK_RESET
+0067 02E9           00141 CONT_DELVIS     DECFSZ  DELAY3,1
+0068 0A57           00142                 GOTO    BIG_LP
+0069 0800           00143                 RETLW   0
+                    00144  
+                    00145 ;********* 3 SEC Delay ***********
+006A 0405           00146 DELVIS3         BCF     PORTA,SEL
+006B 0CFF           00147                 MOVLW   0XFF
+006C 0028           00148                 MOVWF   DELAY2
+006D 09A6           00149                 CALL    DELAY
+006E 0505           00150                 BSF     PORTA,SEL
+006F 07E6           00151                 BTFSS   PORTB,E0
+0070 0A78           00152                 GOTO    CHECK_LOCK1
+0071 0706           00153                 BTFSS   PORTB,E1
+0072 0A78           00154                 GOTO    CHECK_LOCK1
+0073 0765           00155                 BTFSS   PORTA,E2
+MPASM 01.40 Released         8203V1X7.ASM   8-11-1998  14:27:00         PAGE  4
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+0074 0A78           00156                 GOTO    CHECK_LOCK1
+0075 07A6           00157                 BTFSS   PORTB,INT_R
+0076 0A7D           00158                 GOTO    CHECK_RESET
+0077 0A7A           00159                 GOTO    CONT_DELVIS1
+0078 06A6           00160 CHECK_LOCK1     BTFSC   PORTB,INT_R
+0079 0A7D           00161                 GOTO    CHECK_RESET
+007A 02E9           00162 CONT_DELVIS1    DECFSZ  DELAY3,1
+007B 0A6A           00163                 GOTO    DELVIS3
+007C 0800           00164                 RETLW   0
+007D 074B           00165 CHECK_RESET     BTFSS   FLAG1,INIT_SET
+007E 0A10           00166                 GOTO    RESET
+007F 0C10           00167                 MOVLW   0X10
+0080 0029           00168                 MOVWF   DELAY3
+0081 0A1A           00169                 GOTO    INIT2
+                    00170 ;**************  MAIN  ******************************
+                    00171 ;READ ERROR FLAGS CHECK FOR LOCK
+                    00172 ;****************************************************
+0082 0949           00173 MAIN            CALL    RE_INIT
+0083 0405           00174                 BCF     PORTA,SEL
+0084 0951           00175                 CALL    DELVIS1
+0085 0505           00176                 BSF     PORTA,SEL
+0086 07E6           00177                 BTFSS   PORTB,E0
+0087 0A98           00178                 GOTO    LOCK_DEBOUNCE
+0088 0706           00179                 BTFSS   PORTB,E1
+0089 0A98           00180                 GOTO    LOCK_DEBOUNCE
+008A 0765           00181                 BTFSS   PORTA,E2
+008B 0A98           00182                 GOTO    LOCK_DEBOUNCE
+008C 070B           00183                 BTFSS   FLAG1,INT_SET
+008D 0A95           00184                 GOTO    RESET_INT
+008E 02EA           00185                 DECFSZ  BOUNCE_COUNT,1
+008F 0A82           00186                 GOTO    MAIN
+0090 0686           00187                 BTFSC   PORTB,EXT_L
+0091 0A1A           00188                 GOTO    INIT2
+0092 05A6           00189                 BSF     PORTB,INT_R
+0093 0486           00190                 BCF     PORTB,EXT_L
+0094 0426           00191                 BCF     PORTB,D0
+0095 050B           00192 RESET_INT       BSF     FLAG1,INT_SET
+0096 042B           00193                 BCF     FLAG1,EXT_SET
+0097 0AA3           00194                 GOTO    RESET_BOUNCE
+0098 072B           00195 LOCK_DEBOUNCE   BTFSS   FLAG1,EXT_SET
+0099 0AA1           00196                 GOTO    RESET_EXT
+009A 02EA           00197                 DECFSZ  BOUNCE_COUNT,1
+009B 0A82           00198                 GOTO    MAIN
+009C 06A6           00199                 BTFSC   PORTB,INT_R
+009D 0A1A           00200                 GOTO    INIT2
+009E 04A6           00201                 BCF     PORTB,INT_R
+009F 0586           00202                 BSF     PORTB,EXT_L
+00A0 0526           00203                 BSF     PORTB,D0
+00A1 052B           00204 RESET_EXT       BSF     FLAG1,EXT_SET
+00A2 040B           00205                 BCF     FLAG1,INT_SET
+00A3 0C0A           00206 RESET_BOUNCE    MOVLW   BOUNCE_NUM
+00A4 002A           00207                 MOVWF   BOUNCE_COUNT
+00A5 0A82           00208                 GOTO    MAIN
+MPASM 01.40 Released         8203V1X7.ASM   8-11-1998  14:27:00         PAGE  5
+
+
+LOC  OBJECT CODE     LINE SOURCE TEXT
+  VALUE
+
+                    00209 ;****************  DELAY ROUTINE *********************
+                    00210 ; INIT DELAY 2 BEFORE ENTERING
+                    00211 ; DELAY=:: DELAY1(255*1/1.53MHZ*2 * DELAY2)
+                    00212 ; DELAY2 = 15 FOR RELAY PULSE(5mS)
+                    00213 ; DELAY2 = 255 4 TIMES FOR VISIBLE DELAY 
+                    00214 ;*****************************************************
+00A6 0CFF           00215 DELAY   MOVLW 0XFF
+00A7 0027           00216 DEL1    MOVWF DELAY1
+00A8 0004           00217 DEC1    CLRWDT
+00A9 02E7           00218         DECFSZ DELAY1,F
+00AA 0AA8           00219         GOTO DEC1
+00AB 02E8           00220         DECFSZ DELAY2,F
+00AC 0AA7           00221         GOTO DEL1
+00AD 0800           00222         RETURN
+                    00223 
+                    00224         END
+MPASM 01.40 Released         8203V1X7.ASM   8-11-1998  14:27:00         PAGE  6
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+BIG_LP                            00000057
+BOUNCE_COUNT                      0000000A
+BOUNCE_NUM                        0000000A
+C                                 00000000
+CAL                               00000006
+CHECK_LOCK                        00000065
+CHECK_LOCK1                       00000078
+CHECK_RESET                       0000007D
+CONT_DELVIS                       00000067
+CONT_DELVIS1                      0000007A
+D0                                00000001
+D1                                00000002
+D2                                00000003
+DC                                00000001
+DEC1                              000000A8
+DEL1                              000000A7
+DELAY                             000000A6
+DELAY1                            00000007
+DELAY2                            00000008
+DELAY3                            00000009
+DELVIS1                           00000051
+DELVIS2                           00000055
+DELVIS3                           0000006A
+E0                                00000007
+E1                                00000000
+E2                                00000003
+EXT_L                             00000004
+EXT_SET                           00000001
+F                                 00000001
+FLAG1                             0000000B
+FSR                               00000004
+INDF                              00000000
+INIT                              00000011
+INIT2                             0000001A
+INIT_SET                          00000002
+INT_R                             00000005
+INT_SET                           00000000
+LOCKED                            00000045
+LOCK_DEBOUNCE                     00000098
+MAIN                              00000082
+NOT_PD                            00000003
+NOT_TO                            00000004
+PA0                               00000005
+PA1                               00000006
+PA2                               00000007
+PCL                               00000002
+PDN                               00000002
+PORTA                             00000005
+PORTB                             00000006
+PS0                               00000000
+PS1                               00000001
+PS2                               00000002
+PSA                               00000003
+MPASM 01.40 Released         8203V1X7.ASM   8-11-1998  14:27:00         PAGE  7
+
+
+SYMBOL TABLE
+  LABEL                             VALUE 
+
+RESET                             00000010
+RESET_BOUNCE                      000000A3
+RESET_EXT                         000000A1
+RESET_INT                         00000095
+RETFIE                            00000004
+RE_INIT                           00000049
+SEL                               00000000
+STATUS                            00000003
+T0CS                              00000005
+T0SE                              00000004
+TMR0                              00000001
+W                                 00000000
+Z                                 00000002
+__16C5X                           00000001
+
+
+MEMORY USAGE MAP ('X' = Used,  '-' = Unused)
+
+0000 : X--------------- XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0040 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX
+0080 : XXXXXXXXXXXXXXXX XXXXXXXXXXXXXXXX XXXXXXXXXXXXXX-- ----------------
+01C0 : ---------------- ---------------- ---------------- ---------------X
+
+All other memory blocks unused.
+
+Program Memory Words Used:   160
+Program Memory Words Free:  1888
+
+
+Errors   :     0
+Warnings :     1 reported,     0 suppressed
+Messages :     0 reported,     0 suppressed
+
+

@@ -1,0 +1,110 @@
+P-CAD Aperture Definitions and Assignments              m8209_ISS1.pcb
+
+======================================================================
+
+Units used = mil
+
+
+                              Definitions
+------------------------------------------------------------------------
+
+DCode Shape           DimX    DimY    Diame Type            Angle OffsetX OffsetY
+----- --------------- ------- ------- ----- --------------- ----- ------- -------
+
+D010  Ellipse            10.0    10.0   0.0 Draw              0.0     0.0     0.0
+D011  Ellipse            12.0    12.0   0.0 Draw              0.0     0.0     0.0
+D012  Ellipse            14.0    14.0   0.0 Draw              0.0     0.0     0.0
+D013  Ellipse            15.0    15.0   0.0 Draw              0.0     0.0     0.0
+D014  Ellipse            24.0    24.0   0.0 Draw              0.0     0.0     0.0
+D015  Ellipse            60.0    60.0   0.0 Draw              0.0     0.0     0.0
+D016  Ellipse             8.0     8.0   0.0 Draw              0.0     0.0     0.0
+D017  Ellipse           110.0   110.0   0.0 Flash             0.0     0.0     0.0
+D018  Ellipse           215.0   215.0   0.0 Flash             0.0     0.0     0.0
+D019  Ellipse            44.0    44.0   0.0 Flash             0.0     0.0     0.0
+D020  Ellipse            59.0    59.0   0.0 Flash             0.0     0.0     0.0
+D021  Ellipse            60.0    60.0   0.0 Flash             0.0     0.0     0.0
+D022  Ellipse            64.0    64.0   0.0 Flash             0.0     0.0     0.0
+D023  Ellipse           100.0    74.0   0.0 Flash             0.0     0.0     0.0
+D024  Ellipse            74.0    74.0   0.0 Flash             0.0     0.0     0.0
+D025  Ellipse            75.0    75.0   0.0 Flash             0.0     0.0     0.0
+D026  Ellipse            79.0    79.0   0.0 Flash             0.0     0.0     0.0
+D027  Ellipse            80.0    80.0   0.0 Flash             0.0     0.0     0.0
+D028  Ellipse           115.0    89.0   0.0 Flash             0.0     0.0     0.0
+D029  Ellipse            89.0    89.0   0.0 Flash             0.0     0.0     0.0
+D030  Ellipse            95.0    95.0   0.0 Flash             0.0     0.0     0.0
+D031  Mounting Hole     200.0   200.0   0.0 Flash             0.0     0.0     0.0
+D032  Mounting Hole      95.0    95.0   0.0 Flash             0.0     0.0     0.0
+D033  Rounded Rectang   515.0   107.0   0.0 Flash             0.0     0.0     0.0
+D034  Rounded Rectang   500.0    92.0   0.0 Flash             0.0     0.0     0.0
+D035  Rectangle          60.0    60.0   0.0 Flash             0.0     0.0     0.0
+D036  Rectangle          74.0    74.0   0.0 Flash             0.0     0.0     0.0
+D037  Rectangle          75.0    75.0   0.0 Flash             0.0     0.0     0.0
+D038  Rectangle          80.0    80.0   0.0 Flash             0.0     0.0     0.0
+D039  Rectangle          89.0    89.0   0.0 Flash             0.0     0.0     0.0
+D040  Rectangle          95.0    95.0   0.0 Flash             0.0     0.0     0.0
+D041  Ellipse            40.0    40.0   0.0 Flash             0.0     0.0     0.0
+D042  Ellipse            50.0    50.0   0.0 Flash             0.0     0.0     0.0
+D043  Ellipse            55.0    55.0   0.0 Flash             0.0     0.0     0.0
+D044  Ellipse            65.0    65.0   0.0 Flash             0.0     0.0     0.0
+D045  Ellipse             5.0     5.0   0.0 Draw              0.0     0.0     0.0
+
+                              Assignments
+------------------------------------------------------------------------
+Shape           DimX    DimY    Diame Angle OffsetX OffsetY DCode
+--------------- ------- ------- ----- ----- ------- ------- -----
+LINE               10.0                                     D010 
+LINE               12.0                                     D011 
+LINE               14.0                                     D012 
+LINE               15.0                                     D013 
+LINE               24.0                                     D014 
+LINE                5.0                                     D045 
+LINE               60.0                                     D015 
+LINE                8.0                                     D016 
+PAD Ellipse        75.0    75.0  38.0 180.0     0.0     0.0 D025 
+PAD Ellipse        75.0    75.0  38.0 270.0     0.0     0.0 D025 
+PAD Ellipse        75.0    75.0  38.0  90.0     0.0     0.0 D025 
+PAD Ellipse        79.0    79.0  38.0 270.0     0.0     0.0 D026 
+PAD Ellipse        80.0    80.0  50.0   0.0     0.0     0.0 D027 
+PAD Ellipse        80.0    80.0  50.0 270.0     0.0     0.0 D027 
+PAD Ellipse        80.0    80.0  50.0  90.0     0.0     0.0 D027 
+PAD Ellipse        89.0   115.0  40.0 270.0     0.0     0.0 D028 
+PAD Ellipse        89.0   115.0  40.0  90.0     0.0     0.0 D028 
+PAD Ellipse        89.0    89.0  38.0 270.0     0.0     0.0 D029 
+PAD Ellipse        95.0    95.0  50.0   0.0     0.0     0.0 D030 
+PAD Ellipse        95.0    95.0  50.0 270.0     0.0     0.0 D030 
+PAD Ellipse        95.0    95.0  50.0  90.0     0.0     0.0 D030 
+PAD Ellipse        75.0    75.0  38.0   0.0     0.0     0.0 D025 
+PAD Ellipse        74.0    74.0  38.0 270.0     0.0     0.0 D024 
+PAD Ellipse        74.0   100.0  40.0  90.0     0.0     0.0 D023 
+PAD Ellipse        74.0   100.0  40.0 270.0     0.0     0.0 D023 
+PAD Ellipse        64.0    64.0  38.0 270.0     0.0     0.0 D022 
+PAD Ellipse        60.0    60.0  38.0  90.0     0.0     0.0 D021 
+PAD Ellipse        60.0    60.0  38.0 270.0     0.0     0.0 D021 
+PAD Ellipse        60.0    60.0  38.0 180.0     0.0     0.0 D021 
+PAD Ellipse        60.0    60.0  38.0   0.0     0.0     0.0 D021 
+PAD Ellipse        59.0    59.0  24.0 180.0     0.0     0.0 D020 
+PAD Ellipse        44.0    44.0  24.0 180.0     0.0     0.0 D019 
+PAD Ellipse       215.0   215.0 130.0  90.0     0.0     0.0 D018 
+PAD Ellipse       215.0   215.0 130.0 270.0     0.0     0.0 D018 
+PAD Ellipse       110.0   110.0  95.0   0.0     0.0     0.0 D017 
+PAD Mounting Ho    95.0    95.0  95.0   0.0     0.0     0.0 D032 
+PAD Mounting Ho   200.0   200.0 130.0  90.0     0.0     0.0 D031 
+PAD Mounting Ho   200.0   200.0 130.0 270.0     0.0     0.0 D031 
+PAD Rectangle      95.0    95.0  50.0  90.0     0.0     0.0 D040 
+PAD Rectangle      89.0    89.0  38.0 270.0     0.0     0.0 D039 
+PAD Rectangle      60.0    60.0  38.0   0.0     0.0     0.0 D035 
+PAD Rectangle      60.0    60.0  38.0 180.0     0.0     0.0 D035 
+PAD Rectangle      60.0    60.0  38.0 270.0     0.0     0.0 D035 
+PAD Rectangle      60.0    60.0  38.0  90.0     0.0     0.0 D035 
+PAD Rectangle      74.0    74.0  38.0 270.0     0.0     0.0 D036 
+PAD Rectangle      75.0    75.0  38.0   0.0     0.0     0.0 D037 
+PAD Rectangle      75.0    75.0  38.0 180.0     0.0     0.0 D037 
+PAD Rectangle      75.0    75.0  38.0 270.0     0.0     0.0 D037 
+PAD Rectangle      75.0    75.0  38.0  90.0     0.0     0.0 D037 
+PAD Rectangle      80.0    80.0  50.0  90.0     0.0     0.0 D038 
+PAD Rounded Rec    92.0   500.0   0.0  90.0     0.0     0.0 D034 
+PAD Rounded Rec   107.0   515.0   0.0  90.0     0.0     0.0 D033 
+VIA Ellipse        40.0    40.0  24.0   0.0     0.0     0.0 D041 
+VIA Ellipse        50.0    50.0  24.0   0.0     0.0     0.0 D042 
+VIA Ellipse        55.0    55.0  24.0   0.0     0.0     0.0 D043 
+VIA Ellipse        65.0    65.0  24.0   0.0     0.0     0.0 D044 

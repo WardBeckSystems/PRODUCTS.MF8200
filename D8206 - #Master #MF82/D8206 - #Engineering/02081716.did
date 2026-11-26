@@ -1,0 +1,36 @@
+# Cadence Design Systems, Inc.
+# SPECCTRA Automatic Router
+# SPECCTRA Version V8.0.6 made 99/05/20 at 16:39:00
+# Running on host 
+# 
+#            Command Line Parameters
+#            -----------------------
+# Design File Name : .\d8206TMP.DSN
+# Initialization options:
+#   -do d8206TMP.DO
+# Output File Name : C:\CCT_CDS\TOOLS\SPECCTRA\BIN\sp.log
+# Status File Name : .\monitor.sts
+# -noclean specified . Orphan shapes not removed.
+# -quit specified. Router will quit upon dofile completion.
+bestsave on $\best.w
+status_file $\progress.sts
+unit mil
+grid wire 25.000000 
+grid via 25.000000 
+rule pcb (width 10.0)
+bus diagonal
+route 50
+clean 4
+route 50 16
+clean 4
+filter 5
+route 100 16
+clean 2
+delete conflicts
+write wire $\d8206TMP.w
+spread 
+miter
+write wire $\d8206TMP.m
+write session $\d8206TMP.ses
+report status $\d8206TMP.sts
+quit -c
