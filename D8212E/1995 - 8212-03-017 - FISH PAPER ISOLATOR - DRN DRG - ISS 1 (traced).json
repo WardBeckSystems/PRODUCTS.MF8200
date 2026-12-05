@@ -1,0 +1,139 @@
+{
+ "drawing": "Products/8200 SERIES/D8212E/1995 - 8212-03-017 - FISH PAPER ISOLATOR - DRN DRG - ISS 1.png",
+ "version": 1,
+ "trace": "_traces/20ed689fd46fb766.svg",
+ "sheet": {
+  "number": "B 8212-03-017",
+  "title": "D8212E / FISH PAPER / ISOLATOR",
+  "dtype": "03",
+  "type": "mechanical",
+  "size": "B",
+  "size_assumed": false,
+  "rotate": 0,
+  "px": [2000, 1414],
+  "mm": [431.8, 305.3],
+  "mm_per_px": 0.2159
+ },
+ "units": "mm; x right, y up from the sheet's lower-left corner (as in the (traced).dxf)",
+ "bbox": [0.0, 7.3, 427.5, 299.9],
+ "outlines": {
+  "line": {"rings": 53, "straight": {"n": 1800, "mm": 9082.5}, "curved": {"n": 150, "mm": 221.4}},
+  "text": {"rings": 405, "straight": {"n": 2541, "mm": 3018.0}, "curved": {"n": 822, "mm": 1174.7}},
+  "tb": {"rings": 13, "straight": {"n": 94, "mm": 201.6}, "curved": {"n": 20, "mm": 25.9}}
+ },
+ "centre_lines": {
+  "layers": {
+   "line": {"paths": 424, "straight": {"n": 470, "mm": 3932.3}, "curved": {"n": 12, "mm": 14.0}},
+   "text": {"paths": 1722, "straight": {"n": 2502, "mm": 2009.7}, "curved": {"n": 0, "mm": 0.0}},
+   "tb": {"paths": 189, "straight": {"n": 215, "mm": 831.8}, "curved": {"n": 0, "mm": 0.0}}
+  },
+  "closed_paths": 65,
+  "orientation": {"horizontal": {"n": 769, "mm": 3440.3}, "vertical": {"n": 819, "mm": 1714.4}, "diagonal": {"n": 1599, "mm": 1619.0}},
+  "note": "straight runs by direction (within 5°); curved = runs that fit a circle"
+ },
+ "circles": [
+  {"c": [402.9, 171.8], "r": 2.0, "kind": "arc", "span": 102, "from": ["centre line"], "start": 275},
+  {"c": [121.2, 170.7], "r": 1.9, "kind": "arc", "span": 108, "from": ["centre line"], "start": 9},
+  {"c": [120.2, 170.7], "r": 1.9, "kind": "arc", "span": 108, "from": ["centre line"], "start": 278},
+  {"c": [403.9, 171.7], "r": 1.8, "kind": "arc", "span": 115, "from": ["centre line"], "start": 12}
+ ],
+ "boxes": [
+  {"mm": [312.4, 145.1, 396.4, 200.1], "w": 84.0, "h": 55.1, "from": "ring"},
+  {"mm": [146.2, 144.2, 230.4, 199.5], "w": 84.2, "h": 55.3, "from": "ring"},
+  {"mm": [344.4, 74.4, 419.1, 79.2], "w": 74.7, "h": 4.8, "from": "ring", "words": ["REMSION"]},
+  {"mm": [419.5, 74.7, 426.8, 79.2], "w": 7.3, "h": 4.5, "from": "ring"},
+  {"mm": [335.1, 74.5, 344.1, 79.0], "w": 9.1, "h": 4.5, "from": "ring", "words": ["SSUE|"]},
+  {"mm": [311.5, 60.5, 426.8, 74.3], "w": 115.3, "h": 13.8, "from": "ring", "words": ["WARD-BECK", "SYSTEMS", "WBS"], "in_title_block": true},
+  {
+   "mm": [338.7, 41.0, 426.8, 60.5],
+   "w": 88.1,
+   "h": 19.4,
+   "from": "ring",
+   "words": ["D8212E", "FISH", "PAPER", "ISOLATOR"],
+   "in_title_block": true
+  },
+  {"mm": [311.8, 55.7, 338.3, 60.2], "w": 26.6, "h": 4.5, "from": "ring", "words": ["DRN:  DRG(9", "95)"], "in_title_block": true},
+  {"mm": [311.8, 50.7, 338.3, 55.5], "w": 26.6, "h": 4.7, "from": "ring", "words": ["ENG."], "in_title_block": true},
+  {"mm": [311.8, 46.0, 338.3, 50.5], "w": 26.6, "h": 4.5, "from": "ring", "words": ["CKD"], "in_title_block": true},
+  {"mm": [311.8, 40.6, 338.3, 45.6], "w": 26.6, "h": 4.9, "from": "ring", "words": ["APP"], "in_title_block": true},
+  {"mm": [361.2, 31.5, 415.0, 40.8], "w": 53.8, "h": 9.3, "from": "ring", "words": ["8212-03-017"], "in_title_block": true},
+  {"mm": [415.1, 31.5, 426.8, 40.8], "w": 11.7, "h": 9.3, "from": "ring", "words": ["ISSUE"], "in_title_block": true},
+  {"mm": [311.8, 31.3, 325.4, 40.6], "w": 13.6, "h": 9.3, "from": "ring", "words": ["SCALE"], "in_title_block": true},
+  {"mm": [325.6, 36.3, 352.6, 40.6], "w": 27.0, "h": 4.3, "from": "ring", "words": ["DISC NO:", "SYSO1"], "in_title_block": true},
+  {"mm": [325.6, 31.3, 352.6, 36.1], "w": 27.0, "h": 4.7, "from": "ring", "words": ["8212017", "CODE:"], "in_title_block": true}
+ ],
+ "text": {
+  "words": 52,
+  "lines": [
+   {"mm": [252.8, 258.6, 265.3, 264.2], "text": "12.80"},
+   {"mm": [88.3, 240.3, 100.2, 245.8], "text": "0.175"},
+   {"mm": [251.7, 241.4, 265.8, 245.7], "text": "12.450"},
+   {"mm": [197.3, 225.2, 259.3, 230.7], "text": "2 PITCHES OF 4.000 8.000"},
+   {"mm": [348.5, 225.6, 360.3, 231.1], "text": "3.220"},
+   {"mm": [127.2, 225.2, 139.0, 229.5], "text": "0.965"},
+   {"mm": [350.6, 222.4, 358.2, 226.2], "text": "TYP"},
+   {"mm": [75.8, 204.0, 88.3, 208.3], "text": "0.540"},
+   {"mm": [92.0, 189.6, 103.8, 195.1], "text": "1.625"},
+   {"mm": [58.5, 169.0, 68.2, 173.8], "text": "3.20"},
+   {"mm": [75.8, 169.0, 87.7, 174.6], "text": "2.120"},
+   {"mm": [149.2, 97.2, 169.7, 101.5], "text": "0.187 DIA"},
+   {"mm": [176.8, 97.2, 194.1, 102.0], "text": "2 REQ'D"},
+   {"mm": [335.9, 74.5, 344.6, 78.3], "text": "SSUE|"},
+   {"mm": [373.7, 74.5, 388.4, 78.3], "text": "REMSION"},
+   {"mm": [54.0, 64.6, 166.7, 71.5], "text": "MATERIAL: FISH PAPER 0.019 THICK."},
+   {"mm": [319.1, 63.5, 344.4, 70.4], "text": "WBS"},
+   {"mm": [354.5, 64.6, 421.9, 71.5], "text": "WARD-BECK SYSTEMS"},
+   {"mm": [53.5, 55.9, 98.2, 62.9], "text": "FINISH: CLEAN"},
+   {"mm": [311.8, 56.1, 337.7, 60.0], "text": "DRN:  DRG(9 95)"},
+   {"mm": [373.1, 53.1, 394.7, 59.6], "text": "D8212E"},
+   {"mm": [311.8, 51.4, 318.7, 54.5], "text": "ENG."},
+   {"mm": [367.5, 47.7, 400.5, 54.2], "text": "FISH PAPER"},
+   {"mm": [54.2, 46.9, 65.6, 51.6], "text": "NOTE"},
+   {"mm": [311.8, 46.4, 318.7, 49.5], "text": "CKD"},
+   {"mm": [59.6, 42.1, 142.7, 47.6], "text": "REMOVE ALL BURRS AND SHARP EDGES:"},
+   {"mm": [312.2, 41.7, 318.7, 44.8], "text": "APP"},
+   {"mm": [371.1, 42.7, 396.4, 48.3], "text": "ISOLATOR"},
+   {"mm": [61.3, 37.8, 88.3, 42.1], "text": "TOLERANCES:"},
+   {"mm": [92.6, 37.8, 160.0, 42.8], "text": "XX=+/-0.015 XXX-+/-0.005"},
+   {"mm": [313.9, 36.3, 351.7, 40.5], "text": "SCALE DISC NO: SYSO1"},
+   {"mm": [416.5, 37.4, 425.5, 41.2], "text": "ISSUE"},
+   {"mm": [337.0, 31.7, 351.7, 35.6], "text": "8212017"},
+   {"mm": [369.2, 32.6, 409.1, 39.6], "text": "8212-03-017"},
+   {"mm": [326.2, 31.7, 335.5, 34.9], "text": "CODE:"}
+  ],
+  "scale": "DISC NO: SYSO1"
+ },
+ "title_block": {
+  "mm": [303.1, 30.6, 431.8, 77.6],
+  "from": "title-block words (training set)",
+  "text": [
+   "SSUE|",
+   "REMSION",
+   "WBS",
+   "WARD-BECK SYSTEMS",
+   "DRN:  DRG(9 95)",
+   "D8212E",
+   "ENG.",
+   "FISH PAPER",
+   "CKD",
+   "APP",
+   "ISOLATOR",
+   "SCALE DISC NO: SYSO1",
+   "ISSUE",
+   "8212017",
+   "8212-03-017",
+   "CODE:"
+  ]
+ },
+ "dots": [],
+ "summary": [
+  "- **Sheet:** mechanical B 8212-03-017, size B 432 × 305 mm, 2000 × 1414 px traced (0.216 mm/px); scale DISC NO: SYSO1",
+  "- **Ink extent:** 0–428 mm across, 7–300 mm up",
+  "- **Outlines:** line 53 rings, 1,800 straight (9,082 mm) / 150 curved (221 mm); text 405 rings, 2,541 straight (3,018 mm) / 822 curved (1,175 mm); tb 13 rings, 94 straight (202 mm) / 20 curved (25.9 mm)",
+  "- **Centre lines:** 2,335 paths (65 closed); straight 6,774 mm, curved 14.0 mm; horizontal 3,440 mm, vertical 1,714 mm, diagonal 1,619 mm",
+  "- **Circles and arcs:** 0 circles, 4 arcs",
+  "- **Closed boxes:** 16 (11 in the title block); named: REMSION; SSUE|",
+  "- **Words (OCR):** 52 in 35 lines: 12.80 · 0.175 · 12.450 · 2 PITCHES OF 4.000 8.000 · 3.220 · 0.965 · TYP · 0.540 · 1.625 · 3.20 · 2.120 · 0.187 DIA",
+  "- **Title block:** (303, 31)–(432, 78) mm: SSUE| · REMSION · WBS · WARD-BECK SYSTEMS · DRN:  DRG(9 95) · D8212E · ENG. · FISH PAPER · CKD · APP · ISOLATOR · SCALE DISC NO: SYSO1 · ISSUE · 8212017 · 8212-03-017 · CODE:"
+ ]
+}
