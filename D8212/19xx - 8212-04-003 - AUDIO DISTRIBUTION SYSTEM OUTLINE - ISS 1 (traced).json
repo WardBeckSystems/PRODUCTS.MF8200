@@ -1,0 +1,85 @@
+{
+ "drawing": "Products/8200 SERIES/D8212/19xx - 8212-04-003 - AUDIO DISTRIBUTION SYSTEM OUTLINE - ISS 1.jpg",
+ "version": 1,
+ "trace": "_traces/d8bace16ee34a740.svg",
+ "sheet": {
+  "number": "B 8212-04-003",
+  "title": "D8212 / AUDIO DISTRIBUTION SYSTEM / OUTLINE",
+  "dtype": "04",
+  "type": "layout",
+  "size": "B",
+  "size_assumed": false,
+  "rotate": 0,
+  "px": [2000, 1339],
+  "mm": [431.8, 289.1],
+  "mm_per_px": 0.2159
+ },
+ "units": "mm; x right, y up from the sheet's lower-left corner (as in the (traced).dxf)",
+ "bbox": [-0.1, 0.0, 431.8, 289.2],
+ "outlines": {
+  "line": {"rings": 177, "straight": {"n": 3581, "mm": 14439.0}, "curved": {"n": 333, "mm": 483.7}},
+  "text": {"rings": 141, "straight": {"n": 875, "mm": 937.4}, "curved": {"n": 261, "mm": 369.1}},
+  "tb": {"rings": 117, "straight": {"n": 909, "mm": 2768.3}, "curved": {"n": 71, "mm": 110.3}}
+ },
+ "circles": [],
+ "boxes": [
+  {"mm": [92.8, 206.6, 303.6, 247.3], "w": 210.8, "h": 40.6, "from": "ring", "words": ["WBS"]},
+  {"mm": [294.5, 208.1, 303.1, 246.8], "w": 8.6, "h": 38.6, "from": "ring"},
+  {"mm": [93.3, 207.3, 101.7, 245.9], "w": 8.4, "h": 38.6, "from": "ring"},
+  {"mm": [103.6, 211.5, 292.8, 242.9], "w": 189.1, "h": 31.4, "from": "ring", "words": ["WBS"]},
+  {"mm": [103.8, 179.8, 292.8, 188.9], "w": 188.9, "h": 9.1, "from": "ring", "in_title_block": true},
+  {"mm": [104.1, 159.6, 293.0, 172.9], "w": 188.9, "h": 13.3, "from": "ring", "in_title_block": true},
+  {"mm": [242.9, 88.2, 293.4, 152.4], "w": 50.5, "h": 64.2, "from": "ring", "in_title_block": true},
+  {"mm": [223.7, 88.1, 231.8, 152.2], "w": 8.2, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [231.9, 88.1, 235.1, 152.2], "w": 3.2, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [235.1, 88.3, 242.7, 152.2], "w": 7.6, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [190.2, 87.9, 198.0, 152.0], "w": 7.8, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [201.7, 87.9, 209.6, 152.0], "w": 7.9, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [209.4, 88.1, 212.7, 152.0], "w": 3.2, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [212.7, 88.1, 220.2, 152.0], "w": 7.6, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [112.1, 87.7, 119.4, 151.8], "w": 7.3, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [119.6, 87.7, 122.8, 151.8], "w": 3.2, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [123.1, 87.7, 130.8, 151.8], "w": 7.8, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [145.5, 87.7, 153.3, 151.8], "w": 7.8, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [156.7, 87.7, 164.5, 151.8], "w": 7.8, "h": 64.1, "from": "ring", "in_title_block": true},
+  {"mm": [168.2, 87.9, 175.7, 151.8], "w": 7.5, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [179.2, 87.9, 186.8, 151.8], "w": 7.6, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [104.1, 87.7, 108.4, 151.6], "w": 4.3, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [108.6, 87.7, 111.8, 151.6], "w": 3.2, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [134.3, 87.7, 142.1, 151.6], "w": 7.8, "h": 63.9, "from": "ring", "in_title_block": true},
+  {"mm": [104.5, 66.9, 293.4, 80.1], "w": 188.9, "h": 13.2, "from": "ring", "in_title_block": true},
+  {"mm": [353.4, 3.0, 356.0, 6.0], "w": 2.6, "h": 3.1, "from": "ring"}
+ ],
+ "text": {
+  "words": 14,
+  "lines": [
+   {"mm": [308.5, 224.5, 337.7, 228.9], "text": "3 . 5 0 (8 9mm)"},
+   {"mm": [111.4, 212.7, 124.4, 216.5], "text": "WBS"},
+   {"mm": [304.6, 122.0, 318.2, 125.8], "text": "13.25"},
+   {"mm": [319.7, 122.0, 339.2, 126.3], "text": "(336 mm)"},
+   {"mm": [195.2, 32.4, 215.7, 36.7], "text": "(48 2m m)"},
+   {"mm": [180.1, 32.4, 193.4, 36.2], "text": "19.0 0"},
+   {"mm": [356.5, 30.7, 372.6, 35.0], "text": "WBS"},
+   {"mm": [378.0, 31.3, 431.6, 35.6], "text": "WARD-BECX SYSTEMS"},
+   {"mm": [385.2, 21.6, 401.8, 25.9], "text": "D82 12"},
+   {"mm": [357.5, 15.8, 429.9, 21.0], "text": "AUDIO DISTRIBUTION SYSTEM"},
+   {"mm": [381.9, 10.8, 403.9, 15.6], "text": "OUTLINE"},
+   {"mm": [358.6, 2.2, 394.2, 7.0], "text": "82 12-04-003"},
+   {"mm": [419.1, 2.6, 428.8, 6.9], "text": "ISS."}
+  ]
+ },
+ "title_block": {
+  "mm": [102.8, 25.0, 431.8, 222.3],
+  "from": "title-block words (training set)",
+  "text": ["WBS", "13.25", "(336 mm)", "(48 2m m)", "19.0 0", "WBS", "WARD-BECX SYSTEMS"]
+ },
+ "dots": [],
+ "summary": [
+  "- **Sheet:** layout B 8212-04-003, size B 432 × 289 mm, 2000 × 1339 px traced (0.216 mm/px)",
+  "- **Ink extent:** 0–432 mm across, 0–289 mm up",
+  "- **Outlines:** line 177 rings, 3,581 straight (14,439 mm) / 333 curved (484 mm); text 141 rings, 875 straight (937 mm) / 261 curved (369 mm); tb 117 rings, 909 straight (2,768 mm) / 71 curved (110 mm)",
+  "- **Closed boxes:** 26 (21 in the title block); named: WBS; WBS",
+  "- **Words (OCR):** 14 in 13 lines: 3 . 5 0 (8 9mm) · WBS · 13.25 · (336 mm) · (48 2m m) · 19.0 0 · WBS · WARD-BECX SYSTEMS · D82 12 · AUDIO DISTRIBUTION SYSTEM · OUTLINE · 82 12-04-003",
+  "- **Title block:** (103, 25)–(432, 222) mm: WBS · 13.25 · (336 mm) · (48 2m m) · 19.0 0 · WBS · WARD-BECX SYSTEMS"
+ ]
+}

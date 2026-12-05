@@ -1,0 +1,61 @@
+{
+ "drawing": "Products/8200 SERIES/D8212/19xx - 8212-04-003 - AUDIO DISTRIBUTION SYSTEM OUTLINE - ISS 1 (2).jpg",
+ "version": 1,
+ "trace": "_traces/c6464a4c45af32e3.svg",
+ "sheet": {
+  "number": "B 8212-04-003",
+  "title": "D8212 AUDIO DISTRIBUTION SYSTEM / OUTLINE",
+  "dtype": "04",
+  "type": "layout",
+  "size": "B",
+  "size_assumed": false,
+  "rotate": 90,
+  "px": [2000, 1414],
+  "mm": [431.8, 305.3],
+  "mm_per_px": 0.2159
+ },
+ "units": "mm; x right, y up from the sheet's lower-left corner (as in the (traced).dxf)",
+ "bbox": [5.5, 0.9, 431.8, 288.9],
+ "outlines": {
+  "line": {"rings": 332, "straight": {"n": 4670, "mm": 17850.1}, "curved": {"n": 435, "mm": 638.0}},
+  "text": {"rings": 105, "straight": {"n": 634, "mm": 665.7}, "curved": {"n": 193, "mm": 266.0}}
+ },
+ "circles": [],
+ "boxes": [
+  {"mm": [98.2, 207.5, 305.7, 247.4], "w": 207.5, "h": 39.9, "from": "ring"},
+  {"mm": [296.8, 209.0, 305.3, 247.0], "w": 8.5, "h": 38.0, "from": "ring"},
+  {"mm": [98.7, 208.1, 107.1, 246.1], "w": 8.4, "h": 38.0, "from": "ring"},
+  {"mm": [108.8, 212.3, 294.9, 243.1], "w": 186.1, "h": 30.8, "from": "ring"},
+  {"mm": [325.1, 226.2, 327.3, 228.6], "w": 2.2, "h": 2.4, "from": "ring"},
+  {"mm": [109.0, 180.9, 295.1, 190.0], "w": 186.1, "h": 9.1, "from": "ring"},
+  {"mm": [109.2, 161.3, 295.1, 174.3], "w": 185.9, "h": 13.0, "from": "ring"},
+  {"mm": [245.7, 91.1, 295.6, 154.2], "w": 49.9, "h": 63.0, "from": "ring"},
+  {"mm": [238.4, 90.9, 245.7, 153.9], "w": 7.3, "h": 63.0, "from": "ring"},
+  {"mm": [194.0, 90.7, 201.7, 153.7], "w": 7.6, "h": 63.0, "from": "ring"},
+  {"mm": [205.3, 90.7, 212.9, 153.7], "w": 7.6, "h": 63.0, "from": "ring"},
+  {"mm": [216.3, 90.7, 223.5, 153.7], "w": 7.2, "h": 63.0, "from": "ring"},
+  {"mm": [223.7, 90.9, 226.9, 153.7], "w": 3.2, "h": 62.8, "from": "ring"},
+  {"mm": [226.9, 90.9, 234.9, 153.7], "w": 8.0, "h": 62.8, "from": "ring"},
+  {"mm": [117.0, 90.5, 124.6, 153.5], "w": 7.6, "h": 63.0, "from": "ring"},
+  {"mm": [150.1, 90.5, 157.6, 153.5], "w": 7.6, "h": 63.0, "from": "ring"},
+  {"mm": [161.0, 90.5, 168.9, 153.5], "w": 7.9, "h": 63.0, "from": "ring"},
+  {"mm": [172.3, 90.5, 179.6, 153.5], "w": 7.3, "h": 63.0, "from": "ring"},
+  {"mm": [183.1, 90.7, 190.6, 153.5], "w": 7.6, "h": 62.8, "from": "ring"},
+  {"mm": [109.2, 90.5, 113.6, 153.3], "w": 4.3, "h": 62.8, "from": "ring"},
+  {"mm": [113.7, 90.5, 117.0, 153.3], "w": 3.3, "h": 62.8, "from": "ring"},
+  {"mm": [124.6, 90.5, 127.8, 153.3], "w": 3.2, "h": 62.8, "from": "ring"},
+  {"mm": [127.8, 90.5, 135.6, 153.3], "w": 7.8, "h": 62.8, "from": "ring"},
+  {"mm": [138.9, 90.5, 146.6, 153.3], "w": 7.7, "h": 62.8, "from": "ring"},
+  {"mm": [109.7, 70.0, 295.8, 82.9], "w": 186.1, "h": 13.0, "from": "ring"},
+  {"mm": [395.7, 35.8, 398.6, 38.4], "w": 2.8, "h": 2.6, "from": "ring"},
+  {"mm": [390.1, 35.8, 393.4, 38.2], "w": 3.2, "h": 2.4, "from": "ring"}
+ ],
+ "text": {"words": 0, "lines": [], "note": "no OCR words typed in (the sheet was read turned, or no words were found)"},
+ "dots": [],
+ "summary": [
+  "- **Sheet:** layout B 8212-04-003, size B 432 × 305 mm, 2000 × 1414 px traced (0.216 mm/px), turned 90°",
+  "- **Ink extent:** 6–432 mm across, 1–289 mm up",
+  "- **Outlines:** line 332 rings, 4,670 straight (17,850 mm) / 435 curved (638 mm); text 105 rings, 634 straight (666 mm) / 193 curved (266 mm)",
+  "- **Closed boxes:** 27"
+ ]
+}
