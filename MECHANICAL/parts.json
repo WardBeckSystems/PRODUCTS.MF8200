@@ -1,0 +1,173 @@
+{
+ "source": "WBS-CUSTOM / Metal Shop catalogue",
+ "parts": [
+  {
+   "part": "82-002-1",
+   "name": "8212 Support Rail Upper Front",
+   "catalogue": "8212 SUPPORT RAIL UPPER FRONT",
+   "rohs": true,
+   "shop": "Metal Shop / FRONT",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-002-2",
+   "name": "8212 Support Rail Lower Front",
+   "catalogue": "8212 SUPPORT RAIL LOWER FRONT",
+   "rohs": true,
+   "shop": "Metal Shop / FRONT",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-003-1",
+   "name": "8212 Support Rail Upper Rear",
+   "catalogue": "8212 SUPPORT RAIL UPPER REAR",
+   "rohs": true,
+   "shop": "Metal Shop / REAR",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-003-2",
+   "name": "8212 Support Rail Lower Rear",
+   "catalogue": "8212 SUPPORT RAIL LOWER REAR",
+   "rohs": true,
+   "shop": "Metal Shop / REAR",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-004-1",
+   "name": "8210/12 Side Plate Left",
+   "catalogue": "8210/12 SIDE PLATE LEFT",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-004-2",
+   "name": "8210/12 Side Plate Right Vented",
+   "catalogue": "8210/12 SIDE PLATE RIGHT VENTED",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-008-1",
+   "name": "8210/12 Mounting Block Power Supply",
+   "catalogue": "8210/12 MTG BLOCK PWR SUPPLY",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-009-1",
+   "name": "8210/12 Spring Plate",
+   "catalogue": "8210/12 SPRING PLATE",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-011-1",
+   "name": "Lacing Bar",
+   "catalogue": "LACING BAR",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-011-2",
+   "name": "Pillar Lacing Bar",
+   "catalogue": "PILLAR LACING BAR",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "82-072",
+   "name": "Power Supply Box",
+   "catalogue": "POWER SUPPLY BOX",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8200 terminations and power supply"
+  },
+  {
+   "part": "82-075",
+   "name": "8212 BNC Termination Bracket",
+   "catalogue": "8212 BNC TERMINATION BRACKET",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8200 terminations and power supply"
+  },
+  {
+   "part": "82-076",
+   "name": "8210 BNC Termination Bracket",
+   "catalogue": "8210 BNC TERMINATION BRACKET",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8200 terminations and power supply"
+  },
+  {
+   "part": "82-077",
+   "name": "Power Supply Box Door",
+   "catalogue": "POWER SUPPLY BOX DOOR",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8200 terminations and power supply"
+  },
+  {
+   "part": "82-078",
+   "name": "BNC Mounting Bracket TB8205P/75",
+   "catalogue": "BNC MOUNTING BRACKET TB8205P/75",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8200 terminations and power supply"
+  },
+  {
+   "part": "82-079",
+   "name": "8212 BNC Termination Bracket",
+   "catalogue": "8212 BNC TERMINATION BRACKET",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8200 terminations and power supply"
+  },
+  {
+   "part": "82-080",
+   "name": "TB8205P/75 Spacer",
+   "catalogue": "TB8205P/75 SPACER",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8200 terminations and power supply"
+  },
+  {
+   "part": "8205-004",
+   "name": "Universal DA Card Handle",
+   "catalogue": "UNIVERSAL DA CARD HANDLE",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "8200 series DA cards"
+  },
+  {
+   "part": "8212-020",
+   "name": "8210/12 Front Door Panel",
+   "catalogue": "8210/12 FRONT DOOR PANEL",
+   "rohs": true,
+   "shop": "Metal Shop / FRONT",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "MF8212RM1",
+   "name": "Rear Housing 8212",
+   "catalogue": "REAR HOUSING 8212",
+   "rohs": true,
+   "shop": "Metal Shop / REAR",
+   "product": "MF8210 / MF8212 frame"
+  },
+  {
+   "part": "MF8212RM2",
+   "name": "Power Source Cover",
+   "catalogue": "POWER SOURCE COVER",
+   "rohs": true,
+   "shop": "Metal Shop",
+   "product": "MF8210 / MF8212 frame"
+  }
+ ]
+}
