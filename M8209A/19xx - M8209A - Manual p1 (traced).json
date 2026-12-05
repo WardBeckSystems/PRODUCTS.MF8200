@@ -1,0 +1,58 @@
+{
+ "drawing": "Products/8200 SERIES/M8209A/19xx - M8209A - Manual.pdf",
+ "page": 1,
+ "version": 1,
+ "trace": "_traces/3b078f72ec0e7233-p1.svg",
+ "sheet": {
+  "number": "",
+  "title": "",
+  "dtype": "",
+  "type": "",
+  "size": "B",
+  "size_assumed": true,
+  "rotate": 0,
+  "px": [1546, 2000],
+  "mm": [333.8, 431.8],
+  "mm_per_px": 0.2159,
+  "facts": {"page": "1", "pages": "6"}
+ },
+ "units": "mm; x right, y up from the sheet's lower-left corner (as in the (traced).dxf)",
+ "bbox": [8.4, 2.4, 329.5, 431.8],
+ "outlines": {
+  "line": {"rings": 1196, "straight": {"n": 8108, "mm": 21149.2}, "curved": {"n": 846, "mm": 1143.1}},
+  "text": {"rings": 256, "straight": {"n": 1924, "mm": 2662.1}, "curved": {"n": 376, "mm": 556.5}},
+  "tb": {"rings": 3, "straight": {"n": 125, "mm": 335.3}, "curved": {"n": 8, "mm": 14.4}}
+ },
+ "circles": [],
+ "boxes": [
+  {"mm": [68.0, 271.6, 70.4, 276.6], "w": 2.4, "h": 5.0, "from": "ring"},
+  {"mm": [82.3, 267.9, 84.6, 273.1], "w": 2.4, "h": 5.2, "from": "ring"},
+  {"mm": [97.2, 264.3, 99.5, 269.2], "w": 2.4, "h": 5.0, "from": "ring"},
+  {"mm": [64.6, 65.2, 265.1, 82.7], "w": 200.6, "h": 17.5, "from": "ring", "words": ["M8209A MANUAL"]}
+ ],
+ "text": {
+  "words": 6,
+  "lines": [
+   {"mm": [205.1, 391.9, 265.8, 410.6], "text": "WBS"},
+   {"mm": [160.8, 380.4, 179.2, 387.4], "text": "WARD"},
+   {"mm": [181.8, 380.0, 314.6, 387.7], "text": "BECK PROFESSIONAL BROADCAST EQUIPMENT"},
+   {"mm": [182.9, 231.4, 191.5, 243.9], "text": "UUU"},
+   {"mm": [64.8, 158.7, 263.8, 171.6], "text": "8200 SERIES DISTRIBUTION SYSTEM"},
+   {"mm": [118.5, 67.8, 211.8, 79.5], "text": "M8209A MANUAL"}
+  ]
+ },
+ "title_block": {
+  "mm": [154.1, 371.3, 321.3, 419.1],
+  "from": "title-block words (training set)",
+  "text": ["WBS", "WARD", "BECK PROFESSIONAL BROADCAST EQUIPMENT"]
+ },
+ "dots": [],
+ "summary": [
+  "- **Sheet:** drawing, size B (assumed) 334 × 432 mm, 1546 × 2000 px traced (0.216 mm/px)",
+  "- **Ink extent:** 8–330 mm across, 2–432 mm up",
+  "- **Outlines:** line 1,196 rings, 8,108 straight (21,149 mm) / 846 curved (1,143 mm); text 256 rings, 1,924 straight (2,662 mm) / 376 curved (556 mm); tb 3 rings, 125 straight (335 mm) / 8 curved (14.4 mm)",
+  "- **Closed boxes:** 4; named: M8209A MANUAL",
+  "- **Words (OCR):** 6 in 6 lines: WBS · WARD · BECK PROFESSIONAL BROADCAST EQUIPMENT · UUU · 8200 SERIES DISTRIBUTION SYSTEM · M8209A MANUAL",
+  "- **Title block:** (154, 371)–(321, 419) mm: WBS · WARD · BECK PROFESSIONAL BROADCAST EQUIPMENT"
+ ]
+}
