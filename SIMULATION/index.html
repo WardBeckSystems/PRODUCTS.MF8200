@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><meta name="generator" content="device_pages_home.py">
+<title>PRODUCTS.MF8200 simulations</title></head>
+<body><p id="wait" style="font:14px system-ui;padding:40px;text-align:center">Loading the simulator…
+<a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=d8200">open it on WBSps.ca</a></p>
+<script>
+/* The archive's one simulator core (WBSps.ca/siumulation.html, same origin), run here on this repo's own plugins:
+   SIM_HERE tells it to list only PRODUCTS.MF8200's simulations, load them from this folder, and link this repo's device pages.
+   Written by tools/device_pages_home.py. */
+(async () => {
+  const core = "https://wardbecksystems.github.io/WBSps.ca/", here = {"repo": "PRODUCTS.MF8200", "pages": {"D8200": "../D8200/", "D8201": "../D8201/", "D8201A": "../D8201A/", "D8202": "../D8202/", "D8203": "../D8203/", "D8204": "../D8204/", "D8204A": "../D8204A/", "D8204B": "../D8204B/", "D8204C": "../D8204C/", "D8205": "../D8205/", "D8206": "../D8206/", "D8207": "../D8207/", "D8208": "../D8208/", "D8212": "../D8212/", "D8212E": "../D8212E/", "M8202A": "../M8202A/", "M8202B": "../M8202B/", "M8202RC": "../M8202RC/", "M8204A": "../M8204A/", "M8204B": "../M8204B/", "M8205B": "../M8205B/", "M8205W": "../M8205W/", "M8209A": "../M8209A/", "M8245A": "../M8245A/", "M8251": "../M8251/", "M8252": "../M8252/", "MF8210": "../MF8210/", "MF8212": "../MF8212/", "MFXX-DA-frame": "../MFXX-DA-frame/", "TB8201A": "../TB8201A/", "TB8201AP": "../TB8201AP/", "TB8202": "../TB8202/", "TB8204": "../TB8204/", "TB8205": "../TB8205/", "st8201a": "../st8201a/"}};
+  here.dir = new URL('./', location.href).href;
+  for (const k in here.pages) here.pages[k] = new URL(here.pages[k], location.href).href;
+  try {
+    const r = await fetch(core + 'siumulation.html', {cache: 'no-cache'});
+    if (!r.ok) throw new Error(r.status);
+    let t = await r.text();
+    t = t.replace(/<head>/i, '<head><base href="' + core + '"><script>window.SIM_HERE=' + JSON.stringify(here) + '<\/script>');
+    document.open(); document.write(t); document.close();
+  } catch (e) { document.getElementById('wait').insertAdjacentText('afterbegin', 'The simulator core could not load (' + e.message + '). '); }
+})();
+</script></body></html>

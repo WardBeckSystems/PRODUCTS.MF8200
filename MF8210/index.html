@@ -6,8 +6,11 @@ body { margin:0; padding:28px 16px 60px; color:var(--ink); font:15px/1.55 "Couri
 .sheet { position:relative; max-width:8.5in; margin:0 auto; background:var(--paper);
   padding:clamp(24px,6vw,64px) clamp(18px,7vw,72px) 56px clamp(30px,9vw,92px);
   box-shadow:0 1px 0 #d8d4c6, 0 18px 40px rgba(0,0,0,.5) }
-.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:10%; bottom:10%; width:16px;
-  background:radial-gradient(circle, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px) 0 0/16px 33.3% repeat-y }
+.sheet { min-height:11in }
+/* letter 3-hole punch: holes 4.25in apart (1.25, 5.5, 9.75in down), again on every 11in page of a long sheet */
+.sheet::before { content:""; position:absolute; left:clamp(10px,2.6vw,28px); top:0; bottom:0; width:16px;
+  background:radial-gradient(circle at 8px 1.25in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 5.5in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px), radial-gradient(circle at 8px 9.75in, var(--desk) 7px, rgba(0,0,0,.18) 8px, transparent 9px);
+  background-size:16px 11in; background-repeat:repeat-y }
 .top { display:flex; flex-wrap:wrap; gap:4px 16px; margin-bottom:18px; color:var(--faint) }
 a { color:var(--link); text-underline-offset:3px; text-decoration-thickness:1px } a:hover { background:var(--hl) }
 h1 { font-size:20px; margin:0 0 14px; text-transform:uppercase; letter-spacing:.04em; text-decoration:underline; text-underline-offset:5px }
@@ -28,10 +31,9 @@ blockquote { margin:6px 0; padding-left:12px; border-left:2px solid var(--rule);
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .sheet details.json pre { max-height:420px; overflow:auto; font-size:12px; background:#f1ede0; padding:8px; white-space:pre }
 .wbs-conn { display:flex; gap:16px; align-items:flex-start } .wbs-conn .wbs-panel { flex:none; width:96px; height:auto; margin-top:6px }
-.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + svg.wbs-panel { display:none }
+.wbs-face { flex:none; display:flex; flex-direction:column; gap:8px; align-items:center } .wbs-face .wbs-live:not(:empty) + .wbs-panel { display:none }
 .wbs-face .flip { font-size:12px; cursor:pointer; color:var(--link); text-decoration:underline; background:none; border:0; font-family:inherit }
-.wbs-conn .wbs-main { flex:1; min-width:0 } .wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
-img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hover { background:none }
+.wbs-conn .wbs-main { flex:1; min-width:0 } svg.wbs-panel.solo { width:110px; height:auto; display:block; margin:6px 0 12px }
 @media (max-width:600px) { .wbs-conn .wbs-panel { width:58px } .wbs-conn { gap:8px } }
 .foot { margin-top:36px; text-align:center; color:var(--faint) }
 .sheet details { border-left:3px solid var(--rule); padding:2px 0 2px 12px; margin:8px 0 2px } .sheet details summary { cursor:pointer; font-weight:700 }
@@ -40,7 +42,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
   vertical-align:top; box-shadow:0 2px 6px rgba(0,0,0,.12) }
 @media (max-width:600px) { .sheet::before { display:none } table { font-size:12.5px } }
 </style><link rel="stylesheet" href="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_skin.css?v=a167fc3f" data-wbs-skin></head><body><article class="sheet"><div class="top"><a href="https://wardbecksystems.github.io/WBSps.ca/index.html">Index</a><a href="https://wardbecksystems.github.io/WBSps.ca/Home.html">Wiki home</a><a href="https://wardbecksystems.github.io/WBSps.ca/PAGES/Timeline.html">Timeline</a><a href="https://wardbecksystems.github.io/WBSps.ca/search.html">Search</a><a href="https://wardbecksystems.github.io/WBSps.ca/status.html">Status</a></div><h1>MF8210</h1>
-<p><strong>▶ <a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=d8210-d8212">Open the D8210 &amp; D8212 simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
+<p><strong>▶ <a href="../SIMULATION/?plugin=d8210-d8212">Open the D8210 &amp; D8212 simulation</a></strong> — front panel, operator tutorial, one second in slow motion, block diagram, schematics and how each control drives the firmware</p>
 <table>
 <thead>
 <tr>
@@ -59,7 +61,7 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Try it</td>
-<td><a href="https://wardbecksystems.github.io/WBSps.ca/siumulation.html?plugin=d8210-d8212">full simulation: D8210 &amp; D8212</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=MF8210">KiCad symbol generator</a> · <a href="../../../_packages/MF8210.zip">download package (zip)</a></td>
+<td><a href="../SIMULATION/?plugin=d8210-d8212">full simulation: D8210 &amp; D8212</a> · <a href="https://wardbecksystems.github.io/WBSps.ca/kicad.html?m=MF8210">KiCad symbol generator</a> · <a href="https://github.com/WardBeckSystems/PRODUCTS.MF8200/archive/refs/heads/main.zip">download package (zip)</a></td>
 </tr>
 <tr>
 <td>Earliest dated evidence</td>
@@ -79,10 +81,10 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 </tr>
 <tr>
 <td>Folder</td>
-<td><a href="index.html">Products/8200 SERIES/MF8210</a></td>
+<td>Products/8200 SERIES/MF8210</td>
 </tr>
 </tbody>
-</table><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20Front.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MF8200/main/MF8210/19xx%20-%20MF8210%20-%20Front.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - Front.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - Front.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20Rear%20with%20MF82REF.jpg"><img loading="lazy" src="19xx%20-%20MF8210%20-%20Rear%20with%20MF82REF.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - Rear with MF82REF.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - Rear with MF82REF.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20Rear.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MF8200/main/MF8210/19xx%20-%20MF8210%20-%20Rear.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - Rear.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - Rear.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20ThreeQuarter.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MF8200/main/MF8210/19xx%20-%20MF8210%20-%20ThreeQuarter.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - ThreeQuarter.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - ThreeQuarter.jpg</a></div>
+</table><h2>Pictures</h2><div class="thumbs"><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20Front.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MF8200/main/MF8210/19xx%20-%20MF8210%20-%20Front.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - Front.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - Front.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20Rear%20with%20MF82REF.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MF8200/main/MF8210/19xx%20-%20MF8210%20-%20Rear%20with%20MF82REF.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - Rear with MF82REF.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - Rear with MF82REF.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20Rear.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MF8200/main/MF8210/19xx%20-%20MF8210%20-%20Rear.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - Rear.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - Rear.jpg</a><a href="https://wardbecksystems.github.io/WBSps.ca/viewer.html?f=Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/MF8210/19xx%20-%20MF8210%20-%20ThreeQuarter.jpg"><img loading="lazy" src="https://raw.githubusercontent.com/WardBeckSystems/PRODUCTS.MF8200/main/MF8210/19xx%20-%20MF8210%20-%20ThreeQuarter.jpg" alt="" data-f="Products/8200 SERIES/MF8210/19xx - MF8210 - ThreeQuarter.jpg" data-size="320" onerror="wbsOff(this)">19xx - MF8210 - ThreeQuarter.jpg</a></div>
 <h2>Front panel</h2>
 <p><svg class="wbs-panel solo" data-m="MF8210" data-n="" data-cat="8200 SERIES" role="img" aria-label="MF8210 front panel"></svg></p>
 <p><a id="software"></a></p>
@@ -128,35 +130,4 @@ img.wbs-panel { background:#fff; border:1px solid var(--rule) } .wbs-panel-a:hov
 <li>The DA door silk carries only the WBS mark and two screw targets; the card slots have no legends. — <code>#MF8200 #SERIES/D8210 &amp; D8212 - #Master #MF82/D8210 &amp; D8212 - #ARTWORK #DA #2016/8212-020-SILK (CURVE) .cdr</code></li>
 <li>Each silk exists twice, as live text and as a (CURVE) copy; the MF8212RM2 curve version is stored under two spellings, “SILK(CURVE)” (JUN.22/16) and “SILK (CURVE)” (NOV.06/15), which are different issues. — <code>#MF8200 #SERIES/D8210 &amp; D8212 - #Master #MF82/D8210 &amp; D8212 - #ARTWORK #DA #2016</code></li>
 <li>The same drawing numbers exist as older issues in MFXX (DA FRAME) #PROBLEM; only MF82SILK.CDR and one other file are byte-identical. — <code>#MF8200 #SERIES/MFXX (DA FRAME) - #Engineering #PROBLEM #MF82</code></li>
-</ol>
-<details class="json"><summary>Contents (JSON)</summary><pre>{
- &quot;device&quot;: &quot;MF8210&quot;,
- &quot;category&quot;: &quot;8200 SERIES&quot;,
- &quot;year&quot;: 1998,
- &quot;documents&quot;: [
-  {
-   &quot;file&quot;: &quot;Products/8200 SERIES/MF8212/2015 - MF8212 - Front.jpg&quot;,
-   &quot;year&quot;: 2015,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  },
-  {
-   &quot;file&quot;: &quot;Products/8200 SERIES/MF8210/19xx - MF8210 - Rear with MF82REF.jpg&quot;,
-   &quot;year&quot;: null,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  },
-  {
-   &quot;file&quot;: &quot;Products/8200 SERIES/MF8210/19xx - MF8210 - Rear.jpg&quot;,
-   &quot;year&quot;: null,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  },
-  {
-   &quot;file&quot;: &quot;Products/8200 SERIES/MF8210/19xx - MF8210 - ThreeQuarter.jpg&quot;,
-   &quot;year&quot;: null,
-   &quot;pages&quot;: 1,
-   &quot;holds&quot;: []
-  }
- ]
-}</pre></details><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.kuzub.com">WBSps.Kuzub.com</a> · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from MF8210.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=7792b3a7"></script></body></html>
+</ol><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_reels.js" defer></script><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_panel.js"></script><div class="foot">An archive by Anthony Peter Kuzub · <a href="https://wbsps.ca">WBSps.ca</a><br><small>generated from MF8210.md</small></div></article><script src="https://wardbecksystems.github.io/WBSps.ca/_catalog/wbs_scan.js?v=875e922b"></script></body></html>
