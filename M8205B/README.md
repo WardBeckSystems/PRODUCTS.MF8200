@@ -25,6 +25,12 @@ tags: ["product", "8200-series", "1990s"]
 | Variants | [M8205](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/MODULES/AMPLIFIERS/MODULES.AMPLIFIERS.M8205-Audio-Distribution-Amplifier/), [M8205W](../M8205W/README.md) |
 | Folder | [Products/8200 SERIES/M8205B](../Products/8200%20SERIES/M8205B/) |
 
+<!-- listings: Filtered Growth -->
+
+**For sale:** [3 listings seen for sale, pictures at full size](LISTINGS/README.md)
+
+<!-- /listings -->
+
 ## Connections
 
 _What it is made of and what it is part of._
