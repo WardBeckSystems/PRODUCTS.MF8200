@@ -21,6 +21,12 @@ made_by: "sim_pages"
 | Simulation tabs | [Simulator](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/?plugin=d8200#sim) · [Tutorial](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/?plugin=d8200#tutorial) · [One second](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/?plugin=d8200#second) · [Block diagram](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/?plugin=d8200#block) · [Schematics](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/?plugin=d8200#schematic) · [Software](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/?plugin=d8200#software) · [Findings](https://wardbecksystems.github.io/WBSps.ca/Github.WardBeckSystems/PRODUCTS/PRODUCTS.MF8200/SIMULATION/?plugin=d8200#findings) |
 | Archive folder | `#MF8200 #SERIES/D8200 - #Engineering #MF82` |
 
+<!-- listings: Filtered Growth -->
+
+**For sale:** [3 listings seen for sale, pictures at full size](LISTINGS/README.md)
+
+<!-- /listings -->
+
 ## What it is
 
 One board — PIC16C73, EPM7128S CPLD, ADSP-21061 SHARC and two CS8420s — that becomes the D8205 mixer/level DA, D8206 tone generator, D8207 SRC or D8208 level DA depending on one #define. The model runs the v1.104 PIC firmware pass by pass: jumpers, lock, clock plans, the SHARC handshake and the delayed output enable.
