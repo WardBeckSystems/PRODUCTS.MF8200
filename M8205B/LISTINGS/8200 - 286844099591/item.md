@@ -1,11 +1,12 @@
 # 8200+M8205B - Frame, 10x M8205B Cards, 10x70 Audio Distribution - 286844099591
 
-**LIVE** · $69.95 Buy It Now or Best Offer, Click to see shipping cost, eBay Money Back Guarantee · 2026|59-12-14 · Baltimore, Maryland, US
+**SOLD** · US $69.95or Best Offer · 2026|59-12-16 · Baltimore, MD, United States
 
 _Ward Beck 8200 Frame, 10x M8205B Cards, 10x70 Audio Distribution Amplifier_
 
 - Item: 286844099591
 - Seen on: eBay, eBay (PicClick)
+- Condition: UsedUsedMore information - About this item condition
 - Link: https://www.ebay.ca/itm/286844099591
 - Link: https://www.ebay.com/itm/286844099591
 
@@ -15,6 +16,15 @@ _Ward Beck 8200 Frame, 10x M8205B Cards, 10x70 Audio Distribution Amplifier_
 |---|---|---|
 | 2026|59-12-14 | 69.95 USD | LIVE |
 | 2026|59-12-14 | 100.60 CAD | LIVE |
+| 2026|59-12-15 | 100.91 CAD | LIVE |
+| 2026|59-12-16 | 55.00 USD | SOLD |
+| 2026|59-12-16 | 100.90 CAD | LIVE |
+| 2026|59-12-17 | 69.95 USD | ENDED |
+| 2026|59-12-17 | 101.31 CAD | SOLD |
+| 2026|59-12-18 | 101.01 CAD | SOLD |
+| 2026|59-12-19 | 100.94 CAD | SOLD |
+| 2026|59-12-22 | 100.54 CAD | SOLD |
+| 2026|59-12-23 | 100.36 CAD | SOLD |
 
 ## Description
 
