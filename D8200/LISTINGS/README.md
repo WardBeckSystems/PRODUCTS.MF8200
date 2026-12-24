@@ -4,7 +4,7 @@
 
 ## 8200+8203 - Rackmount frame with Power supply with 10 x 8203 m - 313635240977
 
-**LIVE** · US $125.00or Best Offer · 2026|59-12-14 · Kokomo, Indiana, US · [details](<8200 - 313635240977/item.md>)
+**SOLD** · US $125.00or Best Offer · 2026|59-12-17 · Kokomo, Indiana, US · [details](<8200 - 313635240977/item.md>)
 
 <a href="8200%20-%20313635240977/313635240977%20-%2001.jpg"><img src="8200%20-%20313635240977/313635240977%20-%2001.jpg" width="200" alt="8200+8203 - Rackmount frame with Power supply with 10 x 8203 m - 313635240977 - 01.jpg"></a>
 <a href="8200%20-%20313635240977/313635240977%20-%2002.jpg"><img src="8200%20-%20313635240977/313635240977%20-%2002.jpg" width="200" alt="8200+8203 - Rackmount frame with Power supply with 10 x 8203 m - 313635240977 - 02.jpg"></a>
@@ -16,7 +16,7 @@ _and 6 more in [8200+8203 - Rackmount frame with Power supply with 10 x 8203 m -
 
 ## 8200+M8205B - Frame, 10x M8205B Cards, 10x70 Audio Distribution - 286844099591
 
-**LIVE** · $69.95 Buy It Now or Best Offer, Click to see shipping cost, eBay Money Back Guarantee · 2026|59-12-14 · Baltimore, Maryland, US · [details](<8200 - 286844099591/item.md>)
+**SOLD** · US $69.95or Best Offer · 2026|59-12-16 · Baltimore, MD, United States · [details](<8200 - 286844099591/item.md>)
 
 <a href="8200%20-%20286844099591/286844099591%20-%2001.jpg"><img src="8200%20-%20286844099591/286844099591%20-%2001.jpg" width="200" alt="8200+M8205B - Frame, 10x M8205B Cards, 10x70 Audio Distribution - 286844099591 - 01.jpg"></a>
 <a href="8200%20-%20286844099591/286844099591%20-%2002.jpg"><img src="8200%20-%20286844099591/286844099591%20-%2002.jpg" width="200" alt="8200+M8205B - Frame, 10x M8205B Cards, 10x70 Audio Distribution - 286844099591 - 02.jpg"></a>
